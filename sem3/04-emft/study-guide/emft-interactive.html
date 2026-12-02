@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMFT drills</title>
+<style>
+  :root {
+    --paper: #f4efe6;
+    --ink: #1c1915;
+    --teal: #0f5c56;
+    --soft: #e6f2f0;
+    --line: #d9d0c1;
+    --rust: #9a3b1d;
+    --gold: #8a6a22;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 "Iowan Old Style", Palatino, Georgia, serif;
+  }
+  header, main { max-width: 880px; margin: 0 auto; padding: 28px 20px; }
+  header { padding-bottom: 0; }
+  h1 { font-weight: 500; font-size: 32px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  h2 { font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+  .lede, .muted { color: #5e584e; }
+  .lede { margin-top: 0; }
+  a { color: var(--teal); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 16px; margin: 16px 0 22px;
+  }
+  label { display: block; font: 13px/1.3 "Avenir Next", "Segoe UI", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #5e584e; margin: 10px 0 4px; }
+  input, button {
+    font: 16px/1.3 "Avenir Next", "Segoe UI", sans-serif;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  button { background: var(--teal); color: white; border-color: var(--teal); cursor: pointer; }
+  button.ghost { background: transparent; color: var(--teal); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .out {
+    margin-top: 12px; background: var(--soft); border-radius: 10px; padding: 12px 14px;
+  }
+  .out b { font-weight: 600; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .q {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff;
+  }
+  .q p { margin: 0 0 8px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choices button { background: #fff; color: var(--ink); border-color: var(--line); font-size: 14px; }
+  .choices button.good { background: var(--soft); border-color: var(--teal); color: var(--teal); }
+  .choices button.bad { background: #f8ebe6; border-color: var(--rust); color: var(--rust); }
+  .why { margin: 8px 0 0; color: #5e584e; font-size: 15px; }
+  code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.92em; }
+  svg { max-width: 100%; height: auto; }
+  .verdict { font-size: 18px; margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <p class="muted"><a href="EMFT-Study-Guide.html">Back to the study guide</a></p>
+  <h1>EMFT drills</h1>
+  <p class="lede">Two things the endsem makes you decide before the algebra: which area element, and whether the skin-depth shortcut is legal. The printable guide is the PDF next to this file.</p>
+</header>
+<main>
+
+<section>
+  <h2>Cylindrical area, or spherical?</h2>
+  <p class="muted">ρ is distance from the z-axis. r is distance from the origin. θ comes down from +z. The element points along the coordinate you held fixed.</p>
+  <svg viewBox="0 0 860 200" role="img" aria-label="A cylinder face and a sphere face">
+    <rect width="860" height="200" fill="#fffdf8"/>
+    <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+      <ellipse cx="150" cy="120" rx="70" ry="22" fill="none" stroke="#0f5c56"/>
+      <ellipse cx="150" cy="48" rx="70" ry="22" fill="#e6f2f0" stroke="#0f5c56"/>
+      <path d="M80 120 L80 48 M220 120 L220 48" stroke="#0f5c56"/>
+      <text x="150" y="175" text-anchor="middle">cylinder: top is ρ dρ dφ a<sub>z</sub></text>
+      <circle cx="520" cy="95" r="58" fill="#e6f2f0" stroke="#0f5c56"/>
+      <text x="520" y="175" text-anchor="middle">sphere: shell is r² sin θ dθ dφ a<sub>r</sub></text>
+      <text x="700" y="90">same “round”</text>
+      <text x="700" y="110">object, different</text>
+      <text x="700" y="130">element</text>
+    </g>
+  </svg>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>Skin depth, and the test that comes first</h2>
+  <p class="muted">Loaded with May 2023’s distilled water: ω = 10<sup>11</sup> rad/s is 15915 MHz, ε<sub>r</sub> = 50, σ = 20 S/m. σ/(ωε) is about 0.45, so the 45° shortcut is the wrong formula. Change σ or the frequency and watch the verdict flip.</p>
+  <div class="row">
+    <div>
+      <label for="f">Frequency (MHz)</label>
+      <input id="f" value="15915.5" size="10" inputmode="decimal">
+    </div>
+    <div>
+      <label for="mur">μ<sub>r</sub></label>
+      <input id="mur" value="1" size="6" inputmode="decimal">
+    </div>
+    <div>
+      <label for="er">ε<sub>r</sub></label>
+      <input id="er" value="50" size="6" inputmode="decimal">
+    </div>
+    <div>
+      <label for="sig">σ (S/m)</label>
+      <input id="sig" value="20" size="8" inputmode="decimal">
+    </div>
+    <button type="button" id="water" class="ghost">Distilled-water numbers</button>
+    <button type="button" id="copper" class="ghost">Copper at 1 MHz</button>
+  </div>
+  <div class="out" id="skin"></div>
+</section>
+
+</main>
+<script>
+const items = [
+  {
+    q: "Curved wall of a cylinder, ρ fixed.",
+    answer: "cyl-rho",
+    why: "Cylindrical. The fixed coordinate is ρ, so the element points along aρ and carries the arc factor ρ."
+  },
+  {
+    q: "A spherical shell, r fixed.",
+    answer: "sph-r",
+    why: "Spherical. r is from the origin. The element is r² sin θ dθ dφ along ar. The sin θ is not optional."
+  },
+  {
+    q: "A flat disc, z fixed, described with ρ and φ.",
+    answer: "cyl-z",
+    why: "Cylindrical, not spherical. z is the fixed coordinate. dS = ρ dρ dφ az. This is the cap of a Gaussian can."
+  },
+  {
+    q: "A cone of constant θ.",
+    answer: "sph-th",
+    why: "Spherical. θ fixed, so the element points along aθ: r sin θ dr dφ. A cylinder has no θ."
+  },
+  {
+    q: "A door of constant φ on a cylinder, ρ and z running.",
+    answer: "cyl-phi",
+    why: "Cylindrical. φ fixed. dS = dρ dz aφ. There is no ρ in this particular element. The flux example beside a wire uses this face."
+  },
+  {
+    q: "The face x = constant of a box.",
+    answer: "cart",
+    why: "Cartesian. Nothing is round. dS = dy dz ax. February 2023 Q3’s rectangle is the cousin of this: z fixed, so dx dy az."
+  }
+];
+const choices = [
+  ["cyl-rho", "cylindrical: ρ dφ dz aρ"],
+  ["sph-r", "spherical: r² sin θ dθ dφ ar"],
+  ["cyl-z", "cylindrical: ρ dρ dφ az"],
+  ["sph-th", "spherical: r sin θ dr dφ aθ"],
+  ["cyl-phi", "cylindrical: dρ dz aφ"],
+  ["cart", "Cartesian: dy dz ax"]
+];
+const cards = document.getElementById("cards");
+items.forEach((item, i) => {
+  const el = document.createElement("div");
+  el.className = "q";
+  const p = document.createElement("p");
+  p.textContent = (i + 1) + ". " + item.q;
+  el.appendChild(p);
+  const row = document.createElement("div");
+  row.className = "choices";
+  const why = document.createElement("p");
+  why.className = "why";
+  choices.forEach(([id, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      row.querySelectorAll("button").forEach(x => x.classList.remove("good", "bad"));
+      if (id === item.answer) b.classList.add("good");
+      else b.classList.add("bad");
+      why.textContent = (id === item.answer ? "Yes. " : "Not that one. ") + item.why;
+    });
+    row.appendChild(b);
+  });
+  el.appendChild(row);
+  el.appendChild(why);
+  cards.appendChild(el);
+});
+
+const eps0 = 1e-9 / (36 * Math.PI);
+const mu0 = 4 * Math.PI * 1e-7;
+function num(id) { return parseFloat(document.getElementById(id).value); }
+function fmt(x, d) {
+  if (!isFinite(x)) return "—";
+  const ax = Math.abs(x);
+  if (ax !== 0 && (ax < 0.01 || ax >= 10000)) return x.toExponential(3);
+  return x.toFixed(d);
+}
+function skin() {
+  const fHz = num("f") * 1e6;
+  const mur = num("mur");
+  const er = num("er");
+  const sig = num("sig");
+  const box = document.getElementById("skin");
+  if (!(fHz > 0) || !(mur > 0) || !(er > 0) || !(sig >= 0)) {
+    box.innerHTML = "<p>Frequency, μ<sub>r</sub> and ε<sub>r</sub> need to be positive. σ can be zero.</p>";
+    return;
+  }
+  const w = 2 * Math.PI * fHz;
+  const mu = mur * mu0;
+  const eps = er * eps0;
+  const ratio = sig / (w * eps);
+  const factor = w * Math.sqrt(mu * eps / 2);
+  const disc = Math.sqrt(1 + ratio * ratio);
+  const alpha = sig === 0 ? 0 : factor * Math.sqrt(disc - 1);
+  const beta = sig === 0 ? w * Math.sqrt(mu * eps) : factor * Math.sqrt(disc + 1);
+  const delta = alpha > 0 ? 1 / alpha : Infinity;
+  let verdict, detail;
+  if (ratio < 0.01) {
+    verdict = "Almost lossless. Use v = 1/√(με) and η = √(μ/ε). α is nearly zero.";
+  } else if (ratio > 10) {
+    verdict = "Good conductor. The shortcut α = β = √(ωμσ/2) and a 45° impedance are fair.";
+  } else {
+    verdict = "In between. Use the general α and β. The skin-depth square root will be wrong, the way it is for the distilled-water question.";
+  }
+  const aShort = Math.sqrt(w * mu * sig / 2);
+  const jwmu = { re: 0, im: w * mu };
+  const den = { re: sig, im: w * eps };
+  const den2 = den.re * den.re + den.im * den.im;
+  const quot = { re: (jwmu.im * den.im) / den2, im: (jwmu.im * den.re) / den2 };
+  const mag = Math.sqrt(Math.hypot(quot.re, quot.im));
+  const ang = Math.atan2(quot.im, quot.re) / 2;
+  const etaRe = mag * Math.cos(ang);
+  const etaIm = mag * Math.sin(ang);
+  const etaMag = Math.hypot(etaRe, etaIm);
+  const etaAng = Math.atan2(etaIm, etaRe) * 180 / Math.PI;
+  box.innerHTML =
+    "<p class='verdict'>" + verdict + "</p>" +
+    "<p><b>σ/(ωε) = " + fmt(ratio, 3) + "</b>. Compare with 1 before you pick a formula.</p>" +
+    "<p>General formula: α = " + fmt(alpha, 2) + " Np/m, β = " + fmt(beta, 2) + " rad/m, δ = " + fmt(delta, 4) + " m.</p>" +
+    "<p>η = " + fmt(etaMag, 2) + " Ω at " + fmt(etaAng, 2) + "°. |E|/|H| is this magnitude. H lags E by this angle.</p>" +
+    "<p>Shortcut, only if the test passed: α = β = " + fmt(aShort, 2) + " Np/m, δ = " + fmt(1 / aShort, 4) + " m, angle of η = 45°.</p>" +
+    "<p>Lossless speed would have been " + fmt(1 / Math.sqrt(mu * eps), 3) + " m/s, and lossless η would have been " + fmt(Math.sqrt(mu / eps), 2) + " Ω.</p>";
+}
+["f", "mur", "er", "sig"].forEach(id => document.getElementById(id).addEventListener("input", skin));
+document.getElementById("water").addEventListener("click", () => {
+  document.getElementById("f").value = (1e11 / (2 * Math.PI) / 1e6).toFixed(2);
+  document.getElementById("mur").value = "1";
+  document.getElementById("er").value = "50";
+  document.getElementById("sig").value = "20";
+  skin();
+});
+document.getElementById("copper").addEventListener("click", () => {
+  document.getElementById("f").value = "1";
+  document.getElementById("mur").value = "1";
+  document.getElementById("er").value = "1";
+  document.getElementById("sig").value = "5.8e7";
+  skin();
+});
+skin();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+Radiations only occur for AC variations in current and voltage, not for DC
+variations. DC will ensure that there is either steady H or steady B 
+but time varying currents/voltages produce both E and H at different points.
+Direction of magnetic vector potential due to a current carrying element
+is the same every where throughout space and this direction is the direction
+of current in the current carrying element.
+Nearfield/Induction field does not contribute anything to the radiation 
+pattern. Only the farfield/Radiation field contributes to the radiation pattern.
+Nearfield varies inversely with square of distance while the farfield
+varies inversely as the distance only. This is the reason why.
+Generally the radiation resistance for any antenna is not complex,
+and is simply resisitive in naturre.
+Generally, the input impedance of any ckt must be infinite and the output
+impedance of any ckt must be zero. When antenna is used as transmitter
+and placed in the last stage as output device, it is having negligible
+resistance/impedance. When it is being used as a receiver and connected
+in the inputstage of the ckt, it has maximum impedance/resistance.
+Antennas are inherently reciprocal in nature. Thus same antenna can be used
+for transmission and reception. 
+You can use reciprocity theorem for relating parameters of transmitter and receiver
+antenna. Study statement and assumptions of Reciprocity theorem.
+Also, antennas kept within close vicinity of each other will have coupling
+effect which will also affect their behaviour.
+Power gsin signifies that the received signal strength can be made 
+independent of the total input power fed to the transmitter antenna.
+Thus just by changing the structure of the antenna, its power gain can be 
+improved and the same signal strength can be obtained at the receiver end
+for lesser input power to the trnsmitter.
+Efficiency of antenna is the ratio of power gain to the directive gain.
+Efficiency of antenna is the ratio of power radiated to the total 
+input power. Theoretically, it is the fraction of total energy supplied 
+to the antenna which is converted into electromagnetic waves.
+S11 is a parameter studied in two port networks. Consider a two port network
+having two input ports and two output ports. S11 is the scattering
+parameter which measures that if we're giving input power at port 1, then how
+much power is being reflected back at port 2 of input ports. It is essentially
+a computation of the coefficient of reflection at port 1. The assumption here
+is that the antenna is connected to port 1 and is being fed power there.
+This coefficient of reflection is known as S11 and is also known as return loss.
+Return Loss is related to reflection and reflection occurs when there is a mismatch
+between the antenna load impedance(radiation resistance) and the transmission
+line impedance.
+If there is a high amount of mismatch between your antenna and the system 
+that you have designed, then S11 parameter will be high.
+Most used definition of return loss is that it is the ratio of power
+reflected by the antenna to the total power incident to the antenna. Thus return loss
+should be as less as possible. However there is also another definiton which
+defines return loss as reciprocal of above definition. First definiton is most accepted.
+Radiation pattern is a graphical representation of the radiated electromagnetic
+field in azimuthal as well as elevation plane.
+Bandwidth of antenna is defined as the range of frequencies over which the
+parameters of the antenna remain stable or consistent.
+For Half Power Bemwidth or HPBW, move 3dB below peak of main lobe on either side.
+Radiation Null represents directions in which the radiation intensity is
+zero or null.
+Gain includes losses(mostly expressed in dB). Gain=Directivity*Efficiency
+For a half wave dipole antenna fed in the center, the radiation resistance
+is approximately equal to 70 ohms.
+Plane of electric field defines the polarization of the electromagnetic wave.
+Polarization of antenna is the plane of the antennas radiating electric field.
+Common polarizations are horizontal/vertical. Transmitter and receiver antenna
+polarization need to macth for optimum signal strength.
+In a linear array, if the phase difference between any two elements is
+zero, then it will result in a broadside array, else it will result
+in an endfire array.
+In the principle of pattern multiplication, the resultant number of lobes 
+in the final pattern would be the sum of the number of lobes in the unit
+pattern and the number of lobes in the group pattern, roughly. Take 
+the example of 4 wires excited in phase, separated by a distance of 
+lambda/2.

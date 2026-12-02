@@ -11,7 +11,7 @@ The September 2026 paper is the evidence: ideal op-amp, GBW/CMRR, and a BJT diff
 2. [[Thevenin and Norton]] — Alexander
 3. Diode as a switch and clipper — Boylestad **1.6–1.9**, **2.8**
 4. BJT operation and Q-point — Boylestad **3.3–3.6**, **4.2**, **4.5**, **4.13–4.14** (current mirror and current source: the tail of a diff pair)
-5. Gain, \(Z_{in}\), \(Z_{out}\), \(r_e=V_T/I_E\) — Boylestad **5.4** and **5.15**
+5. Gain, $Z_{in}$, $Z_{out}$, $r_e=V_T/I_E$ — Boylestad **5.4** and **5.15**
 6. Diff pair, CMRR, gain–bandwidth — Boylestad **10.2**, **10.7**, **10.9**. This is ACD Q4–Q6.
 
 **Leave closed:** Boylestad ch. 6–8 (FETs), **5.19–5.22** (hybrid and hybrid-π), ch. 12–17, and most of ch. 2 (rectifiers). Ch. 11 op-amp applications overlap Gaikwad; use Gaikwad for those.

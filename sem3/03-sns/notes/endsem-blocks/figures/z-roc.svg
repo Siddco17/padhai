@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Z-plane ROC and the final-value trap</title>
+  <rect width="760" height="460" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Causal is outside the outermost pole. Stable needs the unit circle in the ROC.</text>
+
+  <text x="20" y="56" font-size="13" font-weight="700" fill="#2a6f97">NOV 2022 Q9</text>
+  <line x1="40" y1="190" x2="340" y2="190" stroke="#e4ddd4"/>
+  <line x1="190" y1="70" x2="190" y2="310" stroke="#e4ddd4"/>
+  <circle cx="190" cy="190" r="100" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+  <circle cx="190" cy="190" r="50" fill="none" stroke="#c45c26" stroke-dasharray="4 3"/>
+  <text x="232" y="186" font-size="18" font-weight="700" fill="#c45c26">×</text>
+  <text x="248" y="176" font-size="12" fill="#c45c26">1/2</text>
+  <text x="282" y="186" font-size="18" font-weight="700" fill="#c45c26">×</text>
+  <text x="278" y="208" font-size="12" fill="#c45c26">1</text>
+  <text x="40" y="340" font-size="13" fill="#1a1a1a">Dashed circle is |z| = 1/2. Solid is |z| = 1.</text>
+  <text x="40" y="362" font-size="13" fill="#1a1a1a">Causal ROC: |z| &gt; 1.</text>
+  <text x="40" y="384" font-size="13" fill="#c45c26">Pole on the unit circle: strict DTFT fails.</text>
+  <text x="40" y="406" font-size="13" fill="#555">Causal h[n] = [2/3 − (1/3)(1/2)^n] u[n].</text>
+
+  <text x="420" y="56" font-size="13" font-weight="700" fill="#c45c26">FINAL VALUE TRAP · Q6</text>
+  <line x1="430" y1="190" x2="720" y2="190" stroke="#e4ddd4"/>
+  <line x1="575" y1="80" x2="575" y2="300" stroke="#e4ddd4"/>
+  <circle cx="575" cy="190" r="90" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+  <text x="478" y="186" font-size="18" font-weight="700" fill="#c45c26">×</text>
+  <text x="450" y="208" font-size="12">z = −1</text>
+  <text x="656" y="186" font-size="18" font-weight="700" fill="#c45c26">×</text>
+  <text x="640" y="208" font-size="12">z = +1</text>
+  <text x="420" y="340" font-size="13" fill="#1a1a1a">Blind FVT returns 1/2.</text>
+  <text x="420" y="362" font-size="13" fill="#1a1a1a">The sequence keeps flipping 1, 0, 1, 0.</text>
+  <text x="420" y="384" font-size="13" fill="#555">A pole of (1 − z^(−1))X stays at z = −1.</text>
+  <text x="420" y="406" font-size="13" fill="#555">FVT needs every remaining pole inside |z| &lt; 1.</text>
+  <text x="20" y="440" font-size="13" fill="#555">Same algebra 1/(1 − a z^(−1)): |z| &gt; |a| is a^n u[n]. |z| &lt; |a| is −a^n u[−n−1].</text>
+</svg>

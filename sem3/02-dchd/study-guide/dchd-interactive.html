@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCHD drills</title>
+<style>
+  :root {
+    --paper: #f4efe6;
+    --ink: #1c1915;
+    --teal: #0f5c56;
+    --soft: #e6f2f0;
+    --line: #d9d0c1;
+    --rust: #9a3b1d;
+    --gold: #8a6a22;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 "Iowan Old Style", Palatino, Georgia, serif;
+  }
+  header, main { max-width: 880px; margin: 0 auto; padding: 28px 20px; }
+  header { padding-bottom: 0; }
+  h1 { font-weight: 500; font-size: 32px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  h2 { font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+  .lede { color: #5e584e; margin-top: 0; }
+  a { color: var(--teal); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 18px 16px; margin: 16px 0 22px;
+  }
+  label { display: block; font: 13px/1.3 "Avenir Next", "Segoe UI", sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #5e584e; margin: 10px 0 4px; }
+  input, select, button {
+    font: 16px/1.3 "Avenir Next", "Segoe UI", sans-serif;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  button { background: var(--teal); color: white; border-color: var(--teal); cursor: pointer; }
+  button.ghost { background: transparent; color: var(--teal); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .out {
+    margin-top: 12px; background: var(--soft); border-radius: 10px; padding: 12px 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .out b { font-weight: 600; }
+  table.k { border-collapse: collapse; margin-top: 8px; }
+  table.k th, table.k td {
+    width: 64px; height: 52px; text-align: center; border: 1px solid var(--line);
+    font: 18px/1 "Avenir Next", sans-serif;
+  }
+  table.k th { height: 32px; font-size: 13px; color: #5e584e; background: #f7f3ea; font-weight: 500; }
+  table.k td { cursor: pointer; background: #fff; }
+  table.k td.on { background: #cfe7e3; }
+  table.k td.dc { background: #f3e3b8; }
+  .legend { font: 14px/1.4 "Avenir Next", sans-serif; color: #5e584e; }
+  .sop { font-size: 18px; }
+  .ffgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .pill { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #fff; cursor: pointer; text-align: center; }
+  .pill.on { border-color: var(--teal); background: var(--soft); }
+  .muted { color: #5e584e; font-size: 14px; }
+  code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header>
+  <p class="muted"><a href="DCHD-Study-Guide.html">Back to the study guide</a></p>
+  <h1>DCHD drills</h1>
+  <p class="lede">Three things the paper actually makes you do by hand: change base, circle a K-map, and pick the flip-flop input. The answers update as you type. The printable guide is the PDF next to this file.</p>
+</header>
+<main>
+  <section>
+    <h2>Base, complement, Gray</h2>
+    <div class="row">
+      <div>
+        <label for="num">Number</label>
+        <input id="num" value="3A7F.8" size="16" autocomplete="off">
+      </div>
+      <div>
+        <label for="from">From base</label>
+        <input id="from" type="number" min="2" max="16" value="16" style="width:80px">
+      </div>
+      <div>
+        <label for="to">To base</label>
+        <input id="to" type="number" min="2" max="16" value="2" style="width:80px">
+      </div>
+      <button id="conv" type="button">Convert</button>
+    </div>
+    <p class="muted">Digits above 9 are A–F. A fraction keeps going until it repeats or hits 8 places. Grouping still wins for 2↔8 and 2↔16: do those in your head, use this to check.</p>
+    <div class="out" id="convout">Type a number.</div>
+    <div class="row" style="margin-top:14px">
+      <div>
+        <label for="bits">Bit pattern</label>
+        <input id="bits" value="01011011" size="16" autocomplete="off">
+      </div>
+      <button id="graybtn" type="button" class="ghost">Binary ↔ Gray</button>
+      <button id="twos" type="button" class="ghost">1’s and 2’s complement</button>
+    </div>
+    <div class="out" id="codeout">Gray and complement land here.</div>
+  </section>
+
+  <section>
+    <h2>4-variable K-map</h2>
+    <p class="muted">Click a cell to cycle 0 → 1 → d → 0. Rows are AB, columns are CD, both in Gray order. The expression is a minimum sum of products. Don’t-cares may be used and are never required.</p>
+    <table class="k" id="kmap"></table>
+    <p class="legend">Teal = 1 &nbsp;·&nbsp; gold = don’t-care &nbsp;·&nbsp; white = 0</p>
+    <div class="out sop" id="sop">F = 0</div>
+    <p class="muted" id="covers"></p>
+    <button id="resetk" type="button" class="ghost">Clear map</button>
+  </section>
+
+  <section>
+    <h2>Flip-flop next state and excitation</h2>
+    <p class="muted">Pick the present Q and the inputs. The next Q is the characteristic equation. The lower row is the reverse question the counter design asks: given Q → Q⁺, what do you tie to the pins?</p>
+    <div class="ffgrid" id="ffpick"></div>
+    <div class="row" id="pins"></div>
+    <div class="out" id="ffout"></div>
+  </section>
+</main>
+<script>
+const DIGITS = "0123456789ABCDEF";
+
+function parseNum(text, base) {
+  text = text.trim().toUpperCase().replace(/\s/g, "");
+  if (!text) throw new Error("empty");
+  const neg = text.startsWith("-");
+  if (neg) text = text.slice(1);
+  const parts = text.split(".");
+  if (parts.length > 2) throw new Error("two points");
+  const val = (s) => {
+    if (!s) return 0;
+    let n = 0;
+    for (const ch of s) {
+      const d = DIGITS.indexOf(ch);
+      if (d < 0 || d >= base) throw new Error("bad digit " + ch);
+      n = n * base + d;
+    }
+    return n;
+  };
+  let ip = val(parts[0] || "0");
+  let fp = 0, scale = 1;
+  if (parts[1]) {
+    for (const ch of parts[1]) {
+      const d = DIGITS.indexOf(ch);
+      if (d < 0 || d >= base) throw new Error("bad digit " + ch);
+      scale *= base;
+      fp = fp * base + d;
+    }
+  }
+  const n = ip + fp / scale;
+  return neg ? -n : n;
+}
+
+function formatInt(n, base) {
+  if (n === 0) return "0";
+  let s = "";
+  let x = Math.abs(Math.trunc(n));
+  while (x > 0) {
+    s = DIGITS[x % base] + s;
+    x = Math.floor(x / base);
+  }
+  return (n < 0 ? "-" : "") + s;
+}
+
+function formatNum(n, base) {
+  const neg = n < 0;
+  n = Math.abs(n);
+  const ip = Math.floor(n + 1e-12);
+  let frac = n - ip;
+  let s = formatInt(ip, base);
+  if (frac > 1e-12) {
+    s += ".";
+    const seen = new Map();
+    let digits = "";
+    for (let i = 0; i < 12 && frac > 1e-12; i++) {
+      const key = frac.toFixed(10);
+      if (seen.has(key)) {
+        const at = seen.get(key);
+        digits = digits.slice(0, at) + "(" + digits.slice(at) + ")";
+        frac = 0;
+        break;
+      }
+      seen.set(key, digits.length);
+      frac *= base;
+      const d = Math.floor(frac + 1e-12);
+      digits += DIGITS[d];
+      frac -= d;
+    }
+    s += digits;
+    if (frac > 1e-8) s += "…";
+  }
+  return (neg ? "-" : "") + s;
+}
+
+function showConv() {
+  const out = document.getElementById("convout");
+  try {
+    const baseFrom = +document.getElementById("from").value;
+    const baseTo = +document.getElementById("to").value;
+    const n = parseNum(document.getElementById("num").value, baseFrom);
+    const dec = formatNum(n, 10);
+    out.innerHTML = "<b>Decimal</b> " + dec + "<br><b>Base " + baseTo + "</b> " + formatNum(n, baseTo);
+  } catch (e) {
+    out.textContent = "Check the digits. Each digit must be smaller than the source base.";
+  }
+}
+document.getElementById("conv").onclick = showConv;
+document.getElementById("num").addEventListener("input", showConv);
+showConv();
+
+function grayOf(bin) {
+  const b = bin.trim();
+  if (!/^[01]+$/.test(b)) return null;
+  let g = b[0];
+  for (let i = 1; i < b.length; i++) g += b[i - 1] === b[i] ? "0" : "1";
+  return g;
+}
+function binOfGray(g) {
+  if (!/^[01]+$/.test(g)) return null;
+  let b = g[0];
+  for (let i = 1; i < g.length; i++) b += b[i - 1] === g[i] ? "0" : "1";
+  return b;
+}
+document.getElementById("graybtn").onclick = () => {
+  const raw = document.getElementById("bits").value.trim();
+  const g = grayOf(raw);
+  const box = document.getElementById("codeout");
+  if (!g) { box.textContent = "Use only 0 and 1 for Gray."; return; }
+  box.innerHTML = "<b>Binary</b> " + raw + "<br><b>Gray</b> " + g + "<br><b>Gray back to binary</b> " + binOfGray(g);
+};
+document.getElementById("twos").onclick = () => {
+  const raw = document.getElementById("bits").value.trim();
+  const box = document.getElementById("codeout");
+  if (!/^[01]+$/.test(raw)) { box.textContent = "Use only 0 and 1."; return; }
+  const ones = raw.replace(/./g, c => c === "0" ? "1" : "0");
+  let twos = ones.split("");
+  let carry = 1;
+  for (let i = twos.length - 1; i >= 0; i--) {
+    const s = (twos[i] === "1" ? 1 : 0) + carry;
+    twos[i] = String(s % 2);
+    carry = s > 1 ? 1 : 0;
+  }
+  box.innerHTML = "<b>Original</b> " + raw + "<br><b>1’s</b> " + ones + "<br><b>2’s</b> " + twos.join("") + (carry ? " (carry out of the top bit — the width was too small if you needed a negative of a positive that already used the sign bit)" : "");
+};
+
+const rowL = ["00", "01", "11", "10"];
+const colL = ["00", "01", "11", "10"];
+const cells = {};
+function cellIndex(ab, cd) {
+  return parseInt(ab + cd, 2);
+}
+const table = document.getElementById("kmap");
+function drawMap() {
+  let html = "<tr><th>AB\\CD</th>" + colL.map(c => "<th>" + c + "</th>").join("") + "</tr>";
+  for (const ab of rowL) {
+    html += "<tr><th>" + ab + "</th>";
+    for (const cd of colL) {
+      const id = ab + cd;
+      const v = cells[id] || 0;
+      const cls = v === 1 ? "on" : v === "d" ? "dc" : "";
+      const label = v === "d" ? "d" : String(v);
+      html += `<td class="${cls}" data-id="${id}">${label}<div class="muted">${cellIndex(ab, cd)}</div></td>`;
+    }
+    html += "</tr>";
+  }
+  table.innerHTML = html;
+  table.querySelectorAll("td").forEach(td => td.onclick = () => {
+    const id = td.dataset.id;
+    const v = cells[id] || 0;
+    cells[id] = v === 0 ? 1 : v === 1 ? "d" : 0;
+    if (cells[id] === 0) delete cells[id];
+    drawMap();
+    solveMap();
+  });
+}
+
+function combine(a, b) {
+  let diff = -1;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      if (diff !== -1 || a[i] === "-" || b[i] === "-") return null;
+      diff = i;
+    }
+  }
+  if (diff < 0) return null;
+  return a.slice(0, diff) + "-" + a.slice(diff + 1);
+}
+function solveMap() {
+  const ones = [], dcs = [];
+  for (const ab of rowL) for (const cd of colL) {
+    const id = ab + cd;
+    const v = cells[id] || 0;
+    const m = cellIndex(ab, cd);
+    if (v === 1) ones.push(m);
+    else if (v === "d") dcs.push(m);
+  }
+  const sop = document.getElementById("sop");
+  const cov = document.getElementById("covers");
+  if (!ones.length) { sop.textContent = "F = 0"; cov.textContent = ""; return; }
+  const terms = [...new Set(ones.concat(dcs))].sort((a,b)=>a-b);
+  let cur = new Map();
+  for (const t of terms) {
+    const s = t.toString(2).padStart(4, "0");
+    const k = s.split("").filter(c => c === "1").length;
+    if (!cur.has(k)) cur.set(k, new Set());
+    cur.get(k).add(s);
+  }
+  const primes = new Set();
+  while (true) {
+    const used = new Set();
+    const nxt = new Map();
+    const keys = [...cur.keys()].sort((a,b)=>a-b);
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (keys[i + 1] !== keys[i] + 1) continue;
+      for (const a of cur.get(keys[i])) for (const b of cur.get(keys[i + 1])) {
+        const c = combine(a, b);
+        if (c) {
+          used.add(a); used.add(b);
+          const k = c.split("").filter(ch => ch === "1").length;
+          if (!nxt.has(k)) nxt.set(k, new Set());
+          nxt.get(k).add(c);
+        }
+      }
+    }
+    for (const g of cur.values()) for (const a of g) if (!used.has(a)) primes.add(a);
+    if (nxt.size === 0) break;
+    cur = nxt;
+  }
+  const bit = m => m.toString(2).padStart(4, "0");
+  const covers = (pi, m) => { const s = bit(m); return [...pi].every((p,i) => p === "-" || p === s[i]); };
+  const chart = {};
+  for (const pi of primes) chart[pi] = ones.filter(m => covers(pi, m));
+  const pis = Object.keys(chart).filter(pi => chart[pi].length);
+  let best = null;
+  const choose = (start, picked) => {
+    const got = new Set();
+    for (const pi of picked) chart[pi].forEach(m => got.add(m));
+    if (got.size === ones.length) {
+      const lits = picked.reduce((n, p) => n + [...p].filter(c => c !== "-").length, 0);
+      if (!best || picked.length < best.picked.length || (picked.length === best.picked.length && lits < best.lits)) {
+        best = { picked: picked.slice(), lits };
+      }
+      return;
+    }
+    if (best && picked.length >= best.picked.length) return;
+    for (let i = start; i < pis.length; i++) {
+      picked.push(pis[i]);
+      choose(i + 1, picked);
+      picked.pop();
+    }
+  };
+  choose(0, []);
+  const names = "ABCD";
+  const term = pi => [...pi].map((p,i) => p === "-" ? "" : p === "1" ? names[i] : names[i] + "'").join("") || "1";
+  sop.textContent = "F = " + best.picked.map(term).join(" + ");
+  cov.textContent = "Prime implicants used: " + best.picked.map(term).join(", ") + ". Groups of 2, 4 or 8 only. A 1 that sits in just one prime is essential.";
+}
+document.getElementById("resetk").onclick = () => { for (const k in cells) delete cells[k]; drawMap(); solveMap(); };
+drawMap(); solveMap();
+
+const FFS = {
+  SR: {
+    pins: ["S", "R"],
+    next: (q, p) => {
+      const [S, R] = p;
+      if (S && R) return "invalid (both 1)";
+      if (S) return "1";
+      if (R) return "0";
+      return String(q);
+    },
+    excite: (q, qp) => {
+      if (q === 0 && qp === 0) return "S = 0, R = X";
+      if (q === 0 && qp === 1) return "S = 1, R = 0";
+      if (q === 1 && qp === 0) return "S = 0, R = 1";
+      return "S = X, R = 0";
+    }
+  },
+  JK: {
+    pins: ["J", "K"],
+    next: (q, p) => {
+      const [J, K] = p;
+      if (!J && !K) return String(q);
+      if (J && !K) return "1";
+      if (!J && K) return "0";
+      return String(1 - q);
+    },
+    excite: (q, qp) => {
+      if (q === 0 && qp === 0) return "J = 0, K = X";
+      if (q === 0 && qp === 1) return "J = 1, K = X";
+      if (q === 1 && qp === 0) return "J = X, K = 1";
+      return "J = X, K = 0";
+    }
+  },
+  D: {
+    pins: ["D"],
+    next: (q, p) => String(p[0]),
+    excite: (q, qp) => "D = " + qp
+  },
+  T: {
+    pins: ["T"],
+    next: (q, p) => String(q ^ p[0]),
+    excite: (q, qp) => "T = " + (q === qp ? 0 : 1)
+  }
+};
+let cur = "JK";
+const pick = document.getElementById("ffpick");
+function drawFF() {
+  pick.innerHTML = Object.keys(FFS).map(n => `<div class="pill ${n===cur?"on":""}" data-ff="${n}">${n}</div>`).join("");
+  pick.querySelectorAll(".pill").forEach(el => el.onclick = () => { cur = el.dataset.ff; drawFF(); });
+  const pins = document.getElementById("pins");
+  const spec = FFS[cur];
+  pins.innerHTML = `<div><label>Present Q</label><select id="q"><option>0</option><option>1</option></select></div>` +
+    spec.pins.map(name => `<div><label>${name}</label><select id="p-${name}"><option>0</option><option>1</option></select></div>`).join("") +
+    `<div><label>Wanted Q⁺</label><select id="qp"><option>0</option><option>1</option></select></div>` +
+    `<button id="goff" type="button">Update</button>`;
+  document.getElementById("goff").onclick = () => {
+    const q = +document.getElementById("q").value;
+    const p = spec.pins.map(name => +document.getElementById("p-" + name).value);
+    const qp = +document.getElementById("qp").value;
+    document.getElementById("ffout").innerHTML =
+      "<b>Next Q</b> " + spec.next(q, p) + "<br><b>To make Q go to " + qp + "</b> " + spec.excite(q, qp);
+  };
+  document.getElementById("goff").onclick();
+}
+drawFF();
+</script>
+</body>
+</html>

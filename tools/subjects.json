@@ -1,0 +1,617 @@
+[
+  {
+    "id": "la",
+    "driveKey": "01-linear-algebra",
+    "drive": "https://drive.google.com/drive/folders/1P0RjF6NT_j9G_nlYlOWYZSAVeu_nvPWf",
+    "name": "Linear Algebra for Machine Learning Applications",
+    "code": "ECL3xx",
+    "ltp": "3-0-0",
+    "credits": "3 DC theory",
+    "risk": "ok",
+    "books": "Strang (primary). Boyd when optimization starts. Papoulis; Meyer.",
+    "blurb": "Department-core math for signals, estimation, and ML: least squares, subspaces, eigen/SVD, then convex optimization. No lab. Numeric code is still ECL3xx in the coursebook. Pairs with FoML when PCA and least squares appear.",
+    "outcomes": [
+      "Apply vector-space ideas to represent and analyze signals",
+      "Compute eigenvalues/eigenvectors and use them in signal and system analysis",
+      "Use optimization for parameter estimation and ML training",
+      "Simulate random processes with Monte Carlo for comms / signal processing",
+      "Connect linear algebra to MIMO, PCA, and detection"
+    ],
+    "units": [
+      {
+        "title": "Linear algebra for estimation and ML",
+        "topics": [
+          "Systems of linear equations and least-squares solutions",
+          "Projection theorem; linear detectors",
+          "Covariance matrices and principal components",
+          "Signal subspace methods",
+          "Feature extraction with linear algebra"
+        ]
+      },
+      {
+        "title": "Vector spaces and signal representation",
+        "topics": [
+          "Basis, dimension, linear independence",
+          "Inner product spaces and orthogonality",
+          "Orthonormal bases; Gram–Schmidt",
+          "Continuous and discrete signal-space representation",
+          "Complete orthonormal sets"
+        ]
+      },
+      {
+        "title": "Eigenvectors, eigenvalues, decompositions",
+        "topics": [
+          "Eigenvalues / eigenvectors: properties and interpretation",
+          "Diagonalization and spectral decomposition",
+          "SVD for ML (PCA)",
+          "Channel modeling, beamforming, dimensionality reduction"
+        ]
+      },
+      {
+        "title": "Optimization fundamentals",
+        "topics": [
+          "Problem formulation: objective and constraints",
+          "Convex sets / functions; optimality conditions",
+          "Unconstrained: gradient descent, Newton",
+          "Constrained: Lagrange multipliers, KKT",
+          "Parameter tuning in ML; resource allocation in communications"
+        ]
+      }
+    ],
+    "tips": [
+      "Use Strang + MIT 18.06 videos together",
+      "Tie every topic to signals: projection, least squares, eigen, SVD",
+      "Boyd only when syllabus hits GD / Lagrange / KKT",
+      "Tiny NumPy demos beat passive reading"
+    ],
+    "common": [
+      "Mixing row space / null space language in exams",
+      "Computing eigen without interpretation",
+      "Skipping least-squares geometry"
+    ]
+  },
+  {
+    "id": "dchd",
+    "driveKey": "02-dchd",
+    "driveLabKey": "02-dchd-lab",
+    "drive": "https://drive.google.com/drive/folders/1BM1RwNNibRMTeN4AvcC2dktET3yiORZz",
+    "driveLab": "https://drive.google.com/drive/folders/1w-2ag9YLYS79AZAf7qQC_ZltO4OzCPHv",
+    "name": "Digital Circuits and Hardware Design",
+    "code": "ECL216",
+    "ltp": "3-1-2",
+    "credits": "5 (theory+tutorial 3 + lab 2)",
+    "risk": "warn",
+    "books": "Kohavi/Jha; Mano (Verilog); Brown (VHDL).",
+    "blurb": "Highest-credit Sem 3 course. Combinational minimization, sequential/FSM design, HDL, FPGA CAD, and fault/hazard awareness. Theory+tutorial is 3 credits; lab is 2 credits of the same course.",
+    "outcomes": [
+      "Realize logic with combinational and sequential design principles",
+      "Understand digital system design fundamentals",
+      "Design complex digital systems",
+      "Identify and remove faults in digital systems",
+      "Use HDLs and realize circuits on FPGAs"
+    ],
+    "units": [
+      {
+        "title": "Combinational minimization",
+        "topics": [
+          "Quine–McCluskey method up to five variables, including don’t-cares"
+        ]
+      },
+      {
+        "title": "Sequential circuits",
+        "topics": [
+          "Registers and counters; async vs sync design",
+          "Moore and Mealy machines, overlapping and non-overlapping sequences",
+          "Memory elements, excitation tables, race-free design"
+        ]
+      },
+      {
+        "title": "FSMs, controllers, programmable logic",
+        "topics": [
+          "Finite state machines",
+          "Controller design: minimal flip-flop method and shift-register method",
+          "ASM charts, state assignment, minimization",
+          "PLA, FPGAs"
+        ]
+      },
+      {
+        "title": "HDL and CAD",
+        "topics": [
+          "Introduction to HDL; analysis and synthesis",
+          "CAD tools, netlists, placement, static timing analysis"
+        ]
+      },
+      {
+        "title": "Digital system design",
+        "topics": [
+          "Bus structure, simple processor, bit-counting circuit",
+          "Clock synchronization and timing"
+        ]
+      },
+      {
+        "title": "Async logic, memory, faults",
+        "topics": [
+          "Asynchronous sequential design; hazards",
+          "ROM, SRAM",
+          "Fault models and complexity",
+          "Programming FPGAs with a sample circuit / processor"
+        ]
+      }
+    ],
+    "lab": {
+      "title": "Lab — 10 experiments (2 of 5 credits)",
+      "items": [
+        "Sequential circuits",
+        "HDL programming (confirm Verilog vs VHDL in lab)",
+        "FPGA board implementation"
+      ]
+    },
+    "tips": [
+      "Highest credit course — never fall behind",
+      "Confirm Verilog vs VHDL day 1",
+      "After every tutorial: redo 2–3 problems same evening",
+      "Simulate HDL before the board",
+      "FSM / ASM / race-free design = scoring + viva gold"
+    ],
+    "common": [
+      "Async vs sync counter confusion",
+      "Mealy/Moore overlapping sequence mistakes",
+      "Leaving FPGA experiments undocumented"
+    ]
+  },
+  {
+    "id": "sns",
+    "driveKey": "03-sns",
+    "driveLabKey": "03-sns-lab",
+    "drive": "https://drive.google.com/drive/folders/1ynWWrkhsMD2dYo7IUFgM9zfX0hNm8Dzc",
+    "driveLab": "https://drive.google.com/drive/folders/13YO6oBE6crN0GifAc2GuCl3wB8Tm6Xp7",
+    "name": "Signals and Systems Analysis",
+    "code": "ECL211",
+    "ltp": "3-0-2",
+    "credits": "4 (theory 3 + lab 1)",
+    "risk": "ok",
+    "books": "Oppenheim (primary). Lathi if stuck. Refs: Ambardar; Ziemer; Proakis; Mitra; Haykin.",
+    "blurb": "Core signals course: CT/DT signals, LTI convolution, Fourier series/transform, sampling, Laplace and Z. Lab is MATLAB/Python. Feeds DSP, communications, and the IEM/audio track.",
+    "outcomes": [
+      "Classify systems and get LTI response via convolution",
+      "Analyze and synthesize spectra of CT periodic and aperiodic signals",
+      "Read system properties from impulse response and Fourier analysis",
+      "Relate sampling in time and frequency (including aliasing)",
+      "Apply spectral tools to CT and DT signals and systems"
+    ],
+    "units": [
+      {
+        "title": "CT and DT signals and systems",
+        "topics": [
+          "Energy and power; transformations of the independent variable",
+          "Periodic, even/odd, exponential and sinusoidal, complex exponential",
+          "Unit impulse and unit step",
+          "Systems and their properties"
+        ]
+      },
+      {
+        "title": "Linear time-invariant systems",
+        "topics": [
+          "Convolution integral / sum",
+          "Impulse representation of signals",
+          "Impulse response; properties of LTI systems"
+        ]
+      },
+      {
+        "title": "Fourier series and Fourier transform (CT and DT)",
+        "topics": [
+          "LTI response to complex exponentials",
+          "FS representation, convergence, properties, Parseval",
+          "FT of aperiodic signals, convergence, properties"
+        ]
+      },
+      {
+        "title": "Time and frequency characterization",
+        "topics": [
+          "Magnitude–phase representation of the FT",
+          "Frequency response of LTI systems",
+          "Linear vs nonlinear phase; group delay"
+        ]
+      },
+      {
+        "title": "Sampling",
+        "topics": [
+          "Sampling theorem; impulse-train sampling",
+          "Reconstruction by interpolation",
+          "Undersampling / aliasing",
+          "DT processing of CT signals; DT sampling, decimation, interpolation"
+        ]
+      },
+      {
+        "title": "Laplace and Z-transform",
+        "topics": [
+          "Region of convergence; inverse Laplace",
+          "Geometric evaluation of the FT from pole–zero plots",
+          "Properties; LTI analysis and characterization; interconnections"
+        ]
+      }
+    ],
+    "lab": {
+      "title": "Lab — coursebook experiment list (1 of 4 credits)",
+      "items": [
+        "Generate complex exponentials and real sinusoids",
+        "Even/odd symmetry under algebraic operations",
+        "Amplitude scaling and time shifting",
+        "Impulse-signal properties",
+        "Linearity, causality, stability of a given system",
+        "Discrete Fourier transform of a signal",
+        "Parseval for a sampled periodic square wave",
+        "Multiplication property for a sampled periodic triangle",
+        "Shifting property for a sampled periodic square wave",
+        "Symmetry properties for real and complex periodic square waves",
+        "Fourier-series properties under downsampling",
+        "Z-transform of a sequence"
+      ]
+    },
+    "tips": [
+      "Career + IEM core subject — protect weekly problem time",
+      "Master convolution + LTI properties early",
+      "Fourier: always ask what frequency content means physically",
+      "Sampling / aliasing: draw pictures",
+      "SnS lab scripts = portfolio material"
+    ],
+    "common": [
+      "Forgetting ROC for Laplace/Z",
+      "Mixing CT/DT formulas",
+      "Treating impulse as ‘infinity’ with no sifting property"
+    ]
+  },
+  {
+    "id": "emft",
+    "driveKey": "04-emft",
+    "drive": "https://drive.google.com/drive/folders/12RMdBvL-pM5CJsF58VwhGCaT_5OEz9CL",
+    "name": "Electromagnetic Fields",
+    "code": "ECL305",
+    "ltp": "3-1-0",
+    "credits": "4 (theory + tutorial, no lab)",
+    "risk": "danger",
+    "books": "Sadiku (primary). Hayt for the Physics-hole start. Cheng in the coursebook. Schaum / Irodov for drill.",
+    "blurb": "Vector calculus through electrostatics, magnetostatics, Maxwell, uniform plane waves, and reflection. No lab; weekly tutorial. Teaching plan is 44 lectures; Maxwell + time-varying is compressed into 3.",
+    "eval": "Mid 30 · End 50 · TA 20 (4 Moodle quizzes + 1 group test). Internals = (Mid + TA) × attendance multiplier. Stay above 75% or internals are cut; below 50% internals go to zero.",
+    "outcomes": [
+      "Apply vector calculus to static E and H fields in Cartesian, cylindrical, spherical coordinates",
+      "Compute fields due to charges and charge distributions",
+      "Solve electromagnetic boundary-value problems",
+      "Describe and analyze EM wave propagation in free space",
+      "Understand power associated with an EM wave"
+    ],
+    "units": [
+      {
+        "title": "Vector calculus (8 lectures)",
+        "topics": [
+          "Cartesian, cylindrical, spherical coordinates",
+          "Differential lengths, surfaces, volumes",
+          "Physical meaning of gradient, divergence, curl, Laplacian"
+        ]
+      },
+      {
+        "title": "Electrostatics (10 lectures)",
+        "topics": [
+          "Coulomb; E and D; Gauss and applications",
+          "Divergence theorem; potential and gradient",
+          "Dipole and dipole moment; energy in the electric field"
+        ]
+      },
+      {
+        "title": "Steady magnetic fields (10 lectures)",
+        "topics": [
+          "Biot–Savart; Ampere and applications",
+          "Curl and Stokes; B and flux",
+          "Scalar and vector magnetic potentials"
+        ]
+      },
+      {
+        "title": "Maxwell and time-varying fields (3 lectures)",
+        "topics": [
+          "Faraday; displacement current",
+          "Maxwell in point and integral form",
+          "Retarded potentials; boundary conditions"
+        ]
+      },
+      {
+        "title": "Uniform plane waves (8 lectures)",
+        "topics": [
+          "Maxwell in phasor form; wave equation in general and perfect-dielectric media",
+          "Solutions; intrinsic impedance, velocity, wavelength",
+          "Conductors vs dielectrics; skin depth; Poynting"
+        ]
+      },
+      {
+        "title": "Reflection of EM waves (5 lectures)",
+        "topics": [
+          "Normal incidence; standing waves",
+          "Laws of reflection; oblique incidence; Brewster’s angle"
+        ]
+      }
+    ],
+    "tips": [
+      "Eval: Mid 30 / End 50 / TA 20. Internals = (Mid+TA)×attendance; stay >75%",
+      "Physics was weak — same-day tutorials are mandatory",
+      "First 8 lectures are vector calculus — close those same-day",
+      "Maxwell + time-varying is only 3 lectures; be ready before that week",
+      "Keep a formula sheet: div, curl, Maxwell set, Poynting"
+    ],
+    "common": [
+      "Wrong coordinate system for the symmetry",
+      "Confusing E vs D, B vs H",
+      "Cramming waves without electrostatics comfort"
+    ]
+  },
+  {
+    "id": "acd",
+    "driveKey": "05-acd",
+    "driveLabKey": "05-acd-lab",
+    "drive": "https://drive.google.com/drive/folders/154n9V_zCdaGecmnv_xYrHYrXDTcHCZrz",
+    "driveLab": "https://drive.google.com/drive/folders/1o6foyK-w5qVnmn-xlf-K8MraokOfeH3m",
+    "name": "Analog Circuit Design",
+    "code": "ECL308",
+    "ltp": "3-0-2",
+    "credits": "4 (theory 3 + lab 1)",
+    "risk": "warn",
+    "books": "Gaikwad (primary). Tobey/Graeme/Huelsman. Refs: Franco; Fiore; Sedra/Smith; Roy Choudhary.",
+    "blurb": "Op-amp configurations, 741 parameters, linear and nonlinear applications, active filters, oscillators, ADC/DAC, and 555 / 565 / 723 ICs. Prerequisite: Electronic Circuits (ECLA102). Lab is design + Multisim/T-spice.",
+    "outcomes": [
+      "Know op-amps using BJT and FET in depth",
+      "Use op-amp ICs for practical applications",
+      "Design op-amp circuits for embedded, comms, and instrumentation",
+      "Learn analog circuit design practice",
+      "Design analog filters"
+    ],
+    "units": [
+      {
+        "title": "Op-amp configurations",
+        "topics": [
+          "Inverting, non-inverting, differential",
+          "Negative feedback; voltage gain; Zin / Zout; bandwidth"
+        ]
+      },
+      {
+        "title": "Op-amp parameters and the 741",
+        "topics": [
+          "Input offset voltage; input bias and offset current; thermal drift",
+          "CMRR, PSRR, frequency response",
+          "741 IC parameters and internal circuit"
+        ]
+      },
+      {
+        "title": "Linear applications",
+        "topics": [
+          "DC/AC amplifiers, summing, differential, instrumentation amp",
+          "V-to-I and I-to-V (floating and grounded load)",
+          "Integrator, differentiator; constant-current sources"
+        ]
+      },
+      {
+        "title": "Nonlinear applications",
+        "topics": [
+          "Comparators, Schmitt trigger, clippers/clampers",
+          "Absolute-value, peak detectors, sample-and-hold",
+          "Log / antilog; half-wave and full-wave rectifiers",
+          "Function generators (square, triangle)"
+        ]
+      },
+      {
+        "title": "Active filters",
+        "topics": [
+          "First/second-order LPF, HPF, BPF, band-reject, all-pass",
+          "Design up to sixth order (equal-component and unity-gain methods)"
+        ]
+      },
+      {
+        "title": "Oscillators, converters, and analog ICs",
+        "topics": [
+          "RC and LC oscillators using op-amps; square/triangle generators",
+          "ADC and DAC types, design examples, performance parameters",
+          "LM555 timer applications",
+          "LM565 PLL principle and applications",
+          "LM723 voltage regulator (low/high voltage and current variants)"
+        ]
+      }
+    ],
+    "lab": {
+      "title": "Lab (1 of 4 credits)",
+      "items": [
+        "Op-amp characteristics (2–3 experiments)",
+        "Linear applications (3–4)",
+        "Nonlinear applications (3–4)",
+        "Filter design (2–3)",
+        "IC555 (2–3)",
+        "Simulation: linear, nonlinear, and 555 in Multisim or T-spice"
+      ]
+    },
+    "tips": [
+      "EDC was weak — patch Thevenin/KVL before each new topic",
+      "Know 741 params: offset, CMRR, slew, bandwidth",
+      "Design filters on paper, then Multisim/LTspice",
+      "Memorize 5 patterns: inverting, Schmitt, integrator, 2nd-order filter, 555 astable"
+    ],
+    "common": [
+      "Ignoring virtual ground conditions",
+      "Filter order / cutoff algebra errors",
+      "Lab without calculated resistor values"
+    ]
+  },
+  {
+    "id": "mni",
+    "driveKey": "06-mni",
+    "driveLabKey": "06-mni-lab",
+    "drive": "https://drive.google.com/drive/folders/1_rukx9_DuLOlbxeYBJCQrLAqIDZWQ8_q",
+    "driveLab": "https://drive.google.com/drive/folders/14razay6zCxAqbrjL-ZQ_rHvqIxRwTf5T",
+    "name": "Measurements and Instrumentation",
+    "code": "ECL204",
+    "ltp": "3-0-2",
+    "credits": "4 (theory 3 + lab 1)",
+    "risk": "ok",
+    "books": "Bentley + Doebelin (prof “Doble”). Helfrick/Cooper. Refs: Sawhney; Kalsi; Bell.",
+    "blurb": "Metrology, errors, DC/AC bridges, analog instruments, temperature/pressure/flow sensors, ADC/DAC, displays, and signal conditioning. Lab plus an ultrasonic liquid-level mini-project.",
+    "outcomes": [
+      "Use formal metrology when designing measurement systems",
+      "Comprehend measurement errors and how to correct them",
+      "Select sensors / instruments for a process",
+      "Examine operating principles of widely used instruments",
+      "Design signal-conditioning circuits and display devices"
+    ],
+    "units": [
+      {
+        "title": "Introduction and errors",
+        "topics": [
+          "Static and dynamic characteristics",
+          "Errors and statistical analysis",
+          "Least-squares fit of experimental data"
+        ]
+      },
+      {
+        "title": "Bridges and analog instruments",
+        "topics": [
+          "DC: Wheatstone, Kelvin",
+          "AC: inductance and capacitance measurement",
+          "PMMC, DC ammeters, series/shunt ohmmeters, VOM",
+          "Watt-hour meter, instrument transformers, power-factor meter, Q-meter"
+        ]
+      },
+      {
+        "title": "Process sensors",
+        "topics": [
+          "Temperature: RTD, thermistor, thermocouple (laws, CJC), radiation and optical pyrometers",
+          "Pressure: strain gauges, Bourdon, bellows, diaphragms; piezoelectric; LVDT elastic elements",
+          "Flow: classification, differential-pressure, electromagnetic, hot-wire anemometer",
+          "Hall-effect and ultrasonic sensors"
+        ]
+      },
+      {
+        "title": "Converters, analysers, displays, conditioning",
+        "topics": [
+          "ADC: flash, single/dual-slope, SAR, sigma-delta",
+          "DAC: weighted-R, R-2R; ADC/DAC characteristics",
+          "Period, time, frequency measurement; Q-meter",
+          "CRT / DSO / spectrum analyzer",
+          "Signal-conditioning design; IEEE-488 bus"
+        ]
+      }
+    ],
+    "lab": {
+      "title": "Lab + mini-project (1 of 4 credits)",
+      "items": [
+        "LVDT characteristics",
+        "Pressure-cell characteristics",
+        "Thermistor characteristics and signal-conditioning design",
+        "Torque measurement",
+        "Strain measurement",
+        "Liquid-level measurement",
+        "Linear regression in MATLAB; filtering for noisy measurements",
+        "Capacitance measurement with signal conditioning",
+        "R-2R DAC design",
+        "Mini-project: liquid-level measurement using an ultrasonic sensor"
+      ]
+    },
+    "tips": [
+      "One-page sheet per sensor/bridge = easy marks",
+      "Static/dynamic characteristics + error stats early",
+      "Finish ultrasonic liquid-level mini-project early",
+      "ADC/DAC types: flash, SAR, dual-slope, R-2R — compare table"
+    ],
+    "common": [
+      "Mixing accuracy / precision / resolution",
+      "Bridge balance conditions half-remembered",
+      "Lab curves without error discussion"
+    ]
+  },
+  {
+    "id": "foml",
+    "driveKey": "07-fundamentals-of-ml",
+    "driveLabKey": "07-fundamentals-of-ml-lab",
+    "drive": "https://drive.google.com/drive/folders/1UQikhwmZtOb4TVHn-LekU_utYs5URGbT",
+    "driveLab": "https://drive.google.com/drive/folders/1GWh7NuQbMhX8bUDXQsQlLuC0L8amZPZR",
+    "name": "Fundamentals of Machine Learning",
+    "code": "CSL2XX",
+    "ltp": "3-0-2",
+    "credits": "4 OC (theory 3 + lab 1)",
+    "risk": "warn",
+    "books": "Mitchell (primary). Deisenroth MML. Géron for lab. Alpaydin still optional.",
+    "blurb": "CSE open course: probability and Naive Bayes, supervised/unsupervised paradigms, linear models, neural nets and backprop, trees/KNN/k-means, then features/PCA and engineering case studies. Lab is 25% of the grade and includes a real-life project. Prerequisite: CSL101. Confirm the final numeric code on registration.",
+    "eval": "Mid-sem 25% · End-sem 50% · Lab 25%. Lab decides AA as much as the endsem.",
+    "outcomes": [
+      "Understand popular ML algorithms and their math",
+      "Implement algorithms with basic ML libraries",
+      "Apply ML across domains",
+      "Get exposure to high-level ML libraries / frameworks"
+    ],
+    "units": [
+      {
+        "title": "Mathematics for ML (~3 weeks)",
+        "topics": [
+          "Basic probability, Bayes rule, continuous/discrete",
+          "Parameter estimation: method of moments, MLE",
+          "Naive Bayes / Gaussian NB (single and multiple features)",
+          "Decision boundary, error estimation, precision, recall, confusion matrix"
+        ]
+      },
+      {
+        "title": "Introduction to ML (~2 weeks)",
+        "topics": [
+          "Motivation and role of ML",
+          "Supervised, unsupervised, and brief other paradigms",
+          "Train / validation / test; error estimation",
+          "Classification, regression, clustering"
+        ]
+      },
+      {
+        "title": "Basics of ML (~2 weeks)",
+        "topics": [
+          "Linear classifiers",
+          "Linear regression; errors, losses, correlations",
+          "Train / validation / test split",
+          "Generalization and overfitting"
+        ]
+      },
+      {
+        "title": "Neural network learning (~3 weeks)",
+        "topics": [
+          "Intro to ANNs",
+          "Backpropagation, gradient descent, perceptron / delta learning",
+          "MLP for classification and regression",
+          "Regularization and early stopping"
+        ]
+      },
+      {
+        "title": "Selected algorithms (~2 weeks)",
+        "topics": [
+          "Non-parametric: decision trees; nearest neighbors / KNN",
+          "Unsupervised: k-means; hierarchical clustering"
+        ]
+      },
+      {
+        "title": "Applications to engineering (~2 weeks)",
+        "topics": [
+          "Feature generation (images, time series), selection, dimensionality reduction, PCA",
+          "Survey of domain problems and common models"
+        ]
+      }
+    ],
+    "lab": {
+      "title": "Lab (1 of 4 credits, 25% of course grade)",
+      "items": [
+        "Implement Bayesian learning; linear regression + neural nets; decision trees; k-means",
+        "Compare models on datasets with proper metrics",
+        "Course project on a real-life problem"
+      ]
+    },
+    "tips": [
+      "Eval: Mid 25% · End 50% · Lab 25% — lab decides AA",
+      "Math unit: probability, Bayes, MLE, Naive Bayes, metrics",
+      "Then linear models → ANN/backprop → trees/KNN/k-means → PCA",
+      "NumPy first, then sklearn/keras; start real-life project by mid-sem",
+      "Synergy with Linear Algebra for ML (PCA / least squares)"
+    ],
+    "common": [
+      "Coasting on lab/project until late",
+      "Memorizing sklearn without metrics/overfitting intuition",
+      "Skipping probability unit then drowning in Naive Bayes"
+    ]
+  }
+]

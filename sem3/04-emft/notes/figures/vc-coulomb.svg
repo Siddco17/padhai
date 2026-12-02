@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="680" height="280" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">aR points from the source charge to the point where you want E.</text>
+
+  <circle cx="90" cy="160" r="22" fill="#c45c26"/>
+  <text x="78" y="166" font-size="16" font-weight="700" fill="#fff">Q</text>
+  <text x="70" y="204" font-size="12" fill="#555">source</text>
+
+  <circle cx="420" cy="90" r="8" fill="#2a6f97"/>
+  <text x="434" y="86" font-size="16" font-weight="700" fill="#2a6f97">P</text>
+  <text x="434" y="106" font-size="12" fill="#555">field point</text>
+
+  <line x1="112" y1="150" x2="400" y2="98" stroke="#1a1a1a" stroke-width="2.5"/>
+  <polygon points="408,94 390,92 396,108" fill="#1a1a1a"/>
+  <text x="230" y="108" font-size="16" font-weight="700">R</text>
+
+  <line x1="90" y1="160" x2="90" y2="250" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="90" y1="250" x2="420" y2="250" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="420" y1="98" x2="420" y2="250" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="168" y="270" font-size="12" fill="#888">R joins the source to the field point</text>
+
+  <rect x="470" y="130" width="190" height="100" rx="8" fill="#fff" stroke="#e4ddd4"/>
+  <text x="486" y="158" font-size="14" fill="#1a1a1a">R = rP − rQ</text>
+  <text x="486" y="182" font-size="14" fill="#1a1a1a">aR = R / |R|</text>
+  <text x="486" y="208" font-size="13" fill="#555">Add the vectors.</text>
+</svg>

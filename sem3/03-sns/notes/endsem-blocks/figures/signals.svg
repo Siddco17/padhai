@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Time scaling, energy and power, property checks</title>
+  <rect width="760" height="420" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Factor a(t − b/a). Scale first, then shift. |a| &gt; 1 compresses.</text>
+
+  <text x="20" y="56" font-size="13" font-weight="700" fill="#2a6f97">x(t)</text>
+  <line x1="20" y1="120" x2="220" y2="120" stroke="#1a1a1a" stroke-width="1.3"/>
+  <polyline points="40,120 70,120 70,70 140,70 140,120 200,120" fill="none" stroke="#2a6f97" stroke-width="2.2"/>
+  <text x="70" y="140" font-size="12">0</text>
+  <text x="130" y="140" font-size="12">2</text>
+
+  <text x="250" y="56" font-size="13" font-weight="700" fill="#c45c26">x(2t) · compressed</text>
+  <line x1="250" y1="120" x2="450" y2="120" stroke="#1a1a1a" stroke-width="1.3"/>
+  <polyline points="270,120 300,120 300,70 335,70 335,120 420,120" fill="none" stroke="#c45c26" stroke-width="2.2"/>
+  <text x="300" y="140" font-size="12">0</text>
+  <text x="325" y="140" font-size="12">1</text>
+
+  <text x="480" y="56" font-size="13" font-weight="700" fill="#1a7a6d">x(t − 1) · shifted right</text>
+  <line x1="480" y1="120" x2="740" y2="120" stroke="#1a1a1a" stroke-width="1.3"/>
+  <polyline points="500,120 540,120 540,70 610,70 610,120 720,120" fill="none" stroke="#1a7a6d" stroke-width="2.2"/>
+  <text x="500" y="140" font-size="12">0</text>
+  <text x="530" y="140" font-size="12">1</text>
+  <text x="600" y="140" font-size="12">3</text>
+
+  <text x="20" y="180" font-size="13" font-weight="700" fill="#1a1a1a">WHICH CLASS</text>
+  <rect x="20" y="196" width="220" height="70" fill="#e7f3f1" stroke="#1a7a6d"/>
+  <text x="32" y="222" font-size="13" font-weight="700">Pulse on (0, 2)</text>
+  <text x="32" y="244" font-size="13">Energy 2. Power 0.</text>
+  <rect x="260" y="196" width="220" height="70" fill="#f8f1d8" stroke="#8a6818"/>
+  <text x="272" y="222" font-size="13" font-weight="700">Unit step</text>
+  <text x="272" y="244" font-size="13">Power 1/2 on (−T, T).</text>
+  <rect x="500" y="196" width="230" height="70" fill="#f8ebe3" stroke="#c45c26"/>
+  <text x="512" y="222" font-size="13" font-weight="700">Ramp t</text>
+  <text x="512" y="244" font-size="13">Neither. Both infinite.</text>
+
+  <text x="20" y="300" font-size="13" font-weight="700" fill="#1a1a1a">ONE SYSTEM, FIVE LINES</text>
+  <text x="20" y="324" font-size="13" fill="#1a1a1a">Linear: scale and add both survive. A constant added at the output breaks it.</text>
+  <text x="20" y="346" font-size="13" fill="#1a1a1a">Time-invariant: shift in, same shift out. y = t x(t) fails.</text>
+  <text x="20" y="368" font-size="13" fill="#1a1a1a">Causal: no x(t+1). Stable LTI: ∫|h| finite. cos(2n) is not periodic; cos(0.2π n) has period 10.</text>
+  <text x="20" y="396" font-size="13" fill="#555">Even part (x(t)+x(−t))/2. Odd part (x(t)−x(−t))/2. Sifting pulls out x(t0).</text>
+</svg>

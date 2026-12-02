@@ -38,11 +38,17 @@
 
 ## Current focus
 - 9 Sep 2026 mid is filed, **score not in**: [`notes/midsem-2026.md`](notes/midsem-2026.md). Photo in `resources/pyqs/MST_2026_Sep09.jpg`.
+- **Tutorials:** Tutorial 6 filed (`resources/20261016T055055Z_ceb5bf0b_T6.pdf`).
 - Mid is 30 of this course. Get the number onto [`../_meta/semester-plan.md`](../_meta/semester-plan.md) before shifting more hours. Attendance still multiplies internals.
 
 ## Log
 | Date | What I did | Next |
 |------|------------|------|
-| 2026-09-02 | Wrote MST-1 map, formula sheet, crash course (worked line/surface/Gauss + 2022/2023 PYQs) | Sit Block 0 from `notes/crash-course.md`; then Tutorial Sheet 2 Q1, Q7 and 2023 Feb Q3 |
+| 2026-11-24 | One-day numerical blocks in `notes/endsem-blocks/`, ordered by endsem PYQ marks | Sit block 1 (waves) first |
+| 2026-11-23 | Filed Students Official PYQs: `resources/pyqs/ECL305_End_May2026.jpg` (May 2026 endsem, rotated upright), `ECL305_End_Summer2024.pdf`, `ECL305_Mid_Feb2024.pdf` | May 2026 paper before Thu 26 |
+| 2026-11-20 | Filed Section B notes plus the 3rd-sem zip: `resources/notes/drive-sec-a/EMFT-CONTINUATION.pdf` (9 pp, intrinsic impedance and boundary conditions) and `EMFT-1.pdf` (78 pp), with the after-mid notebook, Poynting notes, solenoid, quiz, and `resources/pyqs/ACD-EMFT-papers.pdf` | Read the continuation against the summary sheet before Thu 26 |
+| 2026-11-19 | Formula sheet plus Sadiku worked examples and practice for vector calculus and electrostatics (`notes/vc-es-drill.md`) | Work the practice lines with the Answer covered, then the 9 Sep 2026 mid |
+| 2026-10-16 | Ingested Tutorial 6 (`T6.pdf`) | Work through Tutorial 6 boundary condition and wave problems |
 | 2026-09-23 | Filed 9 Sep 2026 mid (Slot E, 30 marks) | Add the score to the semester plan when it arrives |
+| 2026-09-02 | Wrote MST-1 map, formula sheet, crash course (worked line/surface/Gauss + 2022/2023 PYQs) | Sit Block 0 from `notes/crash-course.md`; then Tutorial Sheet 2 Q1, Q7 and 2023 Feb Q3 |
 | 2026-08-13 | Digitized teaching plan + eval scheme | Start vector-calculus close |

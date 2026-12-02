@@ -12,6 +12,10 @@ Log: [[sem3/01-linear-algebra/SESSION|SESSION]] · Drive: [folder](https://drive
 
 Department-core math for signals, estimation, and ML. No lab. Pairs with [[FoML]] the week [[PCA]] and [[Least squares]] appear.
 
+## Endsem
+
+Mon 23 Nov, Slot C, 2:00–5:00 pm. Study from [[sem3/01-linear-algebra/notes/endsem-study-sheet|the endsem sheet]]: syllabus order, formulas, solved questions, practice. Drill: [[sem3/01-linear-algebra/notes/endsem-question-booklet|question booklet]]. Cold read if the subject is still a blank: [[sem3/01-linear-algebra/notes/summary-sheet|summary sheet]]. Topic list: [[sem3/_meta/endsem-syllabus|endsem syllabus]]. No endsem PYQ in the vault; the September paper is the only filed script.
+
 ## Mid 2026 — score not in
 
 Paper (7 Sep, Slot C, 30 marks): [[sem3/01-linear-algebra/notes/midsem-2026|September 2026]].

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="680" height="300" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">Stokes: circulation around the rim equals curl through the cap.</text>
+
+  <ellipse cx="230" cy="180" rx="140" ry="48" fill="#e8eef3" stroke="#2a6f97" stroke-width="3"/>
+  <path d="M100,175 Q160,150 230,158" fill="none" stroke="#c45c26" stroke-width="3"/>
+  <polygon points="230,158 214,152 220,166" fill="#c45c26"/>
+  <path d="M250,200 Q300,214 350,185" fill="none" stroke="#c45c26" stroke-width="3"/>
+  <polygon points="350,185 334,184 340,198" fill="#c45c26"/>
+  <text x="150" y="140" font-size="14" font-weight="700" fill="#c45c26">dl</text>
+
+  <line x1="230" y1="175" x2="230" y2="70" stroke="#2a9d8f" stroke-width="3"/>
+  <polygon points="230,60 224,76 236,76" fill="#2a9d8f"/>
+  <text x="240" y="80" font-size="15" font-weight="700" fill="#1a7a6d">dS</text>
+
+  <rect x="420" y="80" width="240" height="150" rx="8" fill="#fff" stroke="#e4ddd4"/>
+  <text x="436" y="110" font-size="14" fill="#1a1a1a">∮ A·dl = ∬ (∇×A)·dS</text>
+  <text x="436" y="140" font-size="14" fill="#1a1a1a">Fingers follow dl.</text>
+  <text x="436" y="164" font-size="14" fill="#1a1a1a">Thumb is dS.</text>
+  <text x="436" y="196" font-size="13" fill="#555">Flip the cap and both</text>
+  <text x="436" y="214" font-size="13" fill="#555">sides change sign.</text>
+</svg>

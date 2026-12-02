@@ -1,216 +1,110 @@
-# Liquid-level measurement using hydrostatic pressure (gauge sensor)
-
-**Course:** ECL204 Measurements & Instrumentation (lab + mini-project, 15 of 100)  
-**Team:** Thrishanth, Siddharth Sharma  
-**Sensor (signup sheet):** pressure sensor  
-**Do not treat this file as finished numbers.** Main tables stay blank until the bottle, ruler, and MPS20N0040D + HX710B kit are on the bench. Appendix A is synthetic only, to show that the least-squares scripts run.
-
----
-
-## 1. Objective
-
-To realize a **measurement system** that reports liquid height \(h\) from gauge pressure at the base of a column, then to **calibrate** that system against an independent length standard and to report the usual static characteristics.
-
-This is the same measurand as the department’s ultrasonic liquid-level experiment, but the transduction is hydrostatic pressure (Unit 3: diaphragms, strain-gauge bridges) rather than time-of-flight.
+# VISVESVARAYA NATIONAL INSTITUTE OF TECHNOLOGY, NAGPUR
+## DEPARTMENT OF ELECTRONICS & COMMUNICATION ENGINEERING
+### ECL204: MEASUREMENT AND INSTRUMENTATION LABORATORY
+### LABORATORY MINI-PROJECT REPORT
+# Design and Study of an ESP32-S3 Guitar Pedal
 
 ---
 
-## 2. Principle of measurement
+## Candidate & Course Details
 
-For a liquid of density \(\rho\) in a gravitational field \(g\), the **gauge** pressure at depth \(h\) (free surface at atmospheric pressure \(P_\mathrm{atm}\)) is
-
-\[
-P = \rho g h.
-\]
-
-Rearranged, the measurand is
-
-\[
-h = \frac{P}{\rho g}.
-\]
-
-**Gauge vs absolute vs differential.** An absolute sensor (BMP280-class barometer) measures \(P_\mathrm{atm}+\rho g h\). Campus weather is order 1 kPa, which is already \(\sim 10\,\mathrm{cm}\) of water, so the calibration standard is lost in the atmosphere. A **gauge** sensor (or a differential sensor with one port to atmosphere) rejects \(P_\mathrm{atm}\) to first order. The MPS20N0040D-D on the HX710B module is used as a gauge device: one side of the diaphragm sees the tube, the other sees atmosphere.
-
-**Transducer.** The MPS20N0040D is a MEMS diaphragm with a piezoresistive **Wheatstone bridge** (input/output impedance typically 4–6 kΩ). Diaphragm deflection → strain → \(\Delta R\) → millivolt-level bridge output. Full-scale is specified near 40 kPa (\(\approx 4.1\,\mathrm{m}\) of water). A 30–50 cm bottle uses only a fraction of that span; the report must say so (use of a small part of FSO raises the relative importance of offset and hysteresis).
-
-The HX710B is a 24-bit delta-sigma ADC with a bridge front-end (same clocked DOUT/SCK protocol as HX711). It is **signal conditioning + ADC**, not I2C. Firmware never claims a factory pascal scale: the **chain** (sensor + ADC + averaging) is calibrated in one shot as
-
-\[
-h = a \cdot \mathrm{raw} + b.
-\]
-
-That is the same least-squares idea as the MATLAB linear-regression lab.
-
-**Air column.** The module is specified for non-corrosive **gas** on the port. Water is not admitted into the die. A short trapped-air tube couples hydrostatic pressure to the diaphragm. Any “air spring” nonlinearity is not modelled; it appears in the **linearity residual** after the fit. Bubbles are an error source (Section 7).
+| Field | Detail |
+|:---|:---|
+| **Candidate Names / Roll Nos:** | **Thrishanth Arunan (Roll 34) & Siddharth Sharma (Roll 68)** |
+| **Branch / Section / Batch:** | B.Tech ECE, 3rd Semester, Section A, Batch 2 |
+| **Course Faculty / In-Charge:** | Dr. Surender Sir (Coordinator) & Er. Pratik Khapre Sir (Lab In-Charge) |
+| **Project Repository:** | [github.com/jaywalk11/esp-guitar-pedal](https://github.com/jaywalk11/esp-guitar-pedal) |
 
 ---
 
-## 3. Measurement chain
+### 1. Aim
 
-```
-[ water column h ]
-        |
-        |  P = ρ g h  (gauge)
-        v
-[ MPS20N0040D diaphragm + bridge ]
-        |
-        |  mV
-        v
-[ HX710B 24-bit ADC, gain 128 ]
-        |
-        |  raw counts (8-sample average)
-        v
-[ ESP32 DevKit ]
-        |
-        +--> 16×2 I2C LCD  (h in cm)     [display]
-        +--> Serial CAL dump             [calibration]
-        +--> GPIO 2 if h > 45 cm         [range flag]
-        |
-[ ruler / known h ] -- least squares --> a, b
-```
-
-Block-diagram language for the viva: **sensor → conditioning → conversion → display**, with an independent **standard** (ruler) closing the calibration loop.
-
-| Block | Role (Bentley / Doebelin) |
-|-------|---------------------------|
-| Column + tube | Coupling of measurand \(h\) to pressure |
-| Diaphragm + bridge | Primary sensing element |
-| HX710B | Amplification, filtering, analog-to-digital conversion |
-| Average of 8 samples | Crude digital filter (reduces display flicker) |
-| \(h=a\cdot\mathrm{raw}+b\) | Static calibration of the whole chain |
-| LCD | Readout |
-
-Firmware: `mini-project/hydrostatic_level/hydrostatic_level.ino` (Arduino-ESP32 core). Dumb on purpose: no Wi-Fi, no “smart tank.”
+To achieve audio passthrough and Digital signal processing using multi-bit delta sigma ADC and DAC and ESP-32.
 
 ---
 
-## 4. Apparatus
+### 2. Apparatus & Components
 
-- MPS20N0040D-D + HX710B module (0–40 kPa), ESP32 DevKit (WROOM-32), 16×2 I2C LCD on 3.3 V (address 0x27 or 0x3F)
-- PET bottle (1–1.5 L), silicone tube, steel ruler (1 mm), breadboard
-- Water at room temperature (density taken as \(998\,\mathrm{kg\,m^{-3}}\) unless a thermometer reading is noted)
-
-Wiring is in `calibration/protocol.md`. Clock pin names on cheap boards vary (`SCK` / `SCLK` / `SLC`); the protocol is still HX711-style, not I2C.
-
----
-
-## 5. Calibration procedure
-
-1. Zero the ruler at the inner floor of the bottle (or record a fixed offset).
-2. Serial monitor at 115200 baud; CAL mode (`c`) prints `raw,<counts>`.
-3. **Fill** in steps of 5 cm from 0 to \(\sim 40\) cm (8–10 points). At each step wait for the meniscus and for Serial to settle; log one averaged raw value.
-4. **Drain** through the same heights (hysteresis).
-5. Repeat 20 cm fill two more times (repeatability).
-6. Fit **fill, cycle 1** only:
-
-\[
-\min_{a,b} \sum_i \bigl( a \cdot \mathrm{raw}_i + b - h_i \bigr)^2.
-\]
-
-Python: `python3 calibration/fit.py calibration/template.csv`  
-MATLAB: `fit.m` (same formulae, `polyfit`).
-
-7. Paste `CAL_A`, `CAL_B` into the sketch, flash, RUN mode (`r`). Demo: pour water, LCD tracks centimetres.
-
-Theoretical slope if the ADC were already in pascals: \(dh/dP = 1/(\rho g) \approx 0.102\,\mathrm{cm/Pa}\). We do **not** use that as the displayed calibration; we use the ruler. The theoretical slope is only a sanity check if someone later converts counts to kPa from a datasheet.
+| S.No. | Component / Module | Specification |
+|:---:|:---|:---|
+| 1 | Microcontroller Board | ESP32-S3-WROOM-1 (240 MHz, 8MB PSRAM) |
+| 2 | Audio ADC Module | TI PCM1808 (24-bit ΔΣ, 96 kHz) |
+| 3 | Audio DAC Module | TI PCM5102A (32-bit ΔΣ, 384 kHz) |
+| 4 | Operational Amplifier IC | TI TL072 (Dual JFET Input) |
+| 5 | Voltage Regulator | AMS1117-3.3 LDO (3.3V DC Rail) |
+| 6 | Passives & Transducer | 1MΩ, 100kΩ Resistors, 0.1µF, 10µF Capacitors, Guitar Pickup |
+| 7 | Controls & Readout | 100k Linear Potentiometers, 1.3" I2C OLED Display |
 
 ---
 
-## 6. Static characteristics (fill after the lab)
+### 3. Circuit Diagrams & Pin Mapping
 
-Definitions follow the Unit 1 list (static characteristics, least squares) and the usual lab-journal wording.
+#### 3.1 Schematic & Architecture Diagram
 
-**Span** \(H = h_\max - h_\min\) (ruler).
+![Circuit Diagram](circuit_diagram.png)
 
-| Quantity | Definition used here | Measured |
-|----------|----------------------|----------|
-| Sensitivity | \(a = dh/d(\mathrm{raw})\) from the fill LS fit |  ___ cm/count |
-| Linearity error | \(\max_i \lvert a\cdot\mathrm{raw}_i+b-h_i\rvert / H \times 100\%\) (fill, cycle 1) |  ___ % span |
-| Hysteresis | \(\max \lvert h_\mathrm{fill}-h_\mathrm{drain}\rvert / H \times 100\%\) at the same ruler \(h\) |  ___ % span |
-| Repeatability | range of indicated \(h\) at 20 cm fill, cycles 1–3, / \(H \times 100\%\) |  ___ % span |
-| Resolution | \(\lvert a\rvert\) (one count); also std of repeats if logged |  ___ cm |
+*Figure 1: (Top) Analog Front-End TL072 JFET Buffer Schematic with 1.65V Virtual Ground; (Bottom) System Interconnect & Synchronous I2S Bus Architecture.*
 
-Datasheet hysteresis for the MEMS element is quoted around \(\pm 0.7\%\) FSO of **pressure**, which is not the same as hysteresis of **our** 40 cm bottle in % of **our** span. Do not copy the datasheet row into the table above.
+#### 3.2 Pin Mapping Table
 
-### 6.1 Calibration data (lab)
-
-Copy from `template.csv`. Strike this table if the CSV is attached as an appendix instead.
-
-| \(h\) ruler (cm) | raw fill | raw drain | \(h\) fit fill (cm) | residual (cm) |
-|------------------|----------|-----------|---------------------|---------------|
-| 0 |  |  |  |  |
-| 5 |  |  |  |  |
-| 10 |  |  |  |  |
-| 15 |  |  |  |  |
-| 20 |  |  |  |  |
-| 25 |  |  |  |  |
-| 30 |  |  |  |  |
-| 35 |  |  |  |  |
-| 40 |  |  |  |  |
-
-Repeatability (20 cm fill): cycle 1 ___  cycle 2 ___  cycle 3 ___
-
-**Fit (lab):** \(a=\) ______ , \(b=\) ______
-
-Attach the Python/MATLAB plot of raw vs ruler height (fill and drain markers, LS line).
+| Function / Subsystem | Signal Name | GPIO / Connection |
+|:---|:---|:---:|
+| **I2S Shared Clock** | BCLK (Bit Clock) | `GPIO 5` |
+| **I2S Shared Clock** | WS / LRCLK (Word Select) | `GPIO 6` |
+| **I2S to DAC (PCM5102)** | DOUT (Data Out) | `GPIO 15` |
+| **I2S from ADC (PCM1808)** | DIN (Data In) | `GPIO 7` |
+| **I2S Master Clock** | SCK / MCLK (PCM1808) | `GPIO 2` |
+| **OLED Display (I2C)** | SDA | `GPIO 8` |
+| **OLED Display (I2C)** | SCL | `GPIO 18` |
+| **Footswitch 1 (3PDT)** | Digital In (Loop/Effect Select) | `GPIO 11` |
+| **Footswitch 2** | Digital In (Tap-Tempo) | `GPIO 12` |
+| **Momentary Switch** | Digital In (Loop Trigger) | `GPIO 13` |
+| **Potentiometer 1** | ADC1_CH (Mix / Level) | `GPIO 3` |
+| **Potentiometer 3** | ADC1_CH (Feedback / Depth) | `GPIO 1` |
+| **Common Ground** | Ground (System Common) | `GND Pin` |
+| **PCM1808 Mode Select** | MD0, MD1, FMT (Slave Mode, I2S) | `GND Pin` |
+| **PCM5102 Mode Select** | FMT, FLT, DEMP (I2S Format) | `GND Pin` |
+| **PCM5102 System Clock** | SCK (Grounded enables internal PLL) | `GND Pin` |
+| **PCM5102 Soft Mute** | XSMT (High = Soft Unmute) | `3V3 Pin` |
 
 ---
 
-## 7. Error budget (short)
+### 4. Theory & Working Principles
 
-Order-of-magnitude only. Combine in the viva as “dominant / negligible,” not a full GUM table unless asked.
+#### 4.1 Delta-Sigma ($\Delta\Sigma$) Conversion Principles
+Delta-Sigma ($\Delta\Sigma$) conversion achieves high-resolution audio digitization through three fundamental processes:
+1. **Oversampling:** The input signal is sampled at a frequency significantly higher than the Nyquist rate ($64 \cdot f_s = 2.8224\text{ MHz}$). Oversampling spreads the constant quantization noise power across a much wider frequency spectrum, drastically reducing the noise level within the audible audio band ($20\text{ Hz} - 20\text{ kHz}$).
+2. **Noise Shaping:** The feedback modulator acts as a high-pass filter for quantization noise while passing the audio signal unchanged. This pushes most quantization noise into high, inaudible frequencies well above $20\text{ kHz}$.
+3. **Decimation & Interpolation:** In the ADC, a digital decimation low-pass filter eliminates out-of-band shaped noise and downsamples the signal to high-resolution (24-bit) PCM words at $44.1\text{ kHz}$. In the DAC, multi-bit digital interpolation reconstructs a smooth, low-distortion analog waveform.
 
-| Source | Mechanism | Size (order) |
-|--------|-----------|----------------|
-| Ruler | 1 mm graduation, parallax | \(\sim 1\,\mathrm{mm}\) |
-| Density / temperature | \(\rho(T)\); \(\sim 0.2\%\) per \(10^\circ\mathrm{C}\) for water near 20 °C | few mm on a 40 cm column per 10 °C if \(\rho\) is assumed fixed |
-| Atmosphere | Gauge connection; residual if vent is blocked | should be small if the vent port is open |
-| ADC quantization | 24-bit HX710B vs ESP32 on-chip ADC | one count is \(\lvert a\rvert\) after calibration; averaging 8 samples reduces display jitter |
-| Use of span | 40 cm water \(\approx 3.9\,\mathrm{kPa}\) vs 40 kPa FSO | offset, 1/f noise, and hysteresis of the sensor weigh more than they would near FSO |
-| Tube / bubbles | Air pocket, meniscus in the tube, leak | often the largest **practical** error; shows up as hysteresis and drift |
-| Alignment | Ruler not vertical; bottle not uniform area | systematic \(h\) error |
+#### 4.2 Texas Instruments PCM1808 Audio ADC
+The PCM1808 is a 24-bit stereo Delta-Sigma analog-to-digital converter operating in slave mode:
+- **Modulator & Performance:** Features a 64x oversampling delta-sigma modulator delivering 99 dB Signal-to-Noise Ratio (SNR) and 99 dB dynamic range.
+- **Master Clock Requirement:** Requires an external system clock of $f_{MCLK} = 256 \cdot f_s = 11.2896\text{ MHz}$, generated precisely by the ESP32-S3 on GPIO 2.
+- **Single-Ended Input:** Its analog input operates with an internal 1.65V DC reference ($V_{CC}/2$), seamlessly coupling with the AFE virtual ground.
+- **Hardware Mode Selection:** Grounding mode pins MD0, MD1, and FMT hardwires the device to 24-bit standard I2S slave mode.
 
-The ESP32’s on-chip ADC is 12-bit, 3.3 V full-scale, and nonlinear — the wrong converter for a millivolt bridge. That sentence is the Unit 4 justification for HX710B. Power the module from 3.3 V so DOUT never exceeds the ESP32’s pin rating.
+#### 4.3 Texas Instruments PCM5102A Audio DAC
+The PCM5102A is an advanced 32-bit stereo Delta-Sigma digital-to-analog converter with integrated hardware acceleration:
+- **Integrated Phase-Locked Loop (PLL):** Tying the SCK input pin to ground instructs the internal PLL to automatically derive its master clock directly from the incoming I2S Bit Clock (BCLK). This eliminates the need for a dedicated external MCLK line to the DAC.
+- **DirectPath™ Architecture:** An internal charge pump generates an autonomous negative supply rail. This allows the DAC to output a true ground-centered $2.1\text{ V}_{\text{rms}}$ bipolar audio waveform without DC offset. Consequently, bulky DC-blocking capacitors are eliminated, preserving low-end bass response and avoiding turn-on pop noise.
+- **Configuration Strapping:** FMT, FLT, and DEMP are grounded for standard I2S data, low-latency digital filtering, and de-emphasis disabled. XSMT is pulled to +3.3V to release soft mute.
 
----
-
-## 8. Results and discussion
-
-*Write after Afternoon 2. Suggested structure:*
-
-- State \(a\), \(b\), and the five static numbers from `fit.py`.
-- Compare linearity and hysteresis to the MEMS datasheet **qualitatively** (different FSO).
-- If drain lies above fill (or vice versa), say whether bubbles or tube creep is the likely cause.
-- Confirm the LCD demo: pour, settle, readout vs ruler at two points (e.g. 10 cm and 30 cm).
-
-There is no IoT result to discuss.
+#### 4.4 Inter-IC Sound (I2S) Serial Communication Bus
+Communication between the ESP32-S3, ADC, and DAC takes place synchronously over the 3-wire/4-wire I2S bus at $44.1\text{ kHz}$:
+- **Bit Clock (BCLK, GPIO 5):** Runs at $f_{BCLK} = 2 \cdot 32 \cdot f_s = 2.8224\text{ MHz}$, clocking each individual data bit.
+- **Word Select (WS / LRCLK, GPIO 6):** Runs at $44.1\text{ kHz}$, designating Left channel when LOW and Right channel when HIGH.
+- **Data Lines (DIN on GPIO 7, DOUT on GPIO 15):** Synchronous serial data streams transferred directly into and out of ESP32-S3 internal memory using Direct Memory Access (DMA), guaranteeing real-time, jitter-free audio throughput.
 
 ---
 
-## 9. Conclusion
+### 5. Results
 
-A gauge pressure chain plus a ruler calibration is a complete MNI measurement system for liquid level: identified measurand, identified standard, least-squares static model, and a short error budget. The live display is only the last block of that chain.
-
----
-
-## 10. References
-
-1. J. P. Bentley, *Principles of Measurement Systems*.
-2. E. O. Doebelin, *Measurement Systems: Application and Design*.
-3. MPS20N0040D pressure-sensor datasheet (bridge, 0–40 kPa, hysteresis / linearity specs).
-4. HX710 / HX710B 24-bit ADC datasheet (DOUT/SCK protocol).
-5. ECL204 laboratory manual: liquid-level measurement; linear regression in MATLAB.
+1. **Audio passthrough was achieved.**
+2. **Intended digital signal processing (delay and loop effect) was successfully implemented.**
 
 ---
 
-## Appendix A — Fitter check (not lab data)
+### 6. Conclusion
 
-`calibration/sample.csv` is synthetic. It exists so `fit.py` and `fit.m` can be run before the module arrives. **Do not copy these coefficients onto the ESP32 for the demo, and do not put them in Section 6.**
-
-Run:
-
-```bash
-python3 calibration/fit.py
-```
-
-Expected: a printout of \(a\), \(b\), and linearity / hysteresis / repeatability. If matplotlib is installed, also `sample_curve.png`.
+A real-time embedded audio signal processing system was successfully designed and tested using the ESP32-S3 microcontroller interfaced with the PCM1808 Delta-Sigma ADC and PCM5102A DAC over the I2S bus. High-fidelity audio passthrough and digital delay/looper effects were achieved with low latency and clean conversion. The project demonstrates the practical application of oversampling converters, hardware clock synchronization, and digital audio communication in embedded instrumentation.

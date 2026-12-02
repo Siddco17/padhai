@@ -12,7 +12,7 @@
 
 | Block | Hours | Job |
 |-------|-------|-----|
-| 0 | 1.5 | EE/EDC patch: KVL, divider, Thevenin, \(I_C\approx I_E\), \(r_e=V_T/I_E\) |
+| 0 | 1.5 | EE/EDC patch: KVL, divider, Thevenin, $I_C\approx I_E$, $r_e=V_T/I_E$ |
 | 1 | 3.5 | Unit I — four configs, cascade, current mirror, level shifter |
 | 2 | 3.0 | Unit II — 741, feedback, CMRR, offset, slew, GBW |
 | 3 | 3.5 | Unit III — linear apps only |
@@ -23,22 +23,22 @@
 
 | Topic | Read | Drill |
 |-------|------|-------|
-| KVL / divider / Thevenin / \(r_e\) | `_meta/prereq/Alexander_Sadiku…` (KVL + Thevenin only); `_meta/remediation.md` | Assignment 1 p.1 tail current |
-| DIBO / DIUBO / SIBO / SIUBO DC+AC | `resources/notes/Section_A_ACD.pdf`; `resources/notes/Unit_II_Differential_Amplifier.pdf` | Unit-II tutorials (last 2 pages); Assignment 1; 2022 MST Q1–3; **2023 Q1 is \(r_\pi\)** |
+| KVL / divider / Thevenin / $r_e$ | `_meta/prereq/Alexander_Sadiku…` (KVL + Thevenin only); `_meta/remediation.md` | Assignment 1 p.1 tail current |
+| DIBO / DIUBO / SIBO / SIUBO DC+AC | `resources/notes/Section_A_ACD.pdf`; `resources/notes/Unit_II_Differential_Amplifier.pdf` | Unit-II tutorials (last 2 pages); Assignment 1; 2022 MST Q1–3; **2023 Q1 is $r_\pi$** |
 | Cascaded (starred) | Section A notes; Assignment 1 p.2 | 2023 MST Q3 (Darlington cascade) |
 | Current mirror | `resources/zot-hub-edc/Short_Notes_BJT_Current_Mirror.pdf` | 2022 MST Q1 |
 | Level shifter | Unit-II §2.3 / §2.6.1 (why DIUBO needs it) | 1-line reason + one sketch |
 | 741 blocks + pins + typical numbers | `resources/notes/741_OPAMP.pdf` | Recite pins 1–8 and the table |
 | Golden rules / follower / inv / non-inv | OPAMP pdf p.2; `resources/notes/ACD_notes_24258.pdf` p.5 | GATE Q8, Q10, Q39, Q48, Q75 |
-| Voltage-series \(A_f,R_i,R_o,BW\) | `resources/notes/ACD_Formulas.pdf`; Gaikwad ch.3 | 2022 Q8; GATE Q2, Q14 |
+| Voltage-series $A_f,R_i,R_o,BW$ | `resources/notes/ACD_Formulas.pdf`; Gaikwad ch.3 | 2022 Q8; GATE Q2, Q14 |
 | CMRR | Gaikwad ch.4; OPAMP table | GATE Q1, Q3, Q43; 2022 Q9 |
-| Offset / bias / \(R_C=R_1\parallel R_F\) | Gaikwad ch.4 | 2023 Q6; GATE Q4, Q7, Q49 |
-| Slew rate | OPAMP typical \(0.5\,\mathrm{V/\mu s}\) | 2023 Q7; GATE Q9, Q30 |
+| Offset / bias / $R_C=R_1\parallel R_F$ | Gaikwad ch.4 | 2023 Q6; GATE Q4, Q7, Q49 |
+| Slew rate | OPAMP typical $0.5\,\mathrm{V/\mu s}$ | 2023 Q7; GATE Q9, Q30 |
 | Compensated GBW | same as 2022 Q6 | **2022 Q6 = GATE Q17** (answer 32); Set B at 30 kHz → 20; GATE Q41 |
-| Summing design | Gaikwad ch.6 | **2023 Q8** \(V_o=V_1+3V_2-2(V_3+3V_4)\) |
+| Summing design | Gaikwad ch.6 | **2023 Q8** $V_o=V_1+3V_2-2(V_3+3V_4)$ |
 | Difference amp | `resources/notes/ACD_notes_24258.pdf` p.1 | GATE Q6, Q44, Q52, Q69 |
 | Instrumentation amp | `resources/notes/ACD_notes_24258.pdf` pp.3–4 | **2023 Q9** |
-| T-network | syllabus p.3; Kanodia Q5 | Kanodia Q5 → \(450\,\mathrm{k}\Omega\); GATE Q77 |
+| T-network | syllabus p.3; Kanodia Q5 | Kanodia Q5 → $450\,\mathrm{k}\Omega$; GATE Q77 |
 | Integrator / differentiator waveforms | Gaikwad ch.6 | GATE Q36, Q37, Q40 |
 | V–I / I–V / VCCS / CCCS | Gaikwad ch.6 Howland + transimpedance | GATE Q47, Q78 |
 
@@ -53,11 +53,11 @@
 
 Input **DIBO** → intermediate **DIUBO** → **level shifter** → push-pull **output**.
 
-Pins (8-DIP): 1 offset null, 2 inverting, 3 non-inverting, 4 \(-\mathrm{V_{EE}}\), 5 offset null, 6 output, 7 \(+\mathrm{V_{CC}}\), 8 NC.
+Pins (8-DIP): 1 offset null, 2 inverting, 3 non-inverting, 4 $-\mathrm{V_{EE}}$, 5 offset null, 6 output, 7 $+\mathrm{V_{CC}}$, 8 NC.
 
 ## Exam-day order
 
 1. Any Unit I DC/AC with numbers (you will finish these).
 2. Virtual-short / design / IA (high marks, low algebra if formulas are cold).
 3. GBW / slew / offset (2–4 marks each, 2 minutes).
-4. Sketch problems last if time is tight — label axes and \(\pm V_{sat}\).
+4. Sketch problems last if time is tight — label axes and $\pm V_{sat}$.

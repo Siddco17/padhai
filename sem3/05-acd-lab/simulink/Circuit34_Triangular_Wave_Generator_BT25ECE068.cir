@@ -1,0 +1,42 @@
+* ============================================================================
+* MULTISIM / SPICE NETLIST: CIRCUIT 34 (TRIANGULAR WAVE GENERATOR)
+* Student: Siddharth Sharma | Roll No: BT25ECE068 (Roll 68)
+* Visvesvaraya National Institute of Technology, Nagpur
+* ============================================================================
+
+.TITLE Circuit 34: Triangular Wave Generator (1.0 kHz, Vpp = 14 V)
+
+* Power Supplies (+/- 15 V)
+VCC 10 0 DC +15.0
+VEE 11 0 DC -15.0
+
+* Schmitt Trigger Subcircuit (Op-Amp 1, LM741)
+* Non-inverting input at node 2, Inverting input at Ground (node 0)
+* Feedback resistors R1 (node 3 to node 2) and R2 (node 1 to node 2)
+R1 3 2 10k
+R2 1 2 20k
+XOP1 2 0 10 11 1 LM741
+
+* Inverting Integrator Subcircuit (Op-Amp 2, LM741)
+* Input resistor R from Square Wave node 1 to inverting node 4
+* Non-inverting input at node 0 (Ground)
+* Feedback capacitor C from output node 3 to node 4
+R_INT 1 4 10k
+C_INT 3 4 0.05u IC=0.0
+XOP2 0 4 10 11 3 LM741
+
+* Transient Analysis Specification
+.TRAN 0.1u 5m 0 1u UIC
+
+* LM741 Macro-model Definition
+.SUBCKT LM741 1 2 3 4 5
+* Connections: Non-Inv(1), Inv(2), V+(3), V-(4), Out(5)
+RIN 1 2 2MEG
+EGAIN 6 0 1 2 200k
+ROUT 6 5 75
+D1 5 3 DCLAMP
+D2 4 5 DCLAMP
+.MODEL DCLAMP D(IS=1E-14)
+.ENDS LM741
+
+.END

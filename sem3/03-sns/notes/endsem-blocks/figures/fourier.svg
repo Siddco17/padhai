@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Fourier series lines and Fourier transform density</title>
+  <rect width="760" height="380" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Periodic signal: lines. Dying signal: a density. Convolution in time is a product in frequency.</text>
+
+  <text x="20" y="58" font-size="13" font-weight="700" fill="#2a6f97">CTFS · line spectrum</text>
+  <line x1="40" y1="180" x2="340" y2="180" stroke="#1a1a1a" stroke-width="1.4"/>
+  <line x1="190" y1="190" x2="190" y2="80" stroke="#1a1a1a" stroke-width="1.2"/>
+  <line x1="70" y1="180" x2="70" y2="130" stroke="#2a6f97" stroke-width="3"/>
+  <line x1="110" y1="180" x2="110" y2="110" stroke="#2a6f97" stroke-width="3"/>
+  <line x1="150" y1="180" x2="150" y2="100" stroke="#2a6f97" stroke-width="3"/>
+  <line x1="190" y1="180" x2="190" y2="90" stroke="#c45c26" stroke-width="3"/>
+  <line x1="230" y1="180" x2="230" y2="100" stroke="#2a6f97" stroke-width="3"/>
+  <line x1="270" y1="180" x2="270" y2="110" stroke="#2a6f97" stroke-width="3"/>
+  <line x1="310" y1="180" x2="310" y2="130" stroke="#2a6f97" stroke-width="3"/>
+  <text x="150" y="204" font-size="12">−ω0</text>
+  <text x="182" y="204" font-size="12">0</text>
+  <text x="214" y="204" font-size="12">+ω0</text>
+  <text x="20" y="232" font-size="13" fill="#1a1a1a">ak = (1/T) ∫ x(t) e^(−jkω0 t) dt</text>
+  <text x="20" y="252" font-size="13" fill="#555">Sinusoids: Euler, then read the lines. A δ-train has flat ak = 1/T.</text>
+
+  <text x="400" y="58" font-size="13" font-weight="700" fill="#c45c26">CTFT · density</text>
+  <line x1="420" y1="180" x2="720" y2="180" stroke="#1a1a1a" stroke-width="1.4"/>
+  <line x1="570" y1="190" x2="570" y2="80" stroke="#1a1a1a" stroke-width="1.2"/>
+  <path d="M450,175 C500,170 530,100 570,90 C610,100 640,170 690,175" fill="none" stroke="#c45c26" stroke-width="2.4"/>
+  <text x="560" y="204" font-size="12">Ω</text>
+  <text x="400" y="232" font-size="13" fill="#1a1a1a">X(jΩ) = ∫ x(t) e^(−jΩ t) dt</text>
+  <text x="400" y="252" font-size="13" fill="#555">Inverse carries 1/(2π). DTFT is 2π-periodic in ω.</text>
+
+  <text x="20" y="300" font-size="14" font-weight="700" fill="#1a1a1a">Unit step, Nov 2025 Q6</text>
+  <text x="20" y="324" font-size="14" fill="#1a1a1a">u(t) ↔ π δ(Ω) + 1/(jΩ)</text>
+  <text x="20" y="348" font-size="13" fill="#555">The impulse at Ω = 0 is the average value 1/2. The 1/(jΩ) is the odd jump.</text>
+  <text x="20" y="370" font-size="13" fill="#555">Y = H X. Phase delay is −∠H / ω. Group delay is −d(∠H)/dω.</text>
+</svg>

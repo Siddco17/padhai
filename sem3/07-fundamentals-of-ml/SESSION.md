@@ -16,7 +16,7 @@
 1. Tom M. Mitchell — *Machine Learning*
 2. Ethem Alpaydin — *Introduction to Machine Learning*
 3. K.S. Trivedi — *Probability and Statistics…* (for the probability unit)
-4. Christopher Bishop — *PRML* (heavy — use selectively)
+4. Christopher Bishop — *PRML* (heavy — use selectively). Local: `resources/books/Bishop_PRML_2006.pdf` (filed 17 Nov from Students Official)
 
 **Reference / practical**
 - Deisenroth, Faisal, Ong — *Mathematics for Machine Learning* ([free official PDF](https://mml-book.github.io/))
@@ -53,15 +53,15 @@ Same-day lab notes + GitHub notebook hygiene. Project topic: can lean audio/IEM 
 - Use LA course for PCA / least squares intuition the same week they appear
 
 ## Current focus
-- **Mid: 18/30** (printed paper is 25; confirm if the script is 18/25). Paper: [`notes/midsem-2026.md`](notes/midsem-2026.md).
-- Hold, don’t restart the crash course. Lab is 25% and still fully open. One weekly pass on the 2026 paper: trees, least squares, logistic, Bayes.
+- **Endsem Fri 20 Nov, 2–5 pm (Slot A).** Mid: **18/30**. Paper: [`notes/midsem-2026.md`](notes/midsem-2026.md).
+- Crash menu first (Bayes, confusion, trees, linreg, logistic). SVM only if time: Bishop pg **226–331**, KKT App E **707–710** — see `resources/20261117T054709Z_eb38c07c_SVM_reference.jpg`.
+- Manish tip (15 Nov): `"<topic> midterm solution site:.edu"` for MIT/Stanford/CMU solved sets.
 
 ## Log
 | Date | What I did | Next |
 |------|------------|------|
-| 2026-09-02 | Wrote MST-1 map from annexure (NB + linreg) | superseded by professor list |
-| 2026-09-03 | Filed logistic PPTX + tree PDFs; rewrote map/formulas; added Blocks LA/5/6 | Sit trees (IG + RSS) then logistic sigmoid/BCE; 2×2 eigen |
-| 2026-09-03 | Professor list confirmed in chat; classmate Python = lab, p-values = extra | Next sitting: Block LA + Block 5 (trees). Map now matches professor. |
-| 2026-09-03 | 14 h to paper, zero prior. Map now has emergency clock. | Sitting 1: linreg four-point + derive \(a_0,a_1\). Then trees. |
-| 2026-09-03 | Folder simplified; map/formulas = 6 files; GD/Gini/t-stat in | Sit 1 you-try (5-point + salary GD). Then Sit 2 trees. |
+| 2026-11-17 | Beeper: Bishop PRML + SVM page map from Students Official; Manish .edu search tip | FoML Slot A Fri 20; optional Bishop SVM skim Thu night |
 | 2026-09-23 | Filed September 2026 mid. Score **18/30**. Code on the paper is CSLA 204 | Keep the lab full; one endsem pass on `notes/midsem-2026.md` |
+| 2026-09-03 | Folder simplified; map/formulas = 6 files; GD/Gini/t-stat in | Sit 1 you-try (5-point + salary GD). Then Sit 2 trees. |
+| 2026-09-03 | Professor list confirmed in chat; classmate Python = lab, p-values = extra | Next sitting: Block LA + Block 5 (trees). Map now matches professor. |
+| 2026-09-02 | Wrote MST-1 map from annexure (NB + linreg) | superseded by professor list |

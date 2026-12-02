@@ -231,3 +231,37 @@ Files stay local (gitignored). This log is what gets committed.
 | 2026-11-12 09:09 | `04-emft` | `sem3/04-emft/resources/20261112T090556Z_9d46f19e_image.jpg` | Students Official | EMFT Quiz Paper (Page 2) |
 | 2026-11-12 09:09 | `06-mni` | `sem3/06-mni/resources/20261112T090647Z_b3dd5589_image.jpg` | Students Official | MNI Mini Project Evaluation Slots (Nov 6) |
 | 2026-11-12 09:10 | `03-sns` | `sem3/03-sns/resources/20261112T090558Z_1b9afa71_Alan V. Oppenheim_ Alan S. Willsky_ with S. Hamid-Signals and Systems-Prentice Hall (1996).pdf` | Students Official | <p><em>↷ Forwarded</em></p> |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/unsorted/20261117T054848Z_19c49524_INSTRUCTIONS FOR FILLING OURSE EVALUATION.pdf` | Students Official | <p><em>↷ Forwarded</em></p> |
+| 2026-11-17 05:49 | `05-acd` | `sem3/05-acd/resources/20261117T054851Z_1b84c6d1_ECL308 Analog Circuit Design - Typeset.pdf` | Atharva |  |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/unsorted/20261117T054844Z_4b47719f_Bishop-Pattern-Recognition-and-Machine-Learning-2006(1).pdf` | Students Official |  |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/unsorted/20261117T054842Z_ca15c6a0_bv_cvxbook.pdf` | Students Official |  |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/unsorted/20261117T054849Z_e9c86522_Notice-for-Mandatory-Submission-of-Online-Course-Feedback-for-W26-Semester.pdf` | Students Official | <p><em>↷ Forwarded</em></p> |
+| 2026-11-17 05:49 | `07-fundamentals-of-ml` | `sem3/07-fundamentals-of-ml/resources/books/Bishop_PRML_2006.pdf` | Students Official | Reference for studying SVM (Bishop PRML) |
+| 2026-11-17 05:49 | `07-fundamentals-of-ml` | `sem3/07-fundamentals-of-ml/resources/20261117T054709Z_eb38c07c_SVM_reference.jpg` | Students Official | Reference for studying SVM |
+| 2026-11-17 05:49 | `05-acd` | `sem3/05-acd/resources/20261117T054851Z_1b84c6d1_ECL308 Analog Circuit Design - Typeset.pdf` | Atharva | ECL308 Analog Circuit Design typeset notes |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/notices/20261117T054849Z_e9c86522_Notice-for-Mandatory-Submission-of-Online-Course-Feedback-for-W26-Semester.pdf` | Students Official | Mandatory W26 course feedback |
+| 2026-11-17 05:49 | `_unsorted` | `sem3/_inbox/notices/20261117T054848Z_19c49524_INSTRUCTIONS FOR FILLING OURSE EVALUATION.pdf` | Students Official | Course evaluation fill instructions |
+| 2026-11-23 06:47 | `05-acd` | `sem3/05-acd/resources/pyqs/ECL308_End_May2026.jpg` | Students Official | photo captioned acd; May 2026 ECL308 endsem |
+| 2026-11-23 06:47 | `05-acd` | `sem3/05-acd/resources/pyqs/ECL308_Mid_Feb2024.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `05-acd` | `sem3/05-acd/resources/pyqs/ECL308_End_May2024.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `05-acd` | `sem3/05-acd/resources/pyqs/ECL207_Electronics_Circuits_Mid_Sep2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `05-acd` | `sem3/05-acd/resources/pyqs/ECL257_Electronic_Devices_End_Nov2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `04-emft` | `sem3/04-emft/resources/pyqs/ECL305_End_May2026.jpg` | Students Official | May 2026 ECL305 endsem, rotated upright |
+| 2026-11-23 06:47 | `04-emft` | `sem3/04-emft/resources/pyqs/ECL305_Mid_Feb2024.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `04-emft` | `sem3/04-emft/resources/pyqs/ECL305_End_Summer2024.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `06-mni` | `sem3/06-mni/resources/pyqs/ECL204_End_Nov2025_p1.jpg` | Students Official | Nov 2025 ECL204 endsem Q1–Q6 |
+| 2026-11-23 06:47 | `06-mni` | `sem3/06-mni/resources/pyqs/ECL204_End_Nov2025_p2.jpg` | Students Official | Nov 2025 ECL204 endsem Q7–Q10 |
+| 2026-11-23 06:47 | `06-mni` | `sem3/06-mni/resources/pyqs/ECL204_Mid_Sep2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `06-mni` | `sem3/06-mni/resources/pyqs/ECL204_End_Nov2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `02-dchd` | `sem3/02-dchd/resources/pyqs/ECL216_End_Dec2025_p1.jpg` | Students Official | 4 Dec 2025 ECL216 endsem page 1 |
+| 2026-11-23 06:47 | `02-dchd` | `sem3/02-dchd/resources/pyqs/ECL216_End_Dec2025_p2.jpg` | Students Official | 4 Dec 2025 ECL216 endsem Q5 |
+| 2026-11-23 06:47 | `02-dchd` | `sem3/02-dchd/resources/pyqs/ECL216_Mid_2023-24.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `02-dchd` | `sem3/02-dchd/resources/pyqs/ECL216_End_2023-24.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `03-sns` | `sem3/03-sns/resources/pyqs/ECL211_End_Nov2025.jpg` | Students Official | Nov 2025 ECL211 endsem |
+| 2026-11-23 06:47 | `03-sns` | `sem3/03-sns/resources/pyqs/ECL211_Mid_Sep2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `03-sns` | `sem3/03-sns/resources/pyqs/ECL211_End_Nov2023.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `01-linear-algebra` | `sem3/01-linear-algebra/resources/pyqs/MAL210_End_May2026_p1.jpg` | Students Official | MAL 210 May 2026; PDE half is not ECLA |
+| 2026-11-23 06:47 | `01-linear-algebra` | `sem3/01-linear-algebra/resources/pyqs/MAL210_End_May2026_p2.jpg` | Students Official | MAL 210 May 2026 page 2, Fourier and PDE |
+| 2026-11-23 06:47 | `01-linear-algebra` | `sem3/01-linear-algebra/resources/pyqs/MAL210_Mid.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `01-linear-algebra` | `sem3/01-linear-algebra/resources/pyqs/MAL210_End_Summer2024.pdf` | Students Official | split from 2nd_yr_question_papers.pdf |
+| 2026-11-23 06:47 | `_unsorted` | `sem3/_inbox/pyqs-other/2nd_yr_question_papers.pdf` | Students Official | full scan; non-course splits listed in that folder |

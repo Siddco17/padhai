@@ -7,15 +7,69 @@
   "showOrphans": false,
   "collapse-color-groups": false,
   "colorGroups": [
-    { "query": "path:sem3/_meta", "color": { "a": 1, "rgb": 12890266 } },
-    { "query": "tag:#prereq", "color": { "a": 1, "rgb": 14256492 } },
-    { "query": "path:sem3/01-linear-algebra OR tag:#course/la", "color": { "a": 1, "rgb": 12100698 } },
-    { "query": "path:sem3/02-dchd OR tag:#course/dchd", "color": { "a": 1, "rgb": 14721098 } },
-    { "query": "path:sem3/03-sns OR tag:#course/sns", "color": { "a": 1, "rgb": 12879970 } },
-    { "query": "path:sem3/04-emft OR tag:#course/emft", "color": { "a": 1, "rgb": 14252908 } },
-    { "query": "path:sem3/05-acd OR tag:#course/acd", "color": { "a": 1, "rgb": 14721130 } },
-    { "query": "path:sem3/06-mni OR tag:#course/mni", "color": { "a": 1, "rgb": 12888194 } },
-    { "query": "path:sem3/07-fundamentals-of-ml OR tag:#course/foml", "color": { "a": 1, "rgb": 12880506 } }
+    {
+      "query": "path:sem3/_meta",
+      "color": {
+        "a": 1,
+        "rgb": 12890266
+      }
+    },
+    {
+      "query": "tag:#prereq",
+      "color": {
+        "a": 1,
+        "rgb": 14256492
+      }
+    },
+    {
+      "query": "path:sem3/01-linear-algebra OR tag:#course/la",
+      "color": {
+        "a": 1,
+        "rgb": 12100698
+      }
+    },
+    {
+      "query": "path:sem3/02-dchd OR tag:#course/dchd",
+      "color": {
+        "a": 1,
+        "rgb": 14721098
+      }
+    },
+    {
+      "query": "path:sem3/03-sns OR tag:#course/sns",
+      "color": {
+        "a": 1,
+        "rgb": 12879970
+      }
+    },
+    {
+      "query": "path:sem3/04-emft OR tag:#course/emft",
+      "color": {
+        "a": 1,
+        "rgb": 14252908
+      }
+    },
+    {
+      "query": "path:sem3/05-acd OR tag:#course/acd",
+      "color": {
+        "a": 1,
+        "rgb": 14721130
+      }
+    },
+    {
+      "query": "path:sem3/06-mni OR tag:#course/mni",
+      "color": {
+        "a": 1,
+        "rgb": 12888194
+      }
+    },
+    {
+      "query": "path:sem3/07-fundamentals-of-ml OR tag:#course/foml",
+      "color": {
+        "a": 1,
+        "rgb": 12880506
+      }
+    }
   ],
   "collapse-display": false,
   "showArrow": true,
@@ -27,6 +81,6 @@
   "repelStrength": 14,
   "linkStrength": 0.9,
   "linkDistance": 220,
-  "scale": 0.85,
+  "scale": 0.13438634509059802,
   "close": true
 }

@@ -1,6 +1,6 @@
 # Liquid-level measurement using hydrostatic pressure
 
-ECL204 MNI mini-project (15 of 100). Gauge pressure at the tank bottom is \(P = \rho g h\); height is **calibrated against a ruler**.
+ECL204 MNI mini-project (15 of 100). Gauge pressure at the tank bottom is $P = \rho g h$; height is **calibrated against a ruler**.
 
 ```
 Water column h → MPS20N0040D (gauge) → HX710B (24-bit) → ESP32 → 16×2 LCD (cm)

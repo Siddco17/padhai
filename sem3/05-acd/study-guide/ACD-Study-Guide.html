@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACD study guide — ECL308</title>
+<style>
+  :root {
+    --paper: #f3eee4;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --teal: #0e5c55;
+    --teal-soft: #e5f2ef;
+    --rust: #8f3d22;
+    --rust-soft: #f8ebe3;
+    --gold: #8a6818;
+    --gold-soft: #f8f1d8;
+    --line: #d7cebf;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 22px 80px; }
+  h1 { font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h3 { font-weight: 500; font-size: 20px; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .kicker { font: 12px/1.3 "Avenir Next", "Segoe UI", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
+  .muted { color: var(--muted); }
+  .lede { font-size: 19px; }
+  nav.toc a { text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; font-size: 15px; }
+  th { background: #f7f3ea; font-weight: 600; }
+  code, .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+  .card, .remember, .try, .sol, .where, .warn, .eq {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0;
+    background: var(--card); break-inside: avoid;
+  }
+  .remember { background: var(--teal-soft); border-color: #b7d6d1; }
+  .remember strong, .card h3, .try h3, .sol h3 { font-weight: 600; }
+  .try { background: var(--gold-soft); border-color: #e4d7a4; }
+  .sol { background: #fff; }
+  .warn { background: var(--rust-soft); border-color: #ecc7b6; }
+  .where { background: #f7f3ea; }
+  .eq { background: #fff; border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; }
+  .eq .f { font-size: 18px; margin: 0 0 4px; }
+  .sym { color: var(--muted); font-size: 15px; margin: 0; }
+  figure { margin: 12px 0; break-inside: avoid; }
+  figcaption { font: 13px/1.4 "Avenir Next", "Segoe UI", sans-serif; color: var(--muted); margin-top: 4px; }
+  svg { max-width: 100%; height: auto; display: block; }
+  .index td:first-child { white-space: nowrap; font-weight: 600; }
+  .chapter { padding-top: 8px; margin-top: 28px; border-top: 2px solid var(--teal); }
+  .part { margin-top: 36px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 1.2em; }
+  li { margin: 3px 0; }
+  @media screen {
+    .sol { filter: blur(3.5px); transition: filter .15s ease; }
+    .sol:hover, .sol:focus-within { filter: none; }
+    body::before {
+      content: "Hover a greyed solution to read it. The PDF prints every solution in the clear.";
+      display: block; background: var(--teal); color: white; text-align: center;
+      font: 13px/1.4 "Avenir Next", "Segoe UI", sans-serif; padding: 6px 10px;
+    }
+  }
+  @media print {
+    body { background: white; }
+    body::before, .screen-only { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    .sol { filter: none !important; }
+    h2, h3 { break-after: avoid; }
+    .chapter { break-inside: auto; }
+  }
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">VNIT ECE · ECL308 · Endsem Fri 27 Nov, 2:00–5:00</p>
+  <h1>Analog circuits,<br>taught slowly.</h1>
+  <p class="lede">Every topic on the section endsem list: a one-line idea, the circuit, the formula with its letters named, one worked number, and one question with the solution under it. Ideal op-amp first. The 741 is ideal until slew, gain–bandwidth, CMRR, or offset shows up.</p>
+  <p class="muted">Vault, not a second textbook. <a href="../ACD.md">Course hub</a> · <a href="../notes/crash-course.md">crash course</a> (linear half) · <a href="../notes/midsem-formulas.md">formula sheet</a> · <a href="../notes/midsem-map.md">midsem map</a> · <a href="../notes/midsem-2026.md">September 2026 paper, 9/30</a> · <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 endsem, ECL308, 35 marks</a>. Clickable drills: <a href="acd-interactive.html">gain and bandwidth, slew, 555</a>.</p>
+</header>
+
+<section>
+  <h2>How to read a circuit before you touch a formula</h2>
+  <p>Two rules, and only while the op-amp has negative feedback and the output is not stuck at a rail. No current enters either input pin. The two input pins sit at the same voltage. If the + pin is grounded, the − pin is a virtual ground. A comparator has no negative feedback, so the second rule is false and the output is at one supply or the other.</p>
+  <p>Unless a paper says otherwise, use <em>V</em><sub>BE</sub> = 0.7 V and <em>V</em><sub>T</sub> = 26 mV. Large β means <em>I</em><sub>C</sub> ≈ <em>I</em><sub>E</sub>.</p>
+  <table>
+    <tr><th></th><th>Ideal</th><th>741, the number to memorise</th></tr>
+    <tr><td>Open-loop gain</td><td>infinite</td><td>2 × 10<sup>5</sup></td></tr>
+    <tr><td>Input / output resistance</td><td>infinite / 0</td><td>2 MΩ / 75 Ω</td></tr>
+    <tr><td>Unity-gain bandwidth</td><td>infinite</td><td>1 MHz</td></tr>
+    <tr><td>CMRR</td><td>infinite</td><td>90 dB</td></tr>
+    <tr><td>Slew rate</td><td>infinite</td><td>0.5 V/µs</td></tr>
+    <tr><td>Input offset voltage</td><td>0</td><td>1 mV</td></tr>
+  </table>
+  <p>Pins on the 8-pin package: 1 and 5 offset null, 2 inverting, 3 non-inverting, 4 −<em>V</em><sub>EE</sub>, 6 output, 7 +<em>V</em><sub>CC</sub>, 8 empty. The only full ECL308 endsem in the vault is April 2021, Slot G, 35 marks, 1.5 hours. Your paper is three hours. Same circuits, more time.</p>
+</section>
+
+<section class="chapter" id="index">
+  <p class="kicker">Index</p>
+  <h2>Every topic, in one line</h2>
+  <p>The sentence in the box is this sentence. The rest of the chapter is the drawing and the arithmetic.</p>
+  <table class="index">
+    <tr><th>Topic</th><th>The whole idea</th><th>Asked in</th></tr>
+    <tr><td><a href="#dc">1. DC and AC</a></td><td>Find the tail current with one KVL, split it, then re = VT / IE.</td><td>Crash course, Assignment 1. Sept 2026 Q6 was this and it was the 6-mark miss.</td></tr>
+    <tr><td><a href="#configs">2. Four configurations</a></td><td>Balanced output, taken between the two collectors, has twice the gain of one collector to ground.</td><td>2022 mid Q3. April 2021 Q1d is the unbalanced one.</td></tr>
+    <tr><td><a href="#gain">3. Gain</a></td><td>Inverting gain is −RF/R1. Non-inverting gain is 1 + RF/R1. Both come from KCL at a virtual short.</td><td>April 2021 Q1c, Q2c, Q2d. Sept 2026 Q1 and Q3.</td></tr>
+    <tr><td><a href="#slew">4. Slew rate</a></td><td>The output voltage can change only so fast. Time is the voltage step divided by the slew rate.</td><td>April 2021 Q2a. 2023 mid, −10 V to +10 V.</td></tr>
+    <tr><td><a href="#diff">5. Differentiator</a></td><td>Capacitor on the input, resistor in the feedback. Output equals −RC times the slope.</td><td>2022 mid Q4. A triangle in becomes a square out.</td></tr>
+    <tr><td><a href="#int">6. Integrator</a></td><td>Resistor on the input, capacitor in the feedback. A resistor across the capacitor keeps the DC gain finite.</td><td>Sept 2026 Q9.</td></tr>
+    <tr><td><a href="#mirror">7. Current mirror</a></td><td>A diode-connected transistor sets a current. A matched transistor with the same base-emitter voltage copies it.</td><td>2022 mid Q1. April 2021 Q1a adds an emitter resistor on the last transistor.</td></tr>
+    <tr><td><a href="#bias">8. Constant-current bias</a></td><td>The tail should be a fixed current. A resistor down to −VEE is the plain version. A mirror is the stiff version.</td><td>Same tail as the DC chapter. The mirror is what raises CMRR.</td></tr>
+    <tr><td><a href="#cmrr">9. CMRR</a></td><td>CMRR is differential gain divided by common-mode gain. The output is Ad times the difference plus Acm times the average.</td><td>Sept 2026 Q5. GATE-style 46 dB.</td></tr>
+    <tr><td><a href="#ia">10. Instrumentation amplifier</a></td><td>Two input op-amps and one difference amp. One resistor sets the gain, and a voltage that is on both inputs cancels.</td><td>2023 mid Q9.</td></tr>
+    <tr><td><a href="#follower">11. Unity-gain follower</a></td><td>Wire the output back to the inverting input. Gain is 1, input current is zero, and bandwidth is as wide as this op-amp gets.</td><td>2022 mid Q5, the potentiometer.</td></tr>
+    <tr><td><a href="#freq">12. Frequency response</a></td><td>Closed-loop gain times closed-loop bandwidth stays near the unity-gain bandwidth.</td><td>April 2021 Q2b. Sept 2026 Q4. 2022 mid Q6 gives the gain at one frequency.</td></tr>
+    <tr><td><a href="#fb">13. Feedback</a></td><td>Closed-loop gain is A / (1 + Aβ). The resistors set the gain only because the open-loop gain is huge.</td><td>2022 mid Q8. Sept 2026 Q1 has both a negative loop and a positive loop.</td></tr>
+    <tr><td><a href="#comp">14. Comparator</a></td><td>No negative feedback, so the output sits at a rail and flips when the input crosses the reference.</td><td>The front end of every Schmitt and window circuit.</td></tr>
+    <tr><td><a href="#schmitt">15. Schmitt trigger</a></td><td>Positive feedback makes two thresholds. Between them the output stays where it last went.</td><td>On the 2026 list. The chip-club numbers are ±2 V and 4 V of hysteresis.</td></tr>
+    <tr><td><a href="#limit">16. Voltage limiters</a></td><td>A zener in the feedback stops the output at the zener voltage plus one diode drop.</td><td>Quiz list, November 2026.</td></tr>
+    <tr><td><a href="#window">17. Window detector</a></td><td>Two comparators. The output is active only while the input is between a lower reference and an upper one.</td><td>Quiz list.</td></tr>
+    <tr><td><a href="#clip">18. Active clippers</a></td><td>A diode and a reference cut the waveform off at a chosen voltage, and the op-amp takes the diode drop out of the error.</td><td>Quiz list.</td></tr>
+    <tr><td><a href="#clamp">19. Clampers</a></td><td>A capacitor stores a shift so that one peak of the waveform sits on a voltage you chose.</td><td>Quiz list.</td></tr>
+    <tr><td><a href="#rect">20. Rectifiers</a></td><td>Precision half-wave keeps one polarity. Precision full-wave folds the other half over, so the output is the size of the input.</td><td>Quiz list, superdiode and absolute-value circuit.</td></tr>
+    <tr><td><a href="#log">21. Log and antilog</a></td><td>A transistor’s base-emitter voltage is a logarithm of its current. Add two logs and undo the sum, and the output is a product.</td><td>April 2021 Q3a, “output is a product of the two inputs.”</td></tr>
+    <tr><td><a href="#rc">22. RC phase-shift oscillator</a></td><td>Three RC sections provide 180° at one frequency. The inverting amplifier provides the other 180°. It runs when the gain is 29.</td><td>April 2021 Q4a, 15 kHz, R = 10 kΩ.</td></tr>
+    <tr><td><a href="#wien">23. Wien bridge</a></td><td>Series RC and parallel RC feed back one third of the output at 1/(2πRC). The non-inverting gain must be at least 3.</td><td>On the 2026 list. The 15 kHz question in 2021 is the phase-shift oscillator, not this one.</td></tr>
+    <tr><td><a href="#sq">24. Square and triangular</a></td><td>A Schmitt trigger charging a capacitor is a square wave. An integrator turns that square into a triangle.</td><td>April 2021 Q3b is the picture. Q5b asks for 5 kHz to 20 kHz.</td></tr>
+    <tr><td><a href="#lpf">25. Low-pass</a></td><td>Frequencies below 1/(2πRC) pass. The Butterworth order is how many poles you need for the drop the question demands.</td><td>April 2021 Q4b, 3 dB by 1 kHz and 35 dB by 4 kHz.</td></tr>
+    <tr><td><a href="#hpf">26. High-pass</a></td><td>Swap the resistor and the capacitor of the low-pass. Frequencies above the same cutoff pass.</td><td>Same cutoff formula, opposite side of the number.</td></tr>
+    <tr><td><a href="#bpf">27. Band-pass</a></td><td>A high-pass and a low-pass in series. The band between the two cutoffs gets through.</td><td>Build it from the two chapters before this one.</td></tr>
+    <tr><td><a href="#bsf">28. Band-stop</a></td><td>A twin-T rejects one frequency, 1/(2πRC), and passes the rest.</td><td>The notch on the filter list.</td></tr>
+    <tr><td><a href="#mfb">29. Multiple-feedback band-pass</a></td><td>One op-amp, two equal capacitors, three resistors. At the centre the gain is −R3/(2 R1).</td><td>Named on the 2026 list. The 2021 filter question is the Butterworth low-pass, not this.</td></tr>
+    <tr><td><a href="#series">30. Series regulator</a></td><td>The op-amp holds a fraction of the output equal to a zener and drives a pass transistor. Output is the zener voltage times a resistor ratio.</td><td>Unit 6 with the 723. This is the loop above the reference.</td></tr>
+    <tr><td><a href="#lvreg">31. Low-voltage regulator</a></td><td>Divide the 723’s 7.15 V reference down. The regulated output can then sit between about 2 V and 7 V.</td><td>The other 723 connection. Series, above, is the chapter before this.</td></tr>
+    <tr><td><a href="#t555">32. 555 timer</a></td><td>Comparators at one third and two thirds of the supply, a flip-flop, and a discharge pin. Astable frequency is 1.44 / ((RA + 2 RB) C).</td><td>April 2021 Q5c is a 555 with a diode across the lower resistor.</td></tr>
+    <tr><td><a href="#pll">33. PLL</a></td><td>Phase detector, low-pass filter, voltage-controlled oscillator. Locked, the control voltage follows the input frequency, which is FM detection.</td><td>April 2021 Q5a, explain. No numbers on that question.</td></tr>
+    <tr><td><a href="#adc">2021 only</a></td><td>Step size times the count is the voltage. 8.2 V divided by 0.5 V is past the end of a 4-bit counter, so the output sits at 1111.</td><td>April 2021 Q3c. Not on the 2026 list. Two minutes, because that paper asks it.</td></tr>
+  </table>
+</section>
+
+<p class="kicker part">Part A · The linear half</p>
+
+<section class="chapter" id="dc">
+  <p class="kicker">Chapter 1</p>
+  <h2>DC and AC analysis</h2>
+  <div class="remember"><strong>Summary.</strong> Find the tail current with one KVL, split it, then re = VT / IE.</div>
+  <p>Short both inputs for the DC picture. Walk from a base, through the base-emitter junction, down the tail resistor, and you have arrived at −<em>V</em><sub>EE</sub>. That one loop is the bias of every differential-pair question. The two matched transistors share the tail, so each emitter current is half.</p>
+  <figure>
+    <svg viewBox="0 0 680 250" role="img" aria-label="Differential pair with a resistor tail">
+      <rect width="680" height="250" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <text x="150" y="28" text-anchor="middle">+VCC</text>
+        <text x="330" y="28" text-anchor="middle">+VCC</text>
+        <path d="M150 36 V58 M330 36 V58" stroke="#1c1915" fill="none"/>
+        <rect x="128" y="58" width="44" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <rect x="308" y="58" width="44" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="150" y="72" text-anchor="middle" font-size="12">RC</text>
+        <text x="330" y="72" text-anchor="middle" font-size="12">RC</text>
+        <path d="M150 76 V100 M330 76 V100" stroke="#1c1915" fill="none"/>
+        <circle cx="150" cy="124" r="18" fill="#fff" stroke="#1c1915"/>
+        <circle cx="330" cy="124" r="18" fill="#fff" stroke="#1c1915"/>
+        <path d="M142 116 L150 132 L158 116" fill="none" stroke="#1c1915"/>
+        <path d="M322 116 L330 132 L338 116" fill="none" stroke="#1c1915"/>
+        <path d="M150 142 V168 H330 V142" stroke="#1c1915" fill="none"/>
+        <path d="M240 168 V196" stroke="#1c1915" fill="none"/>
+        <rect x="218" y="196" width="44" height="18" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="240" y="210" text-anchor="middle" font-size="12">RE</text>
+        <path d="M240 214 V236" stroke="#1c1915" fill="none"/>
+        <text x="240" y="248" text-anchor="middle">−VEE</text>
+        <path d="M90 124 H132 M368 124 H410" stroke="#1c1915" fill="none"/>
+        <text x="70" y="128">v1</text>
+        <text x="418" y="128">v2</text>
+        <text x="168" y="108" fill="#0e5c55">Q1</text>
+        <text x="348" y="108" fill="#0e5c55">Q2</text>
+        <text x="500" y="80">IT down the tail</text>
+        <text x="500" y="102">IE = IT / 2 each</text>
+        <text x="500" y="124">re = VT / IE</text>
+        <text x="500" y="160">Balanced vo = vC2 − vC1</text>
+        <text x="500" y="182">Unbalanced vo = one vC</text>
+      </g>
+    </svg>
+    <figcaption>One tail resistor, two collectors. DC uses the gold resistor. AC gain uses re of each transistor.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">IT = (|VEE| − VBE) / RE &nbsp;&nbsp; IE1 = IE2 = IT / 2 &nbsp;&nbsp; re = VT / IE</p>
+    <p class="sym">IT tail current. VEE the negative supply, written as a positive number in this formula. VBE about 0.7 V. RE the tail resistor. IE emitter current of one transistor. VT thermal voltage, 26 mV. re the small-signal emitter resistance.</p>
+  </div>
+  <p>If the notes draw two emitter resistors, each of value RE, the same current is IE = (VEE − VBE) / (2 RE). Same number, different drawing. If they also give a base resistor and a finite β, add Rin/β in the denominator. Large β means you drop that term.</p>
+  <h3>Worked: Assignment 1, the tail on page 1 of the crash course</h3>
+  <p>Matched pair. VCC = +20 V, VEE = −10 V, RC = 3 kΩ, one tail resistor RE = 2 kΩ down to −10 V, β = 100.</p>
+  <p>IT = (10 − 0.7) / 2 kΩ = 4.65 mA. Each emitter current is 2.325 mA, and that is also IC. The collector sits at 20 − (2.325 mA)(3 kΩ) = 13.0 V. re = 26 mV / 2.325 mA = 11.2 Ω. Balanced gain RC/re is about 270. One collector to ground is half of that.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A matched pair has RE = 10 kΩ down to VEE = −8 V. Find IT and each IE. Use VBE = 0.7 V.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>IT = (8 − 0.7) / 10 kΩ = 0.73 mA. Each IE = 0.365 mA. re = 26 mV / 0.365 mA = 71 Ω, if they ask for it next.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course, block 0 and block 1</a>. The September paper’s Q6 is this same walk on a bigger drawing. Do the tail before you touch the gain.</div>
+</section>
+
+<section class="chapter" id="configs">
+  <p class="kicker">Chapter 2</p>
+  <h2>Input and output configurations</h2>
+  <div class="remember"><strong>Summary.</strong> Balanced output, taken between the two collectors, has twice the gain of one collector to ground.</div>
+  <p>Four names, and only two gains. “Dual input” means both bases are driven. “Single input” means one base is driven and the other is AC-grounded. “Balanced output” means vo is the voltage between the collectors. “Unbalanced” means vo is one collector to ground. Balanced is twice unbalanced. Dual-input and single-input with the same output give the same Ad.</p>
+  <table>
+    <tr><th>Name</th><th>Inputs</th><th>Where vo is</th><th>Ad</th></tr>
+    <tr><td>DIBO</td><td>both bases</td><td>between the collectors</td><td>RC / re</td></tr>
+    <tr><td>DIUBO</td><td>both bases</td><td>one collector to ground</td><td>RC / (2 re)</td></tr>
+    <tr><td>SIBO</td><td>one base</td><td>between the collectors</td><td>RC / re</td></tr>
+    <tr><td>SIUBO</td><td>one base</td><td>one collector to ground</td><td>RC / (2 re)</td></tr>
+  </table>
+  <div class="eq">
+    <p class="f">Ad (balanced) = RC / re &nbsp;&nbsp; Ad (unbalanced) = RC / (2 re)</p>
+    <p class="sym">Ad = vo / vid. vid = v1 − v2. RC collector resistor. re = VT / IE from chapter 1. An extra emitter resistor rE replaces re by re + rE. Ri looking into one base is about 2 β re. Ro = RC.</p>
+  </div>
+  <p>Why the 2: a pure difference puts vid/2 across each re, the tail node is an AC ground, and each collector moves by (RC/re)(vid/2). Taking both collectors keeps both of those swings. Taking one throws one away.</p>
+  <h3>Worked: 2022 mid, Q3 set A</h3>
+  <p>One tail RT = 10 kΩ, RC = 10 kΩ, supplies ±10 V. IT = (10 − 0.7) / 10 kΩ = 0.93 mA. Each IE = 0.465 mA. re = 26 mV / 0.465 mA = 56 Ω.</p>
+  <p>Single-ended in, differential out (SIBO): Ad = RC / re = 10 kΩ / 56 Ω = 179. Single-ended in, one collector (SIUBO): Ad = RC / (2 re) = 89.</p>
+  <div class="try">
+    <h3>Your turn — April 2021 Q1d, and the 2022 set B check</h3>
+    <p>2021: draw a dual-input unbalanced-output pair. RC1 = RC2 = 10 kΩ, Vin1 = 1.3 V, Vin2 = 0.5 V, Rs1 = Rs2 = 2.7 kΩ, RE = 5.6 kΩ, β = 5, supplies ±12 V. The differential input resistance is given as 12 kΩ. Find the voltage gain.</p>
+    <p>Then, as a clean small-signal check: 2022 set B, same 10 kΩ tail and collectors, supplies ±15 V. Find the two gains.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>2021. Rid = 2 rπ = 12 kΩ, so rπ = 6 kΩ. With β = 5, re = rπ / β = 1.2 kΩ. Unbalanced gain Ad = RC / (2 re) = β RC / Rid = 5 × 10 kΩ / 12 kΩ = 4.17. A linear model would then say the output signal is 4.17 × (1.3 − 0.5) = 3.33 V. Write the assumption beside it: 0.8 V is many times VT, so the pair is steered hard and will not stay linear. The mark on a 2-mark question is the drawing plus Ad = 4.17.</p>
+    <p>2022 set B. IT = (15 − 0.7) / 10 kΩ = 1.43 mA, IE = 0.715 mA, re = 36.4 Ω. Differential-out gain 10 kΩ / 36.4 = 275. Single-ended out 137.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/midsem-formulas.md">Formula sheet, the four-row table</a>. <a href="../resources/pyqs/Endsem_2021.pdf">April 2021</a>, Q1d continues from page 1 onto page 2. There is no figure. You draw it.</div>
+</section>
+
+<section class="chapter" id="gain">
+  <p class="kicker">Chapter 3</p>
+  <h2>Gain</h2>
+  <div class="remember"><strong>Summary.</strong> Inverting gain is −RF/R1. Non-inverting gain is 1 + RF/R1. Both come from KCL at a virtual short.</div>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Inverting and non-inverting amplifiers">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915" stroke-linejoin="round">
+        <text x="160" y="22" text-anchor="middle" fill="#0e5c55">Inverting</text>
+        <path d="M30 90 H70" stroke="#1c1915" fill="none"/>
+        <rect x="70" y="80" width="46" height="20" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="93" y="95" text-anchor="middle">R1</text>
+        <path d="M116 90 H150" stroke="#1c1915" fill="none"/>
+        <polygon points="150,60 150,130 210,95" fill="#fff" stroke="#1c1915"/>
+        <text x="162" y="86">−</text><text x="162" y="118">+</text>
+        <path d="M168 130 V155 H190" stroke="#1c1915" fill="none"/>
+        <text x="198" y="159">0 V</text>
+        <path d="M210 95 H250" stroke="#1c1915" fill="none"/>
+        <path d="M230 95 V45 H140 V70" stroke="#8f3d22" fill="none"/>
+        <rect x="168" y="36" width="40" height="18" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="188" y="50" text-anchor="middle">RF</text>
+        <text x="24" y="86">vi</text>
+        <text x="256" y="99">vo</text>
+        <text x="500" y="22" text-anchor="middle" fill="#0e5c55">Non-inverting</text>
+        <polygon points="430,60 430,130 490,95" fill="#fff" stroke="#1c1915"/>
+        <text x="442" y="86">−</text><text x="442" y="118">+</text>
+        <path d="M400 118 H430" stroke="#1c1915" fill="none"/>
+        <text x="378" y="122">vi</text>
+        <path d="M448 60 V40 H400" stroke="#8f3d22" fill="none"/>
+        <rect x="400" y="31" width="36" height="18" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="418" y="45" text-anchor="middle">RF</text>
+        <path d="M448 60 V150" stroke="#1c1915" fill="none"/>
+        <rect x="430" y="110" width="36" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="448" y="124" text-anchor="middle">R1</text>
+        <path d="M448 168 V180" stroke="#1c1915" fill="none"/>
+        <text x="448" y="194" text-anchor="middle">0 V</text>
+        <path d="M490 95 H540" stroke="#1c1915" fill="none"/>
+        <text x="548" y="99">vo</text>
+      </g>
+    </svg>
+    <figcaption>Rust is the feedback. On the inverter the − pin is at 0 V. On the non-inverter the − pin is at vi, because the + pin is.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Inverting: vo / vi = − RF / R1 &nbsp;&nbsp; Non-inverting: vo / vi = 1 + RF / R1</p>
+    <p class="sym">RF feedback resistor, from output to the inverting pin. R1 the resistor that sets the gain with it. On the inverter, R1 is the input resistor and the input resistance you see is R1. On the non-inverter, R1 is the bottom of the divider to ground, and the input resistance is huge.</p>
+  </div>
+  <p>Inverting summer: vo = −RF (v1/R1 + v2/R2 + …). Difference amplifier, ratios matched so RF/R1 = R3/R2 = α: vo = α (v2 − v1). If the ratios do not match, do not force that formula. Write the divider on the + pin, set the − pin equal to it, and do KCL.</p>
+  <h3>Worked: April 2021 Q1c</h3>
+  <p>R1 = R2 = R3 = 3R and R4 = R. vi feeds R1 to a node V1. R2 goes from V1 to the inverting pin. R4 is the feedback from vo to that pin. R3 goes from V1 to vo. The + pin is grounded, so the inverting pin is a virtual ground.</p>
+  <p>KCL at the inverting pin: V1 / R2 = −vo / R4, so V1 = −vo (3R)/R = −3 vo. KCL at V1: (vi − V1)/(3R) = V1/(3R) + (V1 − vo)/(3R). The 3R cancels. vi − V1 = V1 + V1 − vo, so vi = 3 V1 − vo = 3(−3 vo) − vo = −10 vo.</p>
+  <p>Gain vo/vi = −1/10.</p>
+  <div class="try">
+    <h3>Your turn — September 2026 Q3</h3>
+    <p>Difference amplifier. V1 = 2 V through 10 kΩ into the inverting input, feedback 50 kΩ. V2 = 6 V through 20 kΩ into the non-inverting input, and 30 kΩ from that pin to ground. Find vo. The ratios are not equal. Do not use α(v2 − v1).</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Voltage at the + pin is 6 × 30/(20+30) = 3.6 V. The − pin is at 3.6 V too. KCL at the − pin, or the unmatched formula: vo = (1 + 50/10)(30/50)(6) − (50/10)(2) = 6 × 0.6 × 6 − 10 = 21.6 − 10 = 11.6 V.</p>
+  </div>
+  <div class="card">
+    <h3>April 2021, two more gain questions on the same paper</h3>
+    <p><strong>Q2d.</strong> First op-amp: −2 V through 1 kΩ into the inverting pin, 1 kΩ feedback, and the + pin held at 1 V through a 1 kΩ that carries no current. vo1 = (1 + 1)(1) − (1)(−2) = 4 V. Second op-amp is non-inverting with two 1 kΩ resistors, gain 2. vo = 8 V.</p>
+    <p><strong>Q2c, a resistor opens.</strong> Inverting summer, + pin grounded. 1 V, 0.5 V and 0.2 V, each through 10 kΩ, feedback 10 kΩ. Intact, vo = −(1 + 0.5 + 0.2) = −1.7 V. If R2 (the 0.5 V branch) opens, vo = −1.2 V. If the feedback R4 opens, the summing node sits near (1+0.5+0.2)/3 = 0.57 V, which is above the grounded + pin, and the output goes to the negative rail.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course, block 3.1 to 3.3</a>. <a href="acd-interactive.html">Gain drill</a>. September Q1, with feedback on both pins, is worked in the feedback chapter. It is not a plain inverter.</div>
+</section>
+
+<section class="chapter" id="slew">
+  <p class="kicker">Chapter 4</p>
+  <h2>Slew rate</h2>
+  <div class="remember"><strong>Summary.</strong> The output voltage can change only so fast. Time is the voltage step divided by the slew rate.</div>
+  <p>This is where a 741 stops being ideal. The internal compensation capacitor has to be charged by a limited current, so vo cannot jump. A square edge comes out as a ramp. A sine whose slope is steeper than the slew rate comes out flattened at the zero crossings.</p>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Output ramping from minus 15 to plus 15">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <path d="M40 130 H300 M40 130 V20" stroke="#1c1915" fill="none"/>
+        <path d="M60 110 L240 40" stroke="#0e5c55" stroke-width="2.4" fill="none"/>
+        <text x="248" y="44">+15 V</text>
+        <text x="48" y="128">−15 V</text>
+        <text x="150" y="150" text-anchor="middle">60 µs at 0.5 V/µs</text>
+        <text x="360" y="50">Step: t = ΔV / SR</text>
+        <text x="360" y="78">Sine, no flattening:</text>
+        <text x="360" y="100">SR ≥ 2 π f Vp</text>
+        <text x="360" y="128">741 typical: 0.5 V/µs</text>
+      </g>
+    </svg>
+    <figcaption>April 2021 asks for the left-hand picture. The sine test is the other way the same number is used.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">t = ΔV / SR &nbsp;&nbsp; and, for a sine, SR ≥ 2 π f Vp</p>
+    <p class="sym">t time to complete the step. ΔV how far vo has to move, in volts. SR slew rate, in V/µs if t is in µs. f frequency of the sine in hertz. Vp the peak of the output sine, not the input, unless you have already multiplied by the gain.</p>
+  </div>
+  <h3>Worked: April 2021 Q2a</h3>
+  <p>Slew rate 0.5 V/µs. Output goes from −15 V to +15 V. The step is 30 V, not 15 V. t = 30 / 0.5 = 60 µs. The 2023 mid is the same question with ±10 V: 20 / 0.5 = 40 µs.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>SR = 1 V/µs, closed-loop gain 100, frequency 20 kHz. What is the largest input peak that still comes out as a clean sine?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>The limit is on the output. Vp,out = SR / (2 π f) = 10<sup>6</sup> / (2 π × 20 × 10<sup>3</sup>) = 7.96 V. Input peak = 7.96 / 100 = 79.6 mV. A 741 at 0.5 V/µs would allow half of that output peak.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="acd-interactive.html">Slew drill</a>. <a href="../notes/midsem-formulas.md">Formula sheet, the slew line</a>.</div>
+</section>
+
+<section class="chapter" id="diff">
+  <p class="kicker">Chapter 5</p>
+  <h2>Differentiator</h2>
+  <div class="remember"><strong>Summary.</strong> Capacitor on the input, resistor in the feedback. Output equals −RC times the slope.</div>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="Op-amp differentiator and the triangle-to-square map">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M20 80 H55" stroke="#1c1915" fill="none"/>
+        <path d="M55 68 V92 M72 68 V92" stroke="#1c1915" fill="none"/>
+        <text x="63" y="60" text-anchor="middle">C</text>
+        <path d="M72 80 H110" stroke="#1c1915" fill="none"/>
+        <polygon points="110,50 110,120 170,85" fill="#fff" stroke="#1c1915"/>
+        <text x="122" y="76">−</text><text x="122" y="108">+</text>
+        <path d="M128 120 V145 H150" stroke="#1c1915" fill="none"/>
+        <text x="156" y="149">0</text>
+        <path d="M170 85 H230" stroke="#1c1915" fill="none"/>
+        <path d="M200 85 V40 H120 V55" stroke="#8f3d22" fill="none"/>
+        <rect x="145" y="30" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="163" y="43" text-anchor="middle">R</text>
+        <text x="16" y="74">vi</text>
+        <text x="236" y="89">vo</text>
+        <path d="M300 120 L360 40 L420 120" stroke="#0e5c55" fill="none" stroke-width="2"/>
+        <text x="360" y="150" text-anchor="middle">triangle in</text>
+        <path d="M460 40 H520 V120 H580" stroke="#8f3d22" fill="none" stroke-width="2"/>
+        <text x="520" y="150" text-anchor="middle">square out</text>
+      </g>
+    </svg>
+    <figcaption>A positive slope makes a negative output, because of the minus sign. A practical differentiator puts a small resistor in series with C so it does not amplify every bit of noise.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">vo = − RC dvi / dt</p>
+    <p class="sym">R feedback resistor. C input capacitor. dvi/dt the slope of the input, in V/s. For a sine vi = Vp sin(ωt), the output peaks at ω RC Vp and leads the input by 90°.</p>
+  </div>
+  <table>
+    <tr><th>Input</th><th>Differentiator output</th></tr>
+    <tr><td>DC</td><td>0</td></tr>
+    <tr><td>square</td><td>spikes at the edges</td></tr>
+    <tr><td>triangle</td><td>square</td></tr>
+    <tr><td>sine</td><td>cosine, bigger when the frequency is higher</td></tr>
+  </table>
+  <h3>Worked: 2022 mid Q4 set A</h3>
+  <p>R = 10 kΩ, C = 0.001 µF, so RC = 10 µs. The triangle rises from 0 to 5 V in 5 µs and falls back in 5 µs. Slope = ±5 / 5 µs = ±10<sup>6</sup> V/s. vo = −RC × slope = ∓10 V. Rising input gives −10 V. Falling input gives +10 V. The output is a square wave of ±10 V.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Same differentiator idea. R = 10 kΩ, C = 1 nF, input 2 sin(2π × 1000 t) volts. Find the output peak. Will a ±15 V op-amp clip it?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>RC = 10<sup>−5</sup> s. ω = 6283 rad/s. Peak of vo = ω RC × 2 = 0.126 V. No clipping. The output is −0.126 cos(2π × 1000 t) volts.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course 3.6</a>, the waveform table. The integrator is the swap of this circuit.</div>
+</section>
+
+<section class="chapter" id="int">
+  <p class="kicker">Chapter 6</p>
+  <h2>Integrator</h2>
+  <div class="remember"><strong>Summary.</strong> Resistor on the input, capacitor in the feedback. A resistor across the capacitor keeps the DC gain finite.</div>
+  <figure>
+    <svg viewBox="0 0 680 190" role="img" aria-label="Practical integrator">
+      <rect width="680" height="190" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M24 100 H60" stroke="#1c1915" fill="none"/>
+        <rect x="60" y="90" width="50" height="20" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="85" y="105" text-anchor="middle">R1</text>
+        <path d="M110 100 H150" stroke="#1c1915" fill="none"/>
+        <polygon points="150,70 150,140 214,105" fill="#fff" stroke="#1c1915"/>
+        <text x="162" y="96">−</text><text x="162" y="128">+</text>
+        <path d="M170 140 V165 H190" stroke="#1c1915" fill="none"/>
+        <text x="198" y="169">0</text>
+        <path d="M214 105 H270" stroke="#1c1915" fill="none"/>
+        <text x="276" y="109">vo</text>
+        <path d="M240 105 V48 H160 V78" stroke="#8f3d22" fill="none"/>
+        <path d="M175 55 H225 M175 68 H225" stroke="#8f3d22" fill="none"/>
+        <text x="200" y="44" text-anchor="middle">Cf</text>
+        <path d="M250 105 V150 H155 V130" stroke="#8a6818" fill="none"/>
+        <rect x="185" y="140" width="40" height="16" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="205" y="153" text-anchor="middle">Rf</text>
+        <text x="20" y="94">vi</text>
+        <text x="340" y="50">Ideal: capacitor only.</text>
+        <text x="340" y="74">A DC input ramps to the rail.</text>
+        <text x="340" y="104">Practical: Rf across Cf.</text>
+        <text x="340" y="128">DC gain = −Rf / R1.</text>
+        <text x="340" y="158">Integrates above 1/(2π Rf Cf).</text>
+      </g>
+    </svg>
+    <figcaption>Gold Rf is what September 2026 Q9 is about. Without it the output walks to a rail on any tiny DC offset.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Ideal: vo = −(1 / R1 Cf) ∫ vi dt</p>
+    <p class="f">Practical: DC gain = −Rf / R1 &nbsp;&nbsp; integration starts above fa = 1 / (2 π Rf Cf)</p>
+    <p class="sym">R1 input resistor. Cf feedback capacitor. Rf the resistor across Cf. fa the frequency where the capacitor’s reactance has fallen to Rf. Above fa the capacitor, not Rf, carries the feedback current, and the circuit integrates. Well above fa the gain magnitude is 1 / (2 π f R1 Cf).</p>
+  </div>
+  <table>
+    <tr><th>Input</th><th>Integrator output</th></tr>
+    <tr><td>DC</td><td>a ramp, until it hits a rail. With Rf, it stops at −(Rf/R1) times that DC</td></tr>
+    <tr><td>square</td><td>triangle</td></tr>
+    <tr><td>triangle</td><td>parabola pieces</td></tr>
+    <tr><td>sine</td><td>a cosine, smaller when the frequency is higher</td></tr>
+  </table>
+  <h3>Worked: September 2026 Q9</h3>
+  <p>R1 = 120 kΩ, Rf = 1.2 MΩ, Cf = 10 nF.</p>
+  <p>(a) fa = 1 / (2 π × 1.2 × 10<sup>6</sup> × 10 × 10<sup>−9</sup>) = 1 / 0.0754 = 13.3 Hz. Above this it integrates. The input resistor sets a higher corner, 1 / (2 π R1 Cf) = 133 Hz, where the ideal-integrator gain would pass through 1. The question’s “frequency above which integration takes place” is the lower one, 13.3 Hz.</p>
+  <p>(b) DC gain = −Rf / R1 = −10.</p>
+  <p>(c) A 5 V peak sine at 10 kHz is far above 13.3 Hz, so |vo/vi| = 1 / (2 π f R1 Cf) = 1 / 75.4 = 0.0133. Output peak = 0.066 V. Checking the exact parallel of Rf and Cf changes nothing here: ω Rf Cf is about 750, so Rf is already out of the picture.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Ideal integrator, R = 10 kΩ, C = 0.1 µF, so RC = 1 ms. Input is a ±1 V square wave with period 2 ms. How far does the output move during one half-period?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Slope magnitude = Vin / RC = 1 V / 1 ms = 1000 V/s. Half-period is 1 ms, so the output moves 1 V during each half. The waveform is a triangle of 1 V peak-to-peak. The minus sign flips it: while the input is +1 V the output ramps down.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/midsem-2026.md">September 2026, Q9</a>. The square-to-triangle generator in chapter 24 is this circuit with a Schmitt trigger in front of it.</div>
+</section>
+
+<section class="chapter" id="mirror">
+  <p class="kicker">Chapter 7</p>
+  <h2>Current mirror</h2>
+  <div class="remember"><strong>Summary.</strong> A diode-connected transistor sets a current. A matched transistor with the same base-emitter voltage copies it.</div>
+  <figure>
+    <svg viewBox="0 0 680 210" role="img" aria-label="BJT current mirror">
+      <rect width="680" height="210" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <text x="120" y="24" text-anchor="middle">+VCC</text>
+        <path d="M120 32 V52" stroke="#1c1915" fill="none"/>
+        <rect x="98" y="52" width="44" height="18" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="120" y="66" text-anchor="middle">R</text>
+        <path d="M120 70 V90 H150 V110" stroke="#1c1915" fill="none"/>
+        <path d="M120 90 H200" stroke="#0e5c55" fill="none"/>
+        <circle cx="150" cy="134" r="20" fill="#fff" stroke="#1c1915"/>
+        <circle cx="280" cy="134" r="20" fill="#fff" stroke="#1c1915"/>
+        <path d="M140 124 L150 144 L160 124" fill="none" stroke="#1c1915"/>
+        <path d="M270 124 L280 144 L290 124" fill="none" stroke="#1c1915"/>
+        <path d="M200 110 V124" stroke="#1c1915" fill="none"/>
+        <path d="M150 154 V180 M280 154 V180" stroke="#1c1915" fill="none"/>
+        <text x="150" y="198" text-anchor="middle">0 V</text>
+        <text x="280" y="198" text-anchor="middle">0 V</text>
+        <path d="M280 90 V114" stroke="#1c1915" fill="none"/>
+        <text x="280" y="80" text-anchor="middle">Icopy</text>
+        <text x="150" y="118" text-anchor="middle" font-size="12">ref</text>
+        <text x="360" y="70">Iref = (VCC − VBE) / R</text>
+        <text x="360" y="98">Same VBE, same size:</text>
+        <text x="360" y="122">Icopy ≈ Iref</text>
+        <text x="360" y="156">Used as a tail, this looks</text>
+        <text x="360" y="178">like a huge AC resistor.</text>
+      </g>
+    </svg>
+    <figcaption>The left transistor is diode-connected: collector tied to base. The right one is the copy. Emitters share a node, here ground.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Iref = (VCC − VBE) / R &nbsp;&nbsp; Icopy ≈ Iref &nbsp; when β is large and the transistors match</p>
+    <p class="sym">R the resistor that sets the reference, from the positive supply into the diode-connected collector. VBE about 0.7 V. If the mirror sits between +VCC and −VEE, the numerator is VCC + |VEE| − 0.7. With an emitter resistor on the copy only, it is a Widlar source: VT ln(Iref / Icopy) = Icopy × RE.</p>
+  </div>
+  <h3>Worked: 2022 mid Q1 set A</h3>
+  <p>R = 10 kΩ from +15 V down to the diode node, and the diode’s other side is at −10 V. RC of the pair is 10 kΩ. Iref = (15 − (−10) − 0.7) / 10 kΩ = 2.43 mA. That is the tail. Each emitter current is 1.215 mA, re = 26 mV / 1.215 mA = 21.4 Ω, and the balanced gain RC/re = 467. The base resistor on the pair does not set this current. The mirror does.</p>
+  <div class="try">
+    <h3>Your turn — 2022 set B, and what to write for April 2021 Q1a</h3>
+    <p>Set B is the same mirror with VEE = −15 V instead of −10 V. Find Iref and the balanced gain, RC = 10 kΩ.</p>
+    <p>2021 Q1a: five matched NPNs, β = 100, +15 V through a resistor labelled R1 into a diode-connected transistor. Three more transistors have grounded emitters and share that base node. The fourth has 1.5 kΩ from its emitter to ground. The scan does not print a value on R1. What can you still write?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Set B: Iref = (15 + 15 − 0.7) / 10 kΩ = 2.93 mA. Each IE = 1.465 mA, re = 17.7 Ω, Ad = 10 kΩ / 17.7 = 564.</p>
+    <p>2021: Iref = (15 − 0.7) / R1. You cannot finish the number without R1; say so, and do not invent one. Q1, Q2 and Q3 copy the reference, apart from the base-current correction of order I/β. Q4 does not, because of the 1.5 kΩ: VT ln(IC,ref / IC4) = IC4 × 1.5 kΩ. That is the step the question asks you to mention. The numerical mirror you can actually finish is the 2022 one above.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course 1.4</a>. The next chapter is this mirror used as the tail.</div>
+</section>
+
+<section class="chapter" id="bias">
+  <p class="kicker">Chapter 8</p>
+  <h2>Constant-current bias</h2>
+  <div class="remember"><strong>Summary.</strong> The tail should be a fixed current. A resistor down to −VEE is the plain version. A mirror is the stiff version.</div>
+  <p>A differential pair amplifies the difference and should ignore whatever is common to both bases. It can do that only if the shared emitter current hardly moves when both bases move together. A resistor to −VEE is a rough current source: IT ≈ (|VEE| − 0.7) / RE. A current mirror in place of RE holds IT even more still, so the common-mode gain collapses and CMRR goes up. The differential gain barely changes, because a pure difference already makes the tail node an AC ground.</p>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Resistor tail versus mirror tail">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="40" y="30" width="250" height="90" rx="8" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="165" y="62" text-anchor="middle">Resistor tail</text>
+        <text x="165" y="86" text-anchor="middle">IT = (|VEE| − 0.7) / RE</text>
+        <rect x="360" y="30" width="280" height="90" rx="8" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="500" y="62" text-anchor="middle">Mirror tail</text>
+        <text x="500" y="86" text-anchor="middle">IT = Iref, almost no AC give</text>
+      </g>
+    </svg>
+    <figcaption>Same pair on top of either box. Chapter 1 did the resistor. Chapter 7 did the mirror. This chapter is why you swap one for the other.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Resistor bias: IT = (|VEE| − VBE) / RE &nbsp;&nbsp; Mirror bias: IT ≈ Iref = (VCC + |VEE| − VBE) / R</p>
+    <p class="sym">RE from the joined emitters to the negative rail. R the mirror’s reference resistor. A bigger RE, or a mirror, lowers common-mode gain. Ad = RC / re stays set by the collector resistors and the current.</p>
+  </div>
+  <h3>Worked: set a 1 mA tail from −12 V</h3>
+  <p>IT = 1 mA, VEE = 12 V in the formula. RE = (12 − 0.7) / 1 mA = 11.3 kΩ. Each transistor gets 0.5 mA. re = 26 mV / 0.5 mA = 52 Ω. If the paper then asks for unbalanced gain with RC = 10 kΩ, Ad = 10 kΩ / (2 × 52) = 96.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>The tail is a mirror. +12 V and −12 V, reference resistor 10 kΩ, VBE = 0.7 V. What tail current does the pair get, and what is re of each transistor?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Iref = (12 + 12 − 0.7) / 10 kΩ = 2.33 mA. That is IT. Each IE = 1.165 mA. re = 26 mV / 1.165 mA = 22.3 Ω.</p>
+  </div>
+  <div class="card">
+    <h3>April 2021 Q1b, a current that sets a voltage difference</h3>
+    <p>β is very large and the transistors match. Q1 is diode-connected, emitter at −15 V, and a 10 kΩ from ground into its collector. Q2’s base sits on that same node and its emitter is also at −15 V, so Q2 copies Q1. Q3 is an emitter follower: base is Vi, collector at +15 V, emitter through 3.3 kΩ into Q2’s collector, which is Vo.</p>
+    <p>Current in the 10 kΩ is (15 − 0.7) / 10 kΩ = 1.43 mA. That current is sunk through the 3.3 kΩ, a drop of 4.72 V. The follower adds one more VBE. Vi − Vo = 0.7 + 4.72 = 5.42 V. The difference does not depend on Vi.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> CMRR, next chapter. Raising the tail resistance is the sentence that question wants. Q1b is on <a href="../resources/pyqs/Endsem_2021.pdf">April 2021</a>, page 1.</div>
+</section>
+
+<section class="chapter" id="cmrr">
+  <p class="kicker">Chapter 9</p>
+  <h2>CMRR</h2>
+  <div class="remember"><strong>Summary.</strong> CMRR is differential gain divided by common-mode gain. The output is Ad times the difference plus Acm times the average.</div>
+  <p>A real 741 does not reject the common part perfectly. CMRR is the number that says how far it is from ideal. In decibels it is a subtraction: the differential gain in dB minus the common-mode gain in dB. 100 dB means the ratio is 10<sup>5</sup>, not 100.</p>
+  <div class="eq">
+    <p class="f">CMRR = Ad / Acm &nbsp;&nbsp; CMRR in dB = 20 log10(Ad / Acm)</p>
+    <p class="f">vo = Ad vd + Acm vc &nbsp;&nbsp; vd = v1 − v2 &nbsp;&nbsp; vc = (v1 + v2) / 2</p>
+    <p class="sym">Ad differential gain. Acm common-mode gain. vd the difference of the two inputs. vc their average. Matched resistors on a difference amplifier push CMRR toward infinity. A stiffer tail does the same for the transistor pair. Ad hardly moves.</p>
+  </div>
+  <h3>Worked: September 2026 Q5</h3>
+  <p>Ad = 200000, CMRR = 100 dB. Inputs 2.001 V and 1.999 V. The question says the op-amp does not saturate, so you do not clip the answer at the rail.</p>
+  <p>100 dB is a ratio of 10<sup>5</sup>. Acm = Ad / CMRR = 200000 / 100000 = 2. vd = 0.002 V. vc = 2.000 V. vo = 200000 × 0.002 + 2 × 2 = 400 + 4 = 404 V. The 4 V is the whole point of giving you CMRR. Without it you would write 400 V and drop the common-mode piece.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Differential gain is 48 dB. Common-mode gain is 2 dB. What is CMRR in dB? And: Ad = 1000, CMRR = 80 dB, both inputs at 1.00 V except v1 is 1.01 V. Find vo. Assume no saturation.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>CMRR = 48 − 2 = 46 dB. Second one: 80 dB is 10<sup>4</sup>, so Acm = 1000 / 10000 = 0.1. vd = 0.01 V, vc = 1.005 V. vo = 1000 × 0.01 + 0.1 × 1.005 = 10.1 V.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/midsem-2026.md">September 2026 Q5</a>. <a href="../notes/midsem-formulas.md">Formula sheet, CMRR block</a>.</div>
+</section>
+
+<section class="chapter" id="ia">
+  <p class="kicker">Chapter 10</p>
+  <h2>Instrumentation amplifier</h2>
+  <div class="remember"><strong>Summary.</strong> Two input op-amps and one difference amp. One resistor sets the gain, and a voltage that is on both inputs cancels.</div>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Three op-amp instrumentation amplifier">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <polygon points="70,40 70,100 120,70" fill="#fff" stroke="#1c1915"/>
+        <polygon points="70,120 70,180 120,150" fill="#fff" stroke="#1c1915"/>
+        <polygon points="360,70 360,150 430,110" fill="#fff" stroke="#1c1915"/>
+        <text x="82" y="66">+</text><text x="82" y="90">−</text>
+        <text x="82" y="146">−</text><text x="82" y="172">+</text>
+        <path d="M20 55 H70 M20 165 H70" stroke="#1c1915" fill="none"/>
+        <text x="8" y="50">v2</text><text x="8" y="160">v1</text>
+        <path d="M95 40 V28 H200 V48" stroke="#8f3d22" fill="none"/>
+        <path d="M95 180 V190 H200 V160" stroke="#8f3d22" fill="none"/>
+        <path d="M200 48 V160" stroke="#8a6818" fill="none" stroke-width="3"/>
+        <text x="208" y="108" fill="#8a6818">RG</text>
+        <rect x="150" y="20" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <rect x="150" y="176" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="168" y="33" text-anchor="middle">Rf</text>
+        <text x="168" y="189" text-anchor="middle">Rf</text>
+        <path d="M120 70 H180 M120 150 H180" stroke="#1c1915" fill="none"/>
+        <path d="M180 70 H250 M180 150 H250" stroke="#1c1915" fill="none"/>
+        <rect x="230" y="60" width="40" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <rect x="230" y="142" width="40" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="250" y="73" text-anchor="middle">R1</text>
+        <text x="250" y="155" text-anchor="middle">R1</text>
+        <path d="M270 68 H330 V100 H360" stroke="#1c1915" fill="none"/>
+        <path d="M270 150 H330 V120 H360" stroke="#1c1915" fill="none"/>
+        <path d="M400 150 V175 H470 V90 H430" stroke="#8f3d22" fill="none"/>
+        <text x="500" y="70">Front: 1 + 2 Rf/RG</text>
+        <text x="500" y="96">Back: R2 / R1</text>
+        <text x="500" y="130">Common mode dies</text>
+        <text x="500" y="154">in the last stage</text>
+        <path d="M430 110 H480" stroke="#1c1915" fill="none"/>
+        <text x="486" y="114">vo</text>
+      </g>
+    </svg>
+    <figcaption>Gold RG is the one resistor you change. The two Rf resistors match. The last stage is an ordinary difference amplifier.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">vo = (R2 / R1) (1 + 2 Rf / RG) (v2 − v1)</p>
+    <p class="sym">Rf each input-stage feedback resistor. RG the single gain resistor between the two inverting pins. R2/R1 the gain of the difference stage at the back. v2 − v1 the small difference you want. A voltage added to both v1 and v2 does not appear at vo, as long as the resistors match.</p>
+  </div>
+  <h3>Worked: 2023 mid Q9, from the crash course</h3>
+  <p>Both inputs carry 3 sin(2π × 60 t). On top of that, v1 has +0.01 sin(2π × 1000 t) and v2 has −0.01 sin(2π × 1000 t). The 60 Hz is common and must vanish. The difference at 1 kHz is v2 − v1 = −0.02 sin(2π × 1000 t). You want gain 10 on that difference, and you are told R1 = 10 kΩ.</p>
+  <p>Clean choice: R2 = R1 = 10 kΩ, so the back stage is 1, and the front must be 10. 1 + 2 Rf / RG = 10 gives RG = 2 Rf / 9. Pick Rf = 9 kΩ, RG = 2 kΩ. Output = 10 × (v2 − v1) = −0.2 sin(2π × 1000 t) volts. The 3 V, 60 Hz term is not in that line.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>R1 = R2 = 10 kΩ, Rf = 10 kΩ, RG = 2 kΩ. The difference v2 − v1 is 20 mV DC. Find vo, and say what happens if you add 1 V to both inputs.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Gain = (10/10) (1 + 2 × 10/2) = 11. vo = 11 × 20 mV = 220 mV. Adding 1 V to both inputs does not change v2 − v1, so vo stays 220 mV.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course 3.4</a>. A bridge sensor in the MNI lab is this circuit.</div>
+</section>
+
+<section class="chapter" id="follower">
+  <p class="kicker">Chapter 11</p>
+  <h2>Unity-gain follower</h2>
+  <div class="remember"><strong>Summary.</strong> Wire the output back to the inverting input. Gain is 1, input current is zero, and bandwidth is as wide as this op-amp gets.</div>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Voltage follower">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <polygon points="180,40 180,120 270,80" fill="#fff" stroke="#1c1915"/>
+        <text x="198" y="72">−</text><text x="198" y="108">+</text>
+        <path d="M80 104 H180" stroke="#1c1915" fill="none"/>
+        <text x="70" y="100">vi</text>
+        <path d="M270 80 H360" stroke="#1c1915" fill="none"/>
+        <text x="368" y="84">vo = vi</text>
+        <path d="M310 80 V40 H210 V55" stroke="#8f3d22" fill="none" stroke-width="1.6"/>
+        <text x="400" y="50">β = 1, the whole output</text>
+        <text x="400" y="74">comes back</text>
+        <text x="400" y="104">Ri → ∞, Ro → 0</text>
+        <text x="400" y="128">widest closed-loop bandwidth</text>
+      </g>
+    </svg>
+    <figcaption>Use it when a weak source has to drive a heavy load. A 100 kΩ source into a 1 kΩ load, wired directly, keeps only 1% of the voltage. Through a follower it keeps all of it.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">vo = vi &nbsp;&nbsp; β = 1 &nbsp;&nbsp; Af = A / (1 + A) → 1</p>
+    <p class="sym">β the fraction of the output fed back. Here the wire feeds all of it back, so β = 1. Af closed-loop gain. A open-loop gain. Closed-loop bandwidth is the unity-gain bandwidth itself, because the closed-loop gain is 1. See the frequency chapter.</p>
+  </div>
+  <h3>Worked: 2022 mid Q5</h3>
+  <p>From +15 V to −15 V: 20 kΩ, then a 100 kΩ potentiometer, then 20 kΩ. A follower buffers the wiper. Total resistance 140 kΩ. Current = 30 / 140 kΩ = 0.214 mA. Each 20 kΩ drops 4.29 V. The wiper can sit anywhere from −15 + 4.29 = −10.7 V to +15 − 4.29 = +10.7 V. The follower copies that, so vo is in the same range. Say which end of the pot you assumed if they want one number.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A source of 2 V with 100 kΩ in series must drive a 1 kΩ load. What does the load get with a direct connection, and what does it get if a follower sits between them?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Direct: the 1 kΩ and 100 kΩ divide, so the load gets 2 × 1/101 = 19.8 mV. Follower: no current leaves the source into the op-amp pin, so the + pin is at 2 V, and vo = 2 V into the 1 kΩ. The op-amp, not the source, supplies the load current.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course 3.1</a>. Bandwidth of this circuit is the next chapter’s easiest case: f3dB = UGB / 1.</div>
+</section>
+
+<section class="chapter" id="freq">
+  <p class="kicker">Chapter 12</p>
+  <h2>Frequency response</h2>
+  <div class="remember"><strong>Summary.</strong> Closed-loop gain times closed-loop bandwidth stays near the unity-gain bandwidth.</div>
+  <p>A compensated op-amp has one dominant pole. Past that pole the open-loop gain falls as 1/f, and the gain is 1 at the unity-gain bandwidth. Negative feedback flattens the gain down to the closed-loop value and pushes the corner out, so the product hardly changes. This is the second way a 741 stops being ideal: a gain of 100 does not hold up to 1 MHz.</p>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="Open-loop gain falling, closed-loop gain flat then falling">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M50 20 V150 H420" stroke="#1c1915" fill="none"/>
+        <path d="M70 40 L180 40 L400 140" stroke="#8f3d22" fill="none" stroke-width="2"/>
+        <path d="M70 100 L300 100 L400 150" stroke="#0e5c55" fill="none" stroke-width="2"/>
+        <text x="190" y="34" fill="#8f3d22">open loop</text>
+        <text x="200" y="94" fill="#0e5c55">closed loop, gain G</text>
+        <text x="300" y="168" text-anchor="middle">f3dB = UGB / G</text>
+        <text x="450" y="50">|A(f)| ≈ UGB / f</text>
+        <text x="450" y="74">once f is past the</text>
+        <text x="450" y="96">open-loop corner</text>
+        <text x="450" y="130">Non-inverting G:</text>
+        <text x="450" y="152">bandwidth UGB / G</text>
+      </g>
+    </svg>
+    <figcaption>Teal is the gain you designed. It stays flat until UGB/G, then it falls along the same slope as the open-loop curve.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">UGB = A0 × fc &nbsp;&nbsp; |A(f)| ≈ UGB / f &nbsp;&nbsp; f3dB ≈ UGB / G</p>
+    <p class="f">At one frequency, if you still need the open-loop value: Af = A(f) / (1 + A(f) β)</p>
+    <p class="sym">A0 DC open-loop gain. fc the open-loop 3 dB frequency. UGB unity-gain bandwidth, 1 MHz for a 741. G the closed-loop non-inverting gain, 1 + RF/R1. β = 1/G for that circuit. f3dB the closed-loop bandwidth. For a high gain the inverting bandwidth is almost the same number; the exact non-inverting relation is the one both papers use.</p>
+  </div>
+  <h3>Worked: April 2021 Q2b</h3>
+  <p>Non-inverting gain of 50, 3 dB frequency 10 kHz. The product is the unity-gain bandwidth: 50 × 10 kHz = 500 kHz. A job needs 20 kHz of bandwidth. The highest gain still available is 500 kHz / 20 kHz = 25.</p>
+  <div class="try">
+    <h3>Your turn — September 2026 Q4, and 2022 Q6 if you have time</h3>
+    <p>Non-inverting gain 100, 3 dB frequency 10 kHz. You need bandwidth 20 kHz. Highest gain?</p>
+    <p>Separate move, 2022 Q6: A0 = 10<sup>5</sup>, fc = 8 Hz, non-inverting gain set to 80. What is the closed-loop gain at 15 kHz?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>September: UGB = 100 × 10 kHz = 1 MHz. Highest gain at 20 kHz is 1 MHz / 20 kHz = 50.</p>
+    <p>2022: UGB = 10<sup>5</sup> × 8 = 800 kHz. Open-loop gain at 15 kHz is 800/15 = 53.3. β = 1/80. Af = 53.3 / (1 + 53.3/80) = 32. The same circuit at 30 kHz gives 20. That second number is set B.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="acd-interactive.html">Bandwidth drill</a>. <a href="../notes/crash-course.md">Crash course 2.3</a>. <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q2b</a>.</div>
+</section>
+
+<section class="chapter" id="fb">
+  <p class="kicker">Chapter 13</p>
+  <h2>Feedback</h2>
+  <div class="remember"><strong>Summary.</strong> Closed-loop gain is A / (1 + Aβ). The resistors set the gain only because the open-loop gain is huge.</div>
+  <p>Voltage-series feedback is the non-inverting amplifier: the output voltage is sampled, and a fraction β is mixed in series with the input. Loop gain Aβ is what you give up. In return the closed-loop gain stops depending on A, the bandwidth grows by (1 + Aβ), the input resistance grows by (1 + Aβ), and the output resistance shrinks by (1 + Aβ). The inverting amplifier is the same idea with a minus sign.</p>
+  <div class="eq">
+    <p class="f">β = R1 / (R1 + RF) &nbsp;&nbsp; Af = A / (1 + A β) → 1 + RF / R1</p>
+    <p class="f">Rif = Ri (1 + A β) &nbsp;&nbsp; Rof = Ro / (1 + A β) &nbsp;&nbsp; fcl = fol (1 + A β)</p>
+    <p class="sym">β fraction of vo brought back to the input. A open-loop gain. Af closed-loop gain. R1 bottom resistor to ground, RF feedback resistor, for the non-inverting case. Ri and Ro open-loop input and output resistance. Rif and Rof the closed-loop values. fol open-loop bandwidth, fcl closed-loop bandwidth.</p>
+  </div>
+  <p>Finite-A inverting formula, when they will not let you take A as infinite:</p>
+  <div class="eq">
+    <p class="f">vo / vi = − (RF / R1) / (1 + (1 + RF / R1) / A)</p>
+    <p class="sym">Let G = RF / R1. Then |Af| = G / (1 + (1 + G) / A). If this must equal a required number, solve for G, then R1 = RF / G.</p>
+  </div>
+  <h3>Worked: 2022 mid Q8 set A</h3>
+  <p>Open-loop A = 100. Want closed-loop gain −25. The larger resistor is 100 kΩ. Ideal answer: RF/R1 = 25, R1 = 4 kΩ. They gave A, so they want the finite-A answer. 25 = 100 G / (101 + G), so G = 33.67. R1 = 100 kΩ / 33.67 = 2.97 kΩ. Write both if you are unsure which one the line wants, and box 2.97 kΩ.</p>
+  <div class="try">
+    <h3>Your turn — set B, and September 2026 Q1</h3>
+    <p>A = 200, closed-loop gain −20, larger resistor 100 kΩ. Find the smaller one.</p>
+    <p>September Q1: 2 V through 5 kΩ into the inverting pin, 10 kΩ feedback. On the + pin, 100 kΩ comes back from the output and 10 kΩ goes to ground. Find vo. The op-amp is ideal, and it does settle, because the negative loop is stronger than the positive one.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Set B: ideal R1 = 5 kΩ. Finite A: 20 = 200 G / (201 + G), so G = 22.33, R1 = 4.48 kΩ.</p>
+    <p>September Q1. The + pin is vo × 10/110 = vo/11. Call the − pin Vx. KCL: (2 − Vx)/5 kΩ = (Vx − vo)/10 kΩ, so Vx = (4 + vo) / 3. Set them equal: (4 + vo)/3 = vo/11, so 44 + 11 vo = 3 vo, vo = −5.5 V. Check: Vx = (4 − 5.5)/3 = −0.5 V, and vo/11 = −0.5 V. Negative feedback fraction is R1/(R1+RF) = 5/15 = 1/3. Positive fraction is 10/110 = 1/11. One third is bigger than one eleventh, so the net loop is still negative and the virtual short is legal.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">Crash course 2.2</a>. <a href="../notes/midsem-2026.md">September 2026 Q1</a>, the photo. Desensitivity is the name for “gain hardly moves when A moves”: dAf/Af is smaller than dA/A by the factor (1 + Aβ).</div>
+</section>
+
+<p class="kicker part">Part B · No longer linear</p>
+<p>The virtual short is over as soon as the feedback stops being negative. Output voltages in this part sit at the rails, or they are bent on purpose.</p>
+
+<section class="chapter" id="comp">
+  <p class="kicker">Chapter 14</p>
+  <h2>Comparator</h2>
+  <div class="remember"><strong>Summary.</strong> No negative feedback, so the output sits at a rail and flips when the input crosses the reference.</div>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Comparator and its square output">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <polygon points="80,40 80,120 160,80" fill="#fff" stroke="#1c1915"/>
+        <text x="96" y="70">−</text><text x="96" y="108">+</text>
+        <path d="M20 60 H80" stroke="#1c1915" fill="none"/>
+        <text x="16" y="52">vin</text>
+        <path d="M20 100 H80" stroke="#1c1915" fill="none"/>
+        <text x="16" y="118">Vref</text>
+        <path d="M160 80 H220" stroke="#1c1915" fill="none"/>
+        <text x="226" y="84">±Vsat</text>
+        <path d="M340 120 C380 120 390 40 430 40 C470 40 480 120 530 120" stroke="#0e5c55" fill="none" stroke-width="1.6"/>
+        <path d="M360 70 H560" stroke="#8a6818" stroke-dasharray="4 3" fill="none"/>
+        <text x="564" y="74" fill="#8a6818">Vref</text>
+        <path d="M400 30 H460 V130 H520" stroke="#8f3d22" fill="none" stroke-width="2"/>
+        <text x="430" y="150" text-anchor="middle">high while vin &gt; Vref</text>
+      </g>
+    </svg>
+    <figcaption>Noise on the input, right at the gold line, makes the output chatter. That is the reason for the Schmitt trigger.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">vo = +Vsat when v+ &gt; v− &nbsp;&nbsp; vo = −Vsat when v+ &lt; v−</p>
+    <p class="sym">Vsat the output rail, often a volt or two inside the supply. For a 741 on ±15 V, ±13 V is a fair rail if the paper does not name one. There is one threshold, equal to the voltage on the other pin. No hysteresis.</p>
+  </div>
+  <h3>Worked: a 5 V peak sine against a 2 V reference</h3>
+  <p>vin = 5 sin ωt on the + pin, 2 V on the − pin, rails ±Vsat. The output is +Vsat while the sine is above 2 V. sin θ = 2/5 = 0.4, so θ = 23.6° and 156.4°. The high portion lasts 156.4 − 23.6 = 132.8° of the cycle, which is 132.8/360 = 36.9% of the period. Below 2 V the output is −Vsat.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Same sine, but the reference is 0 V. What is the output, and what fraction of the period is it positive?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>It is a square wave at ±Vsat, high for the positive half-cycle of the sine and low for the negative half. Duty 50%. Moving the reference off zero is what made the 36.9%.</p>
+  </div>
+</section>
+
+<section class="chapter" id="schmitt">
+  <p class="kicker">Chapter 15</p>
+  <h2>Schmitt trigger</h2>
+  <div class="remember"><strong>Summary.</strong> Positive feedback makes two thresholds. Between them the output stays where it last went.</div>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Inverting Schmitt trigger">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <polygon points="160,50 160,140 250,95" fill="#fff" stroke="#1c1915"/>
+        <text x="176" y="84">−</text><text x="176" y="124">+</text>
+        <path d="M40 80 H160" stroke="#1c1915" fill="none"/>
+        <text x="30" y="74">vin</text>
+        <path d="M250 95 H340" stroke="#1c1915" fill="none"/>
+        <text x="348" y="99">vo</text>
+        <path d="M300 95 V40 H200 V70" stroke="#8f3d22" fill="none"/>
+        <rect x="230" y="30" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="248" y="43" text-anchor="middle">R2</text>
+        <path d="M200 70 V160" stroke="#1c1915" fill="none"/>
+        <rect x="182" y="120" width="36" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="200" y="133" text-anchor="middle">R1</text>
+        <text x="200" y="180" text-anchor="middle">0 V</text>
+        <text x="400" y="50">β = R1 / (R1 + R2)</text>
+        <text x="400" y="78">Upper threshold +β Vsat</text>
+        <text x="400" y="102">Lower threshold −β Vsat</text>
+        <text x="400" y="126">Hysteresis = 2 β Vsat</text>
+        <text x="400" y="160">Input is on the − pin.</text>
+        <text x="400" y="182">This is the inverting one.</text>
+      </g>
+    </svg>
+    <figcaption>Draw this before you name the resistors. R1 is the one to ground. R2 is the one to the output. The study-plan card uses those letters.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">β = R1 / (R1 + R2) &nbsp;&nbsp; VUT = +β Vsat &nbsp;&nbsp; VLT = −β Vsat &nbsp;&nbsp; VH = VUT − VLT = 2 β Vsat</p>
+    <p class="sym">R1 from the + pin to ground. R2 from the output to the + pin. β the divider fraction. Vsat the rail the output is sitting at. VUT upper trip point. VLT lower trip point. VH the width of the dead band. For the inverting circuit, a rising input flips the output from +Vsat to −Vsat when it crosses VUT.</p>
+  </div>
+  <h3>Worked: the numbers already on the chip-club card</h3>
+  <p>R1 = 10 kΩ, R2 = 40 kΩ, rails ±10 V. β = 10/50 = 0.2. VUT = +2 V, VLT = −2 V, hysteresis = 4 V. If the output is currently +10 V, it stays there until the input, on the − pin, climbs through +2 V. Then the output snaps to −10 V and will not snap back until the input falls through −2 V.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>R1 = R2 = 10 kΩ, rails ±13 V. Find both thresholds and the hysteresis. The input is a slow ramp from −15 V to +15 V, and the output starts at +13 V. At what input does it flip?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>β = 0.5. Thresholds ±6.5 V. Hysteresis 13 V. It flips when the ramp crosses +6.5 V, and the output goes to −13 V.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../ACD.md">Course hub, the November quiz line</a>. Square-wave generators are this circuit with a capacitor on the − pin.</div>
+</section>
+
+<section class="chapter" id="limit">
+  <p class="kicker">Chapter 16</p>
+  <h2>Voltage limiters</h2>
+  <div class="remember"><strong>Summary.</strong> A zener in the feedback stops the output at the zener voltage plus one diode drop.</div>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Zener limiter in the feedback">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <polygon points="150,40 150,120 230,80" fill="#fff" stroke="#1c1915"/>
+        <text x="164" y="70">−</text><text x="164" y="108">+</text>
+        <path d="M40 70 H90" stroke="#1c1915" fill="none"/>
+        <rect x="90" y="60" width="40" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="110" y="74" text-anchor="middle">R1</text>
+        <path d="M130 70 H150" stroke="#1c1915" fill="none"/>
+        <path d="M168 120 V140 H190" stroke="#1c1915" fill="none"/>
+        <text x="196" y="144">0</text>
+        <path d="M230 80 H300" stroke="#1c1915" fill="none"/>
+        <path d="M270 80 V36 H160 V50" stroke="#8f3d22" fill="none"/>
+        <path d="M200 36 L214 48 L200 48 L214 60" stroke="#8f3d22" fill="none"/>
+        <text x="230" y="30">back to back</text>
+        <text x="340" y="60">While the output is small,</text>
+        <text x="340" y="82">the zeners are off and the</text>
+        <text x="340" y="104">op-amp is open-loop, so it</text>
+        <text x="340" y="126">moves fast. It stops at</text>
+        <text x="340" y="148">± (VZ + VD).</text>
+      </g>
+    </svg>
+    <figcaption>Two zeners in series, facing opposite ways, replace the feedback resistor. A single zener makes the two limits unequal.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">|vo| stops at VZ + VD</p>
+    <p class="sym">VZ the zener’s breakdown voltage. VD the forward drop of the other zener, about 0.7 V. The limit is the same on both polarities when the two zeners match. Put a resistor in series with the input so the current into the virtual ground has somewhere to come from once the zeners conduct.</p>
+  </div>
+  <h3>Worked: 6.2 V zeners, back to back</h3>
+  <p>Each zener is 6.2 V. Whichever way the output goes, one zener breaks down and the other is forward. The output cannot pass ±(6.2 + 0.7) = ±6.9 V. An input that would have wanted a bigger swing, on a linear amplifier, is simply held there. Inside ±6.9 V the zeners are off, so this particular drawing is a comparator that has been given soft rails, not a linear gain stage. If the question wants a linear gain that then clips, put the zener pair in parallel with RF: gain −RF/R1 until |vo| hits VZ + VD, then flat.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>One 5.1 V zener in the feedback of an inverting stage, cathode toward the output, with an ordinary diode in series the other way so both polarities have a path. Roughly where does a positive output get stopped, and where does a negative output get stopped? Use 0.7 V forward drops.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Positive vo forward-biases the zener’s diode direction plus the series diode, so it stops near 0.7 + 0.7 = 1.4 V. Negative vo breaks the zener down and forward-biases the series diode, so it stops near −(5.1 + 0.7) = −5.8 V. The limits are deliberately unequal. Back-to-back matched zeners are how you make them symmetric.</p>
+  </div>
+</section>
+
+<section class="chapter" id="window">
+  <p class="kicker">Chapter 17</p>
+  <h2>Window detector</h2>
+  <div class="remember"><strong>Summary.</strong> Two comparators. The output is active only while the input is between a lower reference and an upper one.</div>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="Window detector with two comparators">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <polygon points="160,24 160,80 230,52" fill="#fff" stroke="#1c1915"/>
+        <polygon points="160,100 160,156 230,128" fill="#fff" stroke="#1c1915"/>
+        <text x="174" y="46">−</text><text x="174" y="70">+</text>
+        <text x="174" y="122">+</text><text x="174" y="148">−</text>
+        <path d="M40 52 H100 V128 H160" stroke="#1c1915" fill="none"/>
+        <path d="M100 52 H160" stroke="#1c1915" fill="none"/>
+        <text x="28" y="48">vin</text>
+        <text x="250" y="40">VH on + of the top one</text>
+        <text x="250" y="64">so top goes low if vin &gt; VH</text>
+        <text x="250" y="112">VL on + of the bottom one</text>
+        <text x="250" y="136">so bottom goes low if vin &lt; VL</text>
+        <path d="M40 52" stroke="#1c1915"/>
+      </g>
+    </svg>
+    <figcaption>Wire the two outputs together only if they are open-collector and share a pull-up. Otherwise diode-OR them, or AND them, so the lamp is on only inside the window. Check the question’s drawing before you pick AND versus OR.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Output active only for VL &lt; vin &lt; VH</p>
+    <p class="sym">VL lower reference. VH upper reference. vin the voltage under test. “Active” is whatever polarity the output transistors produce. Draw the references onto the pins before you decide which way the output goes.</p>
+  </div>
+  <h3>Worked: a window from 1 V to 4 V</h3>
+  <p>VL = 1 V, VH = 4 V. vin = 2.5 V is inside, so the output is the “good” level. vin = 0.2 V is below the window. vin = 5 V is above it. Both of those are the “bad” level. The width of the window is 3 V. Nothing inside the circuit has a gain. It is two comparators and a gate.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>VL = 0 V, VH = 2 V, vin = 3 sin ωt. For what fraction of the cycle is the input inside the window? Take the window as strictly above 0 and strictly below 2.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>The sine is positive for half the cycle. It is above 2 V for the same 36.9% worked out in the comparator chapter (sin θ = 2/3 is a different angle; do not reuse 0.4). sin θ = 2/3, θ = 41.8° and 138.2°, so it spends (138.2 − 41.8)/360 = 26.8% of the period above 2 V. Inside the window, on the positive hump only: 50% − 26.8% = 23.2%. The negative half is below 0 V and is outside.</p>
+  </div>
+</section>
+
+<section class="chapter" id="clip">
+  <p class="kicker">Chapter 18</p>
+  <h2>Active clippers</h2>
+  <div class="remember"><strong>Summary.</strong> A diode and a reference cut the waveform off at a chosen voltage, and the op-amp takes the diode drop out of the error.</div>
+  <p>A passive clipper is a diode and a battery, and the corner is soft by about 0.7 V. Put the diode in the feedback of an op-amp and the 0.7 V is inside the loop. The output, taken at the place the question marks, clips at the reference you set, not at the reference plus 0.7 V.</p>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Precision clipper idea">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <path d="M30 110 L90 40 L150 110 L210 40 L270 110" stroke="#0e5c55" fill="none" stroke-width="1.8"/>
+        <path d="M30 70 H290" stroke="#8a6818" stroke-dasharray="4 3" fill="none"/>
+        <text x="296" y="74" fill="#8a6818">clip level</text>
+        <path d="M360 110 L420 70 L480 110 L540 70 L600 110" stroke="#8f3d22" fill="none" stroke-width="1.8"/>
+        <text x="160" y="140" text-anchor="middle">input</text>
+        <text x="480" y="140" text-anchor="middle">clipped output</text>
+      </g>
+    </svg>
+    <figcaption>Everything above the gold line is removed. The part below it is kept, usually with a gain of −RF/R1 if the stage is an inverter when the diode is off.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Below the clip level: vo = −(RF / R1) vi &nbsp;&nbsp; Above it: vo = Vclip</p>
+    <p class="sym">Vclip the reference you built with a divider or a zener, seen at the output node the question asks for. The diode decides which of the two paths is conducting. Draw the diode’s direction before you decide whether the positive peak or the negative peak is the one that gets cut.</p>
+  </div>
+  <h3>Worked: clip a gain-of−2 stage at −4 V</h3>
+  <p>R1 = 10 kΩ, RF = 20 kΩ, so the linear piece is vo = −2 vi. A diode and a −4 V reference take over in the feedback once the output tries to go below −4 V. Input +3 V would want vo = −6 V, and instead gets −4 V. Input −1 V wants vo = +2 V, the clip path is off, and the output really is +2 V.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Same stage, clip level moved to −4 V on the negative side only. Input is 3 sin ωt. What are the most positive and most negative values of vo?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>The sine peaks at ±3 V. Linear output would peak at ∓6 V. The positive output peak, which comes from the negative input peak, is not clipped: +6 V. The negative output peak is held at −4 V. So vo runs from −4 V to +6 V.</p>
+  </div>
+</section>
+
+<section class="chapter" id="clamp">
+  <p class="kicker">Chapter 19</p>
+  <h2>Clampers</h2>
+  <div class="remember"><strong>Summary.</strong> A capacitor stores a shift so that one peak of the waveform sits on a voltage you chose.</div>
+  <p>A clipper cuts. A clamper does not. The shape and the peak-to-peak height stay the same. The whole waveform slides up or down until one peak rests on the reference. The capacitor holds the DC that does the sliding. An active clamper puts that diode inside an op-amp loop so the resting peak is the reference itself, not the reference plus 0.7 V.</p>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="A sine shifted so its negative peak is at zero">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <path d="M40 80 H200" stroke="#5c564c" stroke-dasharray="3 3" fill="none"/>
+        <path d="M40 90 C70 90 70 40 100 40 C130 40 130 120 160 120 C190 120 190 40 200 40" stroke="#0e5c55" fill="none" stroke-width="1.8"/>
+        <text x="110" y="145" text-anchor="middle">±5 V around 0</text>
+        <path d="M280 110 H460" stroke="#8a6818" fill="none"/>
+        <text x="466" y="114" fill="#8a6818">0 V</text>
+        <path d="M280 100 C310 40 330 40 360 40 C400 40 410 100 440 100" stroke="#8f3d22" fill="none" stroke-width="1.8"/>
+        <text x="360" y="145" text-anchor="middle">same 10 V swing, from 0 to +10</text>
+      </g>
+    </svg>
+    <figcaption>Left is the input. Right is a positive clamper: the negative peak has been pinned to 0 V. Peak-to-peak is still 10 V.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Vpeak-to-peak, out = Vpeak-to-peak, in &nbsp;&nbsp; one peak is fixed at Vref</p>
+    <p class="sym">Vref the voltage the diode’s reference sets, 0 V if the diode returns to ground. Positive clamper: negative peak sits on Vref, and the waveform lives above it. Negative clamper: positive peak sits on Vref, and the waveform lives below it.</p>
+  </div>
+  <h3>Worked: a 10 V peak-to-peak sine, negative peak pinned at 0</h3>
+  <p>Input runs from −5 V to +5 V. After a positive clamp to ground the negative peak is at 0 V, so the output runs from 0 V to +10 V. The capacitor charges to 5 V. Nothing about the frequency changes, provided the capacitor does not leak between cycles.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A square wave runs from 0 V to +8 V. A negative clamper pins the positive peak at 0 V. Where does the output sit?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Peak-to-peak stays 8 V. The top is held at 0 V, so the bottom goes to −8 V. Output runs from −8 V to 0 V.</p>
+  </div>
+</section>
+
+<section class="chapter" id="rect">
+  <p class="kicker">Chapter 20</p>
+  <h2>Half-wave and full-wave rectifiers</h2>
+  <div class="remember"><strong>Summary.</strong> Precision half-wave keeps one polarity. Precision full-wave folds the other half over, so the output is the size of the input.</div>
+  <p>The half-wave precision rectifier is the superdiode: a diode in the feedback, output taken at the diode, so millivolt inputs still rectify. The half you do not want is zero, not a missing 0.7 V. The full-wave circuit is two of those ideas, or an absolute-value connection, and both humps come out the same way up.</p>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Sine, half-wave, and full-wave">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M20 80 H140" stroke="#5c564c" fill="none"/>
+        <path d="M20 80 C40 80 40 30 60 30 C80 30 80 130 100 130 C120 130 120 30 140 30" stroke="#1c1915" fill="none"/>
+        <text x="80" y="150" text-anchor="middle">input</text>
+        <path d="M200 80 H340" stroke="#5c564c" fill="none"/>
+        <path d="M200 80 C220 80 220 30 240 30 C260 30 260 80 280 80 C300 80 300 30 320 30 C340 30 340 80 340 80" stroke="#0e5c55" fill="none" stroke-width="1.8"/>
+        <text x="270" y="150" text-anchor="middle">half-wave</text>
+        <path d="M400 80 H620" stroke="#5c564c" fill="none"/>
+        <path d="M400 80 C420 80 420 30 440 30 C460 30 460 80 480 80 C500 80 500 30 520 30 C540 30 540 80 560 80 C580 80 580 30 600 30 C620 30 620 80 620 80" stroke="#8f3d22" fill="none" stroke-width="1.8"/>
+        <text x="510" y="150" text-anchor="middle">full-wave</text>
+      </g>
+    </svg>
+    <figcaption>Half-wave throws away one hump. Full-wave flips that hump up so it joins the other. Both can have a gain, usually −RF/R1 on the half that gets through, or +RF/R1 if a second inverter follows.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Half-wave: one polarity of −(RF/R1) vi, the other polarity 0</p>
+    <p class="f">Full-wave: vo = (RF / R1) |vi|</p>
+    <p class="sym">RF and R1 the gain resistors of the stage that is conducting. |vi| the absolute value. A superdiode with the diode reversed keeps the other polarity. Read the diode before you sketch the hump.</p>
+  </div>
+  <h3>Worked: 2 V peak sine, resistors equal</h3>
+  <p>Inverting precision half-wave, RF = R1, diode arranged so a negative input produces a positive output. Input 2 sin ωt. During the negative half, vo = −(1)(−2 sin) = +2 sin, a positive hump of peak 2 V. During the positive half, vo = 0. A full-wave stage with the same resistors then fills the gaps: output is 2 |sin ωt|, peak 2 V, twice per cycle.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Full-wave precision rectifier with RF/R1 = 2. Input peak is 1.5 V. What is the output peak, and how many humps are there per cycle of the input?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Output peak = 2 × 1.5 = 3 V. Two humps per input cycle, both positive.</p>
+  </div>
+</section>
+
+<section class="chapter" id="log">
+  <p class="kicker">Chapter 21</p>
+  <h2>Log and antilog</h2>
+  <div class="remember"><strong>Summary.</strong> A transistor’s base-emitter voltage is a logarithm of its current. Add two logs and undo the sum, and the output is a product.</div>
+  <figure>
+    <svg viewBox="0 0 680 170" role="img" aria-label="Log amplifier and the product of two logs">
+      <rect width="680" height="170" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M20 80 H55" stroke="#1c1915" fill="none"/>
+        <rect x="55" y="70" width="36" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="73" y="84" text-anchor="middle">R</text>
+        <path d="M91 80 H120" stroke="#1c1915" fill="none"/>
+        <polygon points="120,50 120,110 180,80" fill="#fff" stroke="#1c1915"/>
+        <text x="132" y="72">−</text><text x="132" y="100">+</text>
+        <path d="M140 110 V135 H160" stroke="#1c1915" fill="none"/>
+        <text x="166" y="139">0</text>
+        <path d="M180 80 H230" stroke="#1c1915" fill="none"/>
+        <path d="M210 80 V45 H145" stroke="#8f3d22" fill="none"/>
+        <circle cx="155" cy="55" r="10" fill="#fff" stroke="#8f3d22"/>
+        <text x="200" y="40">Q</text>
+        <text x="236" y="84">vo</text>
+        <rect x="300" y="30" width="100" height="36" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+        <rect x="300" y="74" width="100" height="36" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="350" y="52" text-anchor="middle">log Va</text>
+        <text x="350" y="96" text-anchor="middle">log Vb</text>
+        <rect x="430" y="52" width="70" height="36" rx="6" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="465" y="74" text-anchor="middle">add</text>
+        <rect x="530" y="52" width="110" height="36" rx="6" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="585" y="74" text-anchor="middle">antilog</text>
+        <path d="M400 48 H430 M400 92 H415 V70 H430" stroke="#1c1915" fill="none"/>
+        <path d="M500 70 H530" stroke="#1c1915" fill="none"/>
+        <text x="430" y="140">vo proportional to Va × Vb</text>
+      </g>
+    </svg>
+    <figcaption>Left: NPN in the feedback of an inverter, base at ground. Right: April 2021 Q3a. Two logs, a summer, an antilog.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Log: vo = − VT ln( vi / (R Is) ) &nbsp;&nbsp; Antilog: vo = − Rf Is exp( vi / VT )</p>
+    <p class="sym">VT 26 mV. R the input resistor of the log stage, so the collector current is vi/R. Is the transistor’s saturation current. Rf the feedback resistor of the antilog stage. The sign assumes the usual drawing: NPN with collector at the virtual ground and emitter toward the output on the log stage, so vo is negative for a positive vi. A matched pair is how you cancel Is and a lot of the temperature drift. For a product, vo = Va Vb / Vref if each log is taken against the same reference and the antilog undoes the sum.</p>
+  </div>
+  <h3>Worked: one log, then the 2021 product</h3>
+  <p>vi = 0.5 V, R = 10 kΩ, Is = 10<sup>−13</sup> A, VT = 26 mV. The argument of the log is 0.5 / (10<sup>4</sup> × 10<sup>−13</sup>) = 5 × 10<sup>8</sup>. ln(5 × 10<sup>8</sup>) = 20.03. vo = −0.026 × 20.03 = −0.521 V. Say which Is you used. The paper rarely gives Is; the product question does not need it.</p>
+  <p>April 2021 Q3a asks you to design, not to plug in. Draw two log blocks, sum their outputs, and pass the sum through an antilog. If each log is −VT ln(V / Vref) and the antilog is the inverse, vo = Va Vb / Vref. With Vref = 1 V, Va = 0.2 V and Vb = 0.4 V, vo = 0.08 V. Label the reference. Without it the scale is arbitrary and you should say so.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Antilog. Rf = 10 kΩ, Is = 10<sup>−13</sup> A, VT = 26 mV, and the transistor is driven so the exponent is vi/VT with vi = 0.5 V. Find |vo|.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>exp(0.5 / 0.026) = exp(19.23) = 2.25 × 10<sup>8</sup>. Is times that is 2.25 × 10<sup>−5</sup> A. Times 10 kΩ is 0.225 V. The drawing’s sign makes vo = −0.225 V. The size is 0.225 V.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q3a</a>. The study plan told you to leave the Ebers–Moll derivation closed. You do not need it. You need the block diagram and the two formulas.</div>
+</section>
+
+<p class="kicker part">Part C · Oscillators</p>
+<p>Barkhausen, in one sentence: the loop gain is 1, and the phase around the loop is 0° (or 360°). The op-amp supplies gain. The RC network supplies the phase, and it supplies it at only one frequency.</p>
+
+<section class="chapter" id="rc">
+  <p class="kicker">Chapter 22</p>
+  <h2>RC phase-shift oscillator</h2>
+  <div class="remember"><strong>Summary.</strong> Three RC sections provide 180° at one frequency. The inverting amplifier provides the other 180°. It runs when the gain is 29.</div>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="RC phase shift oscillator">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <text x="20" y="70">from vo</text>
+        <rect x="80" y="55" width="28" height="16" fill="#e5f2ef" stroke="#0e5c55"/><text x="94" y="68" text-anchor="middle">R</text>
+        <rect x="160" y="55" width="28" height="16" fill="#e5f2ef" stroke="#0e5c55"/><text x="174" y="68" text-anchor="middle">R</text>
+        <rect x="240" y="55" width="28" height="16" fill="#e5f2ef" stroke="#0e5c55"/><text x="254" y="68" text-anchor="middle">R</text>
+        <rect x="320" y="55" width="28" height="16" fill="#f8f1d8" stroke="#8a6818"/><text x="334" y="68" text-anchor="middle">R</text>
+        <path d="M70 63 H80 M108 63 H160 M188 63 H240 M268 63 H320 M348 63 H390" stroke="#1c1915" fill="none"/>
+        <path d="M134 63 V100 M214 63 V100 M294 63 V100" stroke="#1c1915" fill="none"/>
+        <path d="M126 100 H142 M206 100 H222 M286 100 H302" stroke="#1c1915" fill="none"/>
+        <path d="M126 108 H142 M206 108 H222 M286 108 H302" stroke="#1c1915" fill="none"/>
+        <text x="134" y="124" text-anchor="middle">C</text>
+        <text x="214" y="124" text-anchor="middle">C</text>
+        <text x="294" y="124" text-anchor="middle">C</text>
+        <polygon points="390,40 390,100 450,70" fill="#fff" stroke="#1c1915"/>
+        <text x="402" y="62">−</text><text x="402" y="90">+</text>
+        <path d="M410 100 V130 H430" stroke="#1c1915" fill="none"/>
+        <text x="436" y="134">0</text>
+        <path d="M450 70 H520" stroke="#1c1915" fill="none"/>
+        <path d="M490 70 V30 H400 V45" stroke="#8f3d22" fill="none"/>
+        <text x="445" y="26">Rf</text>
+        <text x="526" y="74">vo</text>
+        <text x="80" y="160">The last R is the op-amp’s input resistor. That is why the drawing has four resistors and three capacitors.</text>
+      </g>
+    </svg>
+    <figcaption>April 2021 Q4a is this ladder. The lead into the inverting pin is the fourth R.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">f = 1 / (2 π R C √6) &nbsp;&nbsp; |Rf / R| = 29 &nbsp;&nbsp; loop gain = (Rf / R) / 29</p>
+    <p class="sym">R each of the four equal resistors, including the one into the inverting pin. C each of the three equal capacitors to ground. Rf the feedback resistor. √6 ≈ 2.45, so 2π√6 ≈ 15.4. At this frequency the ladder shifts phase by 180° and attenuates by 29. The inverting amp shifts another 180°. Loop gain of 1 needs Rf = 29 R.</p>
+  </div>
+  <h3>Worked: April 2021 Q4a</h3>
+  <p>(a) The loop gain at the oscillation frequency is (Rf / R) / 29. Set it to 1 to satisfy Barkhausen. (b) R = 10 kΩ, so Rf = 29 × 10 kΩ = 290 kΩ. Frequency 15 kHz: C = 1 / (2 π × 15000 × 10000 × √6) = 433 pF.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>You have C = 1 nF and you want 1 kHz. Find R and Rf.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>R = 1 / (2 π f C √6) = 1 / (2 π × 1000 × 10<sup>−9</sup> × 2.449) = 65.0 kΩ. Rf = 29 × 65.0 kΩ = 1.88 MΩ.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q4a</a>. The Wien bridge is a different network and a gain of 3, not 29.</div>
+</section>
+
+<section class="chapter" id="wien">
+  <p class="kicker">Chapter 23</p>
+  <h2>Wien bridge</h2>
+  <div class="remember"><strong>Summary.</strong> Series RC and parallel RC feed back one third of the output at 1/(2πRC). The non-inverting gain must be at least 3.</div>
+  <figure>
+    <svg viewBox="0 0 680 190" role="img" aria-label="Wien bridge oscillator">
+      <rect width="680" height="190" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <polygon points="250,50 250,140 330,95" fill="#fff" stroke="#1c1915"/>
+        <text x="266" y="84">−</text><text x="266" y="124">+</text>
+        <path d="M330 95 H400" stroke="#1c1915" fill="none"/>
+        <text x="406" y="99">vo</text>
+        <path d="M370 95 V40 H180 V70" stroke="#8f3d22" fill="none"/>
+        <rect x="250" y="30" width="40" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="270" y="43" text-anchor="middle">2R1</text>
+        <path d="M200 70 V150" stroke="#1c1915" fill="none"/>
+        <rect x="182" y="100" width="36" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="200" y="113" text-anchor="middle">R1</text>
+        <text x="200" y="170" text-anchor="middle">0</text>
+        <path d="M400 60 V30 H90 V55" stroke="#0e5c55" fill="none"/>
+        <rect x="140" y="22" width="28" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="154" y="35" text-anchor="middle">R</text>
+        <path d="M120 30 V46 M128 30 V46" stroke="#0e5c55" fill="none"/>
+        <text x="100" y="42">C</text>
+        <path d="M90 55 V95" stroke="#0e5c55" fill="none"/>
+        <rect x="72" y="95" width="36" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="90" y="108" text-anchor="middle">R</text>
+        <path d="M90 111 V140" stroke="#0e5c55" fill="none"/>
+        <path d="M78 125 H102 M78 133 H102" stroke="#0e5c55" fill="none"/>
+        <text x="112" y="132">C</text>
+        <path d="M90 80 H250" stroke="#0e5c55" fill="none"/>
+        <text x="430" y="50">Series RC on top</text>
+        <text x="430" y="72">Parallel RC below</text>
+        <text x="430" y="104">β = 1/3 at f0</text>
+        <text x="430" y="126">so gain ≥ 3</text>
+        <text x="430" y="156">Non-inverting pin</text>
+      </g>
+    </svg>
+    <figcaption>Teal is the frequency-selective feedback, to the + pin. Rust is the gain set, to the − pin. Gain of 3 means the feedback resistor is twice the bottom resistor.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">f = 1 / (2 π R C) &nbsp;&nbsp; 1 + Rf / Rg ≥ 3 &nbsp;&nbsp; so Rf = 2 Rg</p>
+    <p class="sym">R and C the matched pair: one series arm, one parallel arm. f in hertz. Rf the resistor from output to the − pin. Rg from the − pin to ground. The lead-lag network passes β = 1/3 with 0° phase at f. Loop gain Aβ = 1 when the amplifier gain is 3. Real circuits use a lamp or diodes to pull the gain back to 3 once the amplitude is large enough, otherwise the output clips.</p>
+  </div>
+  <h3>Worked: a 1 kHz Wien bridge</h3>
+  <p>Choose C = 10 nF. R = 1 / (2 π × 1000 × 10<sup>−9</sup>) = 15.9 kΩ. Use that value in both the series arm and the parallel arm. Gain: Rg = 10 kΩ, Rf = 20 kΩ. Frequency 1.00 kHz, gain exactly 3 at the edge of oscillation.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>R = 10 kΩ, C = 1 nF, both arms. What frequency does it run at, and what Rf/Rg do you need? Why is this not the April 2021 15 kHz question?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>f = 1 / (2 π × 10<sup>4</sup> × 10<sup>−9</sup>) = 15.9 kHz. Rf/Rg = 2. The 2021 question shows three capacitors to ground and an inverting amplifier, and it asks for a gain of the phase-shift kind. That is chapter 22, C = 433 pF, Rf = 290 kΩ. A Wien bridge at 15 kHz would not have that ladder.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/crash-course.md">The crash course told you to skip this</a>. It is on the endsem list. The formula is the whole chapter.</div>
+</section>
+
+<section class="chapter" id="sq">
+  <p class="kicker">Chapter 24</p>
+  <h2>Square and triangular generators</h2>
+  <div class="remember"><strong>Summary.</strong> A Schmitt trigger charging a capacitor is a square wave. An integrator turns that square into a triangle.</div>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="Schmitt astable and integrator making a triangle">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <polygon points="70,30 70,100 140,65" fill="#fff" stroke="#1c1915"/>
+        <text x="84" y="58">−</text><text x="84" y="88">+</text>
+        <path d="M100 100 V140" stroke="#1c1915" fill="none"/>
+        <path d="M88 125 H112 M88 133 H112" stroke="#1c1915" fill="none"/>
+        <text x="120" y="132">C</text>
+        <path d="M140 65 H190" stroke="#1c1915" fill="none"/>
+        <path d="M170 65 V120 H105" stroke="#8f3d22" fill="none"/>
+        <text x="130" y="110">R</text>
+        <text x="150" y="24">square</text>
+        <polygon points="280,40 280,120 360,80" fill="#fff" stroke="#1c1915"/>
+        <text x="296" y="72">−</text><text x="296" y="108">+</text>
+        <path d="M190 65 H230" stroke="#1c1915" fill="none"/>
+        <rect x="230" y="55" width="36" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="248" y="68" text-anchor="middle">Ri</text>
+        <path d="M266 63 H280" stroke="#1c1915" fill="none"/>
+        <path d="M360 80 H430" stroke="#1c1915" fill="none"/>
+        <text x="436" y="84">triangle</text>
+        <path d="M400 80 V40 H300 V55" stroke="#8f3d22" fill="none"/>
+        <path d="M320 40 H370 M320 50 H370" stroke="#8f3d22" fill="none"/>
+        <text x="345" y="36" text-anchor="middle">Ci</text>
+        <path d="M480 30 H560 V90 H520" stroke="#8f3d22" fill="none" stroke-width="1.6"/>
+        <path d="M480 110 L520 150 L560 110 L600 150" stroke="#0e5c55" fill="none" stroke-width="1.6"/>
+        <text x="540" y="168" text-anchor="middle">square, then triangle</text>
+      </g>
+    </svg>
+    <figcaption>April 2021 Q3b is this pair. Vo1, the first output, is the square. Vo, after the integrator, is the triangle. No component values are printed, so the answer is the two sketches and the names.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Square, from the Schmitt astable: f = 1 / (2 R C ln( (1+β) / (1−β) ) )</p>
+    <p class="f">With β = 1/2: f = 1 / (2 R C ln 3) ≈ 0.455 / (R C)</p>
+    <p class="sym">R the resistor from the Schmitt output to the capacitor on the − pin. C that capacitor. β = R1/(R1+R2) from the Schmitt chapter, R1 to ground. ln is natural log. For β = 0.5 the factor (1+β)/(1−β) is 3, and 2 ln 3 ≈ 2.20. The triangle’s peaks are the Schmitt thresholds. Its frequency is the square’s frequency.</p>
+  </div>
+  <h3>Worked: April 2021 Q5b, adjustable from 5 kHz to 20 kHz</h3>
+  <p>Use β = 1/2, so R1 = R2 = 10 kΩ, and C = 10 nF. Then R = 1 / (2 f C ln 3) = 0.455 / (f C). At 20 kHz, R = 2.28 kΩ. At 5 kHz, R = 9.10 kΩ. Build that resistor as 2.2 kΩ fixed in series with a 10 kΩ potentiometer. Pot at the bottom end is about 21 kHz. Dial it up until the series total is 9.1 kΩ and you are at 5 kHz. The square wave is what this produces. Feed it to an integrator if they also want the triangle.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>β = 0.5, R = 10 kΩ, C = 10 nF. What frequency is the square wave? If the rails are ±10 V, what are the two voltages at which the capacitor turns around?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>f ≈ 0.455 / (10<sup>4</sup> × 10<sup>−8</sup>) = 4.55 kHz. The capacitor is on the − pin, so it turns around at the thresholds ±β Vsat = ±5 V.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Chapter 15 for β, chapter 6 for the integrator. <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q3b and Q5b</a>. Q5c is a 555, not this circuit. It is chapter 32.</div>
+</section>
+
+<p class="kicker part">Part D · Filters</p>
+<p>An inductor is what these circuits are avoiding. Capacitors and an op-amp make the same poles. First-order roll-off is 20 dB per decade. Second-order is 40. Each extra pole adds another 20.</p>
+
+<section class="chapter" id="lpf">
+  <p class="kicker">Chapter 25</p>
+  <h2>Low-pass</h2>
+  <div class="remember"><strong>Summary.</strong> Frequencies below 1/(2πRC) pass. The Butterworth order is how many poles you need for the drop the question demands.</div>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="First-order low-pass and a falling Bode sketch">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M20 70 H55" stroke="#1c1915" fill="none"/>
+        <rect x="55" y="60" width="36" height="18" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="73" y="74" text-anchor="middle">R</text>
+        <path d="M91 70 H130" stroke="#1c1915" fill="none"/>
+        <polygon points="130,45 130,105 190,75" fill="#fff" stroke="#1c1915"/>
+        <text x="142" y="68">+</text><text x="142" y="96">−</text>
+        <path d="M190 75 H250" stroke="#1c1915" fill="none"/>
+        <path d="M220 75 V40 H160 V55" stroke="#8f3d22" fill="none"/>
+        <path d="M175 48 H210 M175 56 H210" stroke="#8f3d22" fill="none"/>
+        <text x="192" y="44" text-anchor="middle">C</text>
+        <path d="M160 105 V130" stroke="#1c1915" fill="none"/>
+        <text x="160" y="146" text-anchor="middle">0, wired as a follower</text>
+        <path d="M320 30 V130 H500" stroke="#1c1915" fill="none"/>
+        <path d="M340 50 H420 L490 120" stroke="#0e5c55" fill="none" stroke-width="2"/>
+        <text x="400" y="46" text-anchor="middle">fc</text>
+        <text x="500" y="124">f</text>
+        <text x="430" y="100" fill="#0e5c55">−20 dB/dec</text>
+      </g>
+    </svg>
+    <figcaption>First order: the capacitor is the feedback, the resistor is the input, and the + pin is grounded if you want the inverting form. Cutoff is still 1/(2πRC), with R and C the pair that sets it. The Bode sketch is the shape, not a second circuit.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">First order: fc = 1 / (2 π R C) &nbsp;&nbsp; gain falls as 1 / sqrt(1 + (f/fc)<sup>2</sup>)</p>
+    <p class="f">Butterworth attenuation, in dB: 10 log10( 1 + (f/fc)<sup>2n</sup> )</p>
+    <p class="sym">fc the 3 dB frequency. n the number of poles. f the frequency where the question states an attenuation. For the capacitor table on the 2021 paper, the printed numbers are the capacitors of a 1 Ω, 1 rad/s filter. Scale them together so the biggest one becomes the value they tell you to use, and every resistor becomes the same R.</p>
+  </div>
+  <h3>Worked: April 2021 Q4b</h3>
+  <p>Passband: less than 3 dB down for everything under 1 kHz, so fc = 1 kHz. Stopband: more than 35 dB down above 4 kHz. At f/fc = 4,</p>
+  <p>10 log10(1 + 4<sup>2n</sup>) &gt; 35. So 4<sup>2n</sup> &gt; 3162, and n &gt; 2.91. You cannot build 2.91 poles. n = 3.</p>
+  <p>The table’s 3-pole row is C1 = 3.546, C2 = 1.392, C3 = 0.202, for R = 1 Ω and ω = 1. They want the final C1 to be 0.047 µF. One resistor value fits all three sections:</p>
+  <p>R = 3.546 / (2 π × 1000 × 0.047 × 10<sup>−6</sup>) = 12.0 kΩ.</p>
+  <p>C2 = (1.392 / 3.546) × 0.047 µF = 0.0185 µF. C3 = (0.202 / 3.546) × 0.047 µF = 2.68 nF. The circuit is a first-order RC (the small capacitor) cascaded with a second-order Sallen–Key section (the two larger ones), unity gain, equal resistors of 12 kΩ.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>First order only. You want fc = 1 kHz and you pick C = 10 nF. Find R. How many dB down is this filter at 10 kHz, approximately?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>R = 1 / (2 π × 1000 × 10<sup>−8</sup>) = 15.9 kΩ. One decade above cutoff, a first-order Butterworth is about 20 dB down. The exact number is 10 log10(1 + 10<sup>2</sup>) = 20.04 dB.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q4b</a>, including the capacitor table and the Bode chart on the last page. The chart is how you could have seen n = 3 without the formula: at four times fc, the 2-pole curve is not yet 35 dB down, and the 3-pole curve is.</div>
+</section>
+
+<section class="chapter" id="hpf">
+  <p class="kicker">Chapter 26</p>
+  <h2>High-pass</h2>
+  <div class="remember"><strong>Summary.</strong> Swap the resistor and the capacitor of the low-pass. Frequencies above the same cutoff pass.</div>
+  <figure>
+    <svg viewBox="0 0 680 140" role="img" aria-label="High-pass Bode shape">
+      <rect width="680" height="140" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <path d="M40 20 V120 H280" stroke="#1c1915" fill="none"/>
+        <path d="M60 110 L150 50 H260" stroke="#0e5c55" fill="none" stroke-width="2"/>
+        <text x="150" y="136" text-anchor="middle">fc = 1/(2πRC)</text>
+        <text x="320" y="50">Input side: the capacitor.</text>
+        <text x="320" y="74">To ground, or in the</text>
+        <text x="320" y="98">bottom of the divider: R.</text>
+        <text x="320" y="122">+20 dB/dec below fc.</text>
+      </g>
+    </svg>
+    <figcaption>Mirror of the low-pass sketch. A second-order Sallen–Key high-pass swaps every R with a C in the low-pass version.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">fc = 1 / (2 π R C) &nbsp;&nbsp; |gain| rises as f / fc well below the corner, then flattens</p>
+    <p class="sym">Same letters as the low-pass. The passband gain, once you are above fc, is the op-amp’s resistor gain, 1 + Rf/Rg or −Rf/Rin, whichever drawing you built. The cutoff does not set that gain. The gain resistors do.</p>
+  </div>
+  <h3>Worked: 500 Hz high-pass, passband gain 2</h3>
+  <p>Non-inverting first order. Pick C = 10 nF. R = 1 / (2 π × 500 × 10<sup>−8</sup>) = 31.8 kΩ, and that R is the one to ground after the series capacitor. Passband gain 2 means 1 + Rf/Rg = 2, so Rf = Rg. Use 10 kΩ and 10 kΩ. At 50 Hz, one decade below, the signal is about 20 dB under the passband.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>You already built the 1 kHz low-pass with R = 15.9 kΩ and C = 10 nF. You swap R and C and leave the values alone. What kind of filter is it, and what is fc?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>A high-pass with the same fc, 1 kHz. The product RC did not change.</p>
+  </div>
+</section>
+
+<section class="chapter" id="bpf">
+  <p class="kicker">Chapter 27</p>
+  <h2>Band-pass</h2>
+  <div class="remember"><strong>Summary.</strong> A high-pass and a low-pass in series. The band between the two cutoffs gets through.</div>
+  <figure>
+    <svg viewBox="0 0 680 140" role="img" aria-label="Band-pass as high-pass then low-pass">
+      <rect width="680" height="140" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="30" y="40" width="140" height="50" rx="8" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="100" y="70" text-anchor="middle">high-pass fL</text>
+        <path d="M170 65 H230" stroke="#1c1915" fill="none"/>
+        <rect x="230" y="40" width="140" height="50" rx="8" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="300" y="70" text-anchor="middle">low-pass fH</text>
+        <path d="M370 65 H420" stroke="#1c1915" fill="none"/>
+        <text x="430" y="70">out</text>
+        <text x="40" y="120">Need fL well below fH. Centre ≈ sqrt(fL × fH). Bandwidth = fH − fL.</text>
+      </g>
+    </svg>
+    <figcaption>Order matters less than the two numbers. Put a buffer between them if one section would load the other. The multiple-feedback chapter is the one-op-amp version of this shape.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">fL = 1 / (2 π R1 C1) &nbsp;&nbsp; fH = 1 / (2 π R2 C2) &nbsp;&nbsp; f0 ≈ √(fL fH) &nbsp;&nbsp; BW = fH − fL</p>
+    <p class="sym">fL the high-pass corner, the bottom of the passband. fH the low-pass corner, the top. f0 the geometric centre. BW bandwidth. Q, if they ask, is f0 / BW. This Q is wide and gentle. A sharp peak is the multiple-feedback circuit, not two first-order stages a long way apart.</p>
+  </div>
+  <h3>Worked: pass 100 Hz to 1 kHz</h3>
+  <p>High-pass at 100 Hz, low-pass at 1 kHz. Pick both capacitors at 10 nF. R for the high-pass = 1 / (2 π × 100 × 10<sup>−8</sup>) = 159 kΩ. R for the low-pass = 15.9 kΩ. Centre = √(100 × 1000) = 316 Hz. Bandwidth = 900 Hz. Q = 316/900 = 0.35, which is a wide band, as it should be.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>fL = 1 kHz, fH = 10 kHz. Find the centre and the Q. Is this a narrow filter?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Centre = √(10<sup>3</sup> × 10<sup>4</sup>) = 3.16 kHz. BW = 9 kHz. Q = 0.35. No. A narrow band-pass has Q well above 1. Use chapter 29 for that.</p>
+  </div>
+</section>
+
+<section class="chapter" id="bsf">
+  <p class="kicker">Chapter 28</p>
+  <h2>Band-stop</h2>
+  <div class="remember"><strong>Summary.</strong> A twin-T rejects one frequency, 1/(2πRC), and passes the rest.</div>
+  <figure>
+    <svg viewBox="0 0 680 180" role="img" aria-label="Twin-T notch">
+      <rect width="680" height="180" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M30 50 H70" stroke="#1c1915" fill="none"/>
+        <rect x="70" y="40" width="30" height="16" fill="#e5f2ef" stroke="#0e5c55"/><text x="85" y="53" text-anchor="middle">R</text>
+        <path d="M100 48 H140" stroke="#1c1915" fill="none"/>
+        <rect x="140" y="40" width="30" height="16" fill="#e5f2ef" stroke="#0e5c55"/><text x="155" y="53" text-anchor="middle">R</text>
+        <path d="M170 48 H230" stroke="#1c1915" fill="none"/>
+        <path d="M140 48 V80" stroke="#1c1915" fill="none"/>
+        <path d="M125 80 H155 M125 90 H155" stroke="#1c1915" fill="none"/>
+        <text x="165" y="88">2C</text>
+        <path d="M30 120 H80" stroke="#1c1915" fill="none"/>
+        <path d="M80 108 V128 M95 108 V128" stroke="#1c1915" fill="none"/>
+        <text x="88" y="102" text-anchor="middle">C</text>
+        <path d="M95 118 H140" stroke="#1c1915" fill="none"/>
+        <path d="M155 108 V128 M170 108 V128" stroke="#1c1915" fill="none"/>
+        <text x="162" y="102" text-anchor="middle">C</text>
+        <path d="M140 118 V145" stroke="#1c1915" fill="none"/>
+        <rect x="122" y="145" width="36" height="16" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="140" y="158" text-anchor="middle">R/2</text>
+        <path d="M170 118 H230" stroke="#1c1915" fill="none"/>
+        <text x="240" y="80">then a follower</text>
+        <text x="400" y="50">At f0 the two tees</text>
+        <text x="400" y="74">cancel. Everywhere else</text>
+        <text x="400" y="98">the signal gets through.</text>
+        <text x="400" y="130">f0 = 1/(2πRC)</text>
+      </g>
+    </svg>
+    <figcaption>Top tee is low-pass: two R and a 2C to ground. Bottom tee is high-pass: two C and an R/2 to ground. They share the input and the output.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">f0 = 1 / (2 π R C)</p>
+    <p class="sym">R the series resistor in the top tee. C the series capacitor in the bottom tee. The shunt capacitor must be 2C, and the shunt resistor must be R/2. If either of those is wrong the notch moves and does not go to zero. A follower after the twin-T keeps the next stage from loading the notch.</p>
+  </div>
+  <h3>Worked: kill 50 Hz</h3>
+  <p>Pick C = 100 nF. R = 1 / (2 π × 50 × 10<sup>−7</sup>) = 31.8 kΩ. Then 2C = 200 nF and R/2 = 15.9 kΩ. The notch is at 50 Hz. A 1 kHz signal on the same wire is far from the notch and passes.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>R = 10 kΩ, C = 15.9 nF, 2C and R/2 built correctly. What frequency is rejected?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>f0 = 1 / (2 π × 10<sup>4</sup> × 15.9 × 10<sup>−9</sup>) = 1.00 kHz.</p>
+  </div>
+</section>
+
+<section class="chapter" id="mfb">
+  <p class="kicker">Chapter 29</p>
+  <h2>Multiple-feedback band-pass</h2>
+  <div class="remember"><strong>Summary.</strong> One op-amp, two equal capacitors, three resistors. At the centre the gain is −R3/(2 R1).</div>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Multiple feedback band-pass">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <path d="M20 80 H55" stroke="#1c1915" fill="none"/>
+        <rect x="55" y="70" width="40" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="75" y="83" text-anchor="middle">R1</text>
+        <path d="M95 78 H160" stroke="#1c1915" fill="none"/>
+        <path d="M160 78 V130" stroke="#1c1915" fill="none"/>
+        <rect x="142" y="130" width="36" height="16" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="160" y="143" text-anchor="middle">R2</text>
+        <text x="160" y="164" text-anchor="middle">0 V</text>
+        <path d="M160 78 H230" stroke="#1c1915" fill="none"/>
+        <path d="M200 78 V40 H300" stroke="#8f3d22" fill="none"/>
+        <path d="M230 50 H250 M230 58 H250" stroke="#8f3d22" fill="none"/>
+        <text x="270" y="48">C</text>
+        <path d="M230 78 V100" stroke="#1c1915" fill="none"/>
+        <path d="M218 100 H242 M218 108 H242" stroke="#1c1915" fill="none"/>
+        <text x="252" y="108">C</text>
+        <path d="M230 108 V130 H300" stroke="#1c1915" fill="none"/>
+        <polygon points="300,60 300,140 370,100" fill="#fff" stroke="#1c1915"/>
+        <text x="312" y="92">−</text><text x="312" y="122">+</text>
+        <path d="M318 140 V165 H340" stroke="#1c1915" fill="none"/>
+        <text x="346" y="169">0</text>
+        <path d="M370 100 H450" stroke="#1c1915" fill="none"/>
+        <path d="M300 130 H420 V70 H250" stroke="#8f3d22" fill="none"/>
+        <rect x="400" y="90" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="418" y="103" text-anchor="middle">R3</text>
+        <text x="456" y="104">vo</text>
+        <text x="470" y="50">Both capacitors equal C.</text>
+        <text x="470" y="74">R2 to ground sets Q</text>
+        <text x="470" y="98">with R3.</text>
+        <text x="470" y="130">Centre gain −R3/(2 R1).</text>
+      </g>
+    </svg>
+    <figcaption>Node after R1 splits three ways: R2 to ground, one C back from the output, one C into the inverting pin. R3 is the resistive feedback onto that same pin.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">f0 = (1 / 2πC) √( (R1 + R2) / (R1 R2 R3) )</p>
+    <p class="f">Centre gain A0 = − R3 / (2 R1) &nbsp;&nbsp; Q = π f0 C R3 &nbsp; which is also &nbsp; (ω0 C R3) / 2</p>
+    <p class="sym">R1 the input resistor. R2 from the input node to ground. R3 from the output to the inverting pin. C each of the two equal capacitors. f0 centre frequency. A0 the gain at f0, negative because the op-amp is inverting. Q = f0 / bandwidth, so a larger Q is a narrower peak. These three formulas are for this drawing only. A different multiple-feedback sketch swaps the letters.</p>
+  </div>
+  <h3>Worked: 1 kHz, Q = 5, gain −10</h3>
+  <p>Pick C = 10 nF. From Q = ω0 C R3 / 2, R3 = 2Q / (ω0 C) = 10 / (2π × 1000 × 10<sup>−8</sup>) = 159 kΩ. Gain −10 means R3 / (2 R1) = 10, so R1 = R3 / 20 = 7.96 kΩ. Then 1/R2 = (ω0 C)<sup>2</sup> R3 − 1/R1, which gives R2 = 1.99 kΩ. Check: A0 = −159 / (2 × 7.96) = −10, and the f0 formula returns 1.00 kHz.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>C = 10 nF, R1 = 10 kΩ, R3 = 100 kΩ, R2 = 10 kΩ. Find the centre gain, and say whether Q is high or modest. You do not need a precise f0 to answer that.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>A0 = −100 / (2 × 10) = −5. Q = (1/2) √( R3 (R1+R2) / (R1 R2) ) = (1/2) √( 100k × 20k / (10k × 10k) ) = (1/2) √20 = 2.24. Modest. The worked example’s Q of 5 needed a much smaller R2 relative to R3.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> The 2021 filter question is the low-pass chapter, not this one. This is on the list because the November quiz named multiple feedback.</div>
+</section>
+
+<p class="kicker part">Part E · Regulators, the 555, the loop</p>
+
+<section class="chapter" id="series">
+  <p class="kicker">Chapter 30</p>
+  <h2>Series regulator</h2>
+  <div class="remember"><strong>Summary.</strong> The op-amp holds a fraction of the output equal to a zener and drives a pass transistor. Output is the zener voltage times a resistor ratio.</div>
+  <figure>
+    <svg viewBox="0 0 680 190" role="img" aria-label="Series voltage regulator">
+      <rect width="680" height="190" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <text x="40" y="40">Vin</text>
+        <path d="M70 36 H160" stroke="#1c1915" fill="none"/>
+        <circle cx="190" cy="50" r="16" fill="#fff" stroke="#1c1915"/>
+        <text x="190" y="54" text-anchor="middle" font-size="11">NPN</text>
+        <path d="M206 50 H280" stroke="#1c1915" fill="none"/>
+        <text x="286" y="54">Vo</text>
+        <polygon points="80,90 80,150 140,120" fill="#fff" stroke="#1c1915"/>
+        <text x="92" y="112">+</text><text x="92" y="140">−</text>
+        <path d="M140 120 H174 V66" stroke="#1c1915" fill="none"/>
+        <path d="M60 108 H80" stroke="#1c1915" fill="none"/>
+        <path d="M40 108 V170" stroke="#8a6818" fill="none"/>
+        <text x="20" y="140" fill="#8a6818">Vz</text>
+        <path d="M250 50 V80" stroke="#1c1915" fill="none"/>
+        <rect x="232" y="80" width="36" height="16" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="250" y="93" text-anchor="middle">R2</text>
+        <path d="M250 96 V120" stroke="#1c1915" fill="none"/>
+        <rect x="232" y="120" width="36" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="250" y="133" text-anchor="middle">R1</text>
+        <path d="M250 136 V160" stroke="#1c1915" fill="none"/>
+        <text x="250" y="176" text-anchor="middle">0</text>
+        <path d="M232 120 H150 V140" stroke="#1c1915" fill="none"/>
+        <text x="400" y="50">Pass transistor in series</text>
+        <text x="400" y="74">with the load.</text>
+        <text x="400" y="108">Op-amp servos the</text>
+        <text x="400" y="132">divider until it equals Vz.</text>
+        <text x="400" y="164">Load current comes from Vin.</text>
+      </g>
+    </svg>
+    <figcaption>R1 is the bottom resistor, from the tap to ground. R2 is the top resistor, from Vo to the tap. The tap goes to the inverting pin. The zener goes to the non-inverting pin.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Vo = VZ (1 + R2 / R1)</p>
+    <p class="sym">VZ zener voltage. R1 bottom of the divider. R2 top of the divider. The op-amp forces Vo × R1/(R1+R2) = VZ. The pass transistor’s base is the op-amp output, its collector is the raw input, its emitter is Vo. A change in load current is taken by the transistor, not by a change in Vo, as long as the op-amp is not at a rail and the input is a couple of volts above Vo.</p>
+  </div>
+  <h3>Worked: 6.2 V zener, equal divider resistors</h3>
+  <p>R1 = R2 = 10 kΩ. Vo = 6.2 × (1 + 1) = 12.4 V. The raw input has to be higher than 12.4 V plus the base-emitter drop, so a 15 V unregulated input is enough. A 7812 does this job in one package. The drawing is what the question wants when it says “series regulator.”</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>You have a 5.6 V zener and you want 9 V out. Pick R1 = 10 kΩ. Find R2.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>9 = 5.6 (1 + R2/R1), so R2/R1 = 9/5.6 − 1 = 0.607. R2 = 6.07 kΩ. A 6.2 kΩ resistor gives 9.07 V, close enough to say what you used.</p>
+  </div>
+</section>
+
+<section class="chapter" id="lvreg">
+  <p class="kicker">Chapter 31</p>
+  <h2>Low-voltage regulator</h2>
+  <div class="remember"><strong>Summary.</strong> Divide the 723’s 7.15 V reference down. The regulated output can then sit between about 2 V and 7 V.</div>
+  <p>The 723 is the same loop as the series regulator, with the reference and the pass transistor inside the chip. Its reference is about 7.15 V. The high-voltage connection is chapter 30: Vo = Vref (1 + R2/R1), which can sit from 7 V up to about 37 V. The low-voltage connection divides the reference instead of multiplying it, so Vo can sit from about 2 V up to 7 V. You cannot get 5 V from the multiplying connection without a reference smaller than 5 V. You divide.</p>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Low voltage regulator divides the reference">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="40" y="40" width="160" height="70" rx="8" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="120" y="70" text-anchor="middle">series / 723 high</text>
+        <text x="120" y="92" text-anchor="middle">Vo = Vref (1 + R2/R1)</text>
+        <rect x="250" y="40" width="180" height="70" rx="8" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="340" y="70" text-anchor="middle">723 low voltage</text>
+        <text x="340" y="92" text-anchor="middle">Vo = Vref × R2/(R1+R2)</text>
+        <text x="460" y="70">Vref ≈ 7.15 V</text>
+        <text x="460" y="94">Vo from 2 V to 7 V</text>
+      </g>
+    </svg>
+    <figcaption>Same chip, two wirings. Low voltage means the output is a fraction of the reference. The feedback from Vo to the other input is then a straight wire, gain 1.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">Vo = Vref × R2 / (R1 + R2) &nbsp;&nbsp; with Vref ≈ 7.15 V</p>
+    <p class="sym">Vref the 723’s internal reference, typically 7.15 V. R2 the bottom of the divider, from the tap to ground. R1 the top, from Vref to the tap. The tap drives the non-inverting input. Vo is fed straight back to the inverting input. Current limit on a 723 is a separate sense resistor between current-sense and current-limit pins. Mention it if the question says “short-circuit protection.” The formula above does not include it.</p>
+  </div>
+  <h3>Worked: 5 V from a 723</h3>
+  <p>Need R2 / (R1 + R2) = 5 / 7.15 = 0.699. Choose R1 = 2.2 kΩ and R2 = 5.1 kΩ. The ratio is 5.1 / 7.3 = 0.699, and Vo = 7.15 × 0.699 = 5.00 V. This is the low-voltage wiring because 5 V is under the reference. A 12 V output would use the series formula of chapter 30 instead.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>You want 3.3 V. Keep R1 + R2 = 10 kΩ. Find R2. Why would the series formula Vo = 7.15 (1 + R2/R1) be the wrong connection here?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>R2 = 10 kΩ × 3.3 / 7.15 = 4.62 kΩ, and R1 = 5.38 kΩ. The series formula always gives more than Vref, so the smallest it can regulate is about 7 V. 3.3 V is below that. Dividing is the connection that can make it.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../ACD.md">Course hub, unit 6</a>, which names the 723 next to the 555 and the PLL.</div>
+</section>
+
+<section class="chapter" id="t555">
+  <p class="kicker">Chapter 32</p>
+  <h2>555 timer</h2>
+  <div class="remember"><strong>Summary.</strong> Comparators at one third and two thirds of the supply, a flip-flop, and a discharge pin. Astable frequency is 1.44 / ((RA + 2 RB) C).</div>
+  <figure>
+    <svg viewBox="0 0 680 210" role="img" aria-label="555 astable wiring">
+      <rect width="680" height="210" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <rect x="250" y="30" width="120" height="150" rx="6" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="310" y="55" text-anchor="middle">555</text>
+        <text x="262" y="80">8 VCC</text>
+        <text x="262" y="100">7 disch</text>
+        <text x="262" y="120">6 thresh</text>
+        <text x="262" y="140">2 trig</text>
+        <text x="262" y="160">1 GND</text>
+        <text x="330" y="100">3 out</text>
+        <text x="330" y="120">4 reset</text>
+        <text x="330" y="140">5 ctrl</text>
+        <path d="M250 74 H180" stroke="#1c1915" fill="none"/>
+        <path d="M180 40 V150" stroke="#1c1915" fill="none"/>
+        <rect x="160" y="40" width="40" height="16" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="180" y="36" text-anchor="middle">RA</text>
+        <rect x="160" y="100" width="40" height="16" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="180" y="96" text-anchor="middle">RB</text>
+        <path d="M180 150 H250" stroke="#1c1915" fill="none"/>
+        <path d="M200 150 V180" stroke="#1c1915" fill="none"/>
+        <path d="M185 175 H215 M185 183 H215" stroke="#1c1915" fill="none"/>
+        <text x="222" y="182">C</text>
+        <text x="400" y="50">Pin 8 and pin 4 to +VCC</text>
+        <text x="400" y="72">Pin 2 tied to pin 6</text>
+        <text x="400" y="94">Pin 5: 10 nF to ground</text>
+        <text x="400" y="116">Pin 7 between RA and RB</text>
+        <text x="400" y="148">Capacitor charges through</text>
+        <text x="400" y="170">RA+RB, discharges through RB</text>
+      </g>
+    </svg>
+    <figcaption>Thresholds inside the chip: 2/3 VCC sets the flip-flop, 1/3 VCC resets it. You do not build those comparators. The capacitor voltage is what crosses them.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">t high = 0.693 (RA + RB) C &nbsp;&nbsp; t low = 0.693 RB C</p>
+    <p class="f">f = 1.44 / ((RA + 2 RB) C) &nbsp;&nbsp; duty, high, = (RA + RB) / (RA + 2 RB)</p>
+    <p class="f">Monostable, one shot: T = 1.1 R C</p>
+    <p class="sym">RA from VCC to the discharge pin. RB from the discharge pin to the capacitor and to pins 2 and 6. C from that node to ground. 0.693 is ln 2. 1.44 is 1.44, from 1 / (ln 2), roughly 1/0.693. Duty here means the fraction of the period that the output is high. It is always above 50% in this wiring, because the charge path has more resistance than the discharge path. A diode across RB lets the capacitor charge through RA only, and the duty can drop below half.</p>
+  </div>
+  <h3>Worked: April 2021 Q5c</h3>
+  <p>Supply +5 V on pins 8 and 4. Pin 3 is the output. Pin 5 has 0.01 µF to ground; that is a bypass, not the timing capacitor. The timing capacitor is 0.1 µF on pins 2 and 6.</p>
+  <p>From +5 V down to pin 7: 100 Ω, then a 20 Ω variable resistor. Call that whole upper arm RA. From pin 7 down to the capacitor: 100 Ω, then a 50 Ω variable resistor. Call that RB. A diode sits across RB, anode at pin 7, cathode at the capacitor, so during charge the diode shorts RB out.</p>
+  <p>With the variables at the marked end of their travel, RA = 120 Ω and RB = 150 Ω. Charge ignores RB: t high = 0.693 × 120 × 0.1 µF = 8.32 µs. Discharge uses RB: t low = 0.693 × 150 × 0.1 µF = 10.4 µs. Period 18.7 µs, f = 53.4 kHz. Duty, high, = 8.32/18.7 = 44%. The waveform is a rectangle, not a sine. If both variables are turned the other way, RA = RB = 100 Ω, f rises to about 72 kHz and the duty sits at 50%. Quote the marked values and the formula, and say the knobs move it.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Plain astable, no diode. RA = 10 kΩ, RB = 20 kΩ, C = 0.1 µF. Find the frequency and the fraction of the period the output is high. Then a monostable: R = 100 kΩ, C = 10 µF. How long is the pulse?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>f = 1.44 / ((10 kΩ + 40 kΩ) × 0.1 µF) = 1.44 / 0.005 = 288 Hz. Duty = (10+20)/(10+40) = 30/50 = 60%. Monostable pulse T = 1.1 × 100 kΩ × 10 µF = 1.1 s.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="acd-interactive.html">555 drill</a>. <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q5c</a>, the figure is on the last page. <a href="../ACD.md">The astable formula on the hub</a> uses 1.44, which is the same number as 1/(0.693).</div>
+</section>
+
+<section class="chapter" id="pll">
+  <p class="kicker">Chapter 33</p>
+  <h2>PLL</h2>
+  <div class="remember"><strong>Summary.</strong> Phase detector, low-pass filter, voltage-controlled oscillator. Locked, the control voltage follows the input frequency, which is FM detection.</div>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="PLL block diagram">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="30" y="45" width="130" height="50" rx="8" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="95" y="75" text-anchor="middle">phase detector</text>
+        <path d="M160 70 H210" stroke="#1c1915" fill="none"/>
+        <rect x="210" y="45" width="110" height="50" rx="8" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="265" y="75" text-anchor="middle">low-pass</text>
+        <path d="M320 70 H370" stroke="#1c1915" fill="none"/>
+        <rect x="370" y="45" width="90" height="50" rx="8" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="415" y="75" text-anchor="middle">VCO</text>
+        <path d="M415 95 V120 H95 V95" stroke="#1c1915" fill="none"/>
+        <text x="200" y="136">fed back and compared with the input</text>
+        <text x="480" y="60">Locked:</text>
+        <text x="480" y="84">fVCO = fin</text>
+        <text x="480" y="112">Vc is the message</text>
+      </g>
+    </svg>
+    <figcaption>The low-pass output is the VCO’s control voltage. Frequency in, voltage out, once the loop is locked. That is a demodulator for FM.</figcaption>
+  </figure>
+  <div class="eq">
+    <p class="f">fVCO = f0 + Kv Vc &nbsp;&nbsp; so, locked, Vc = (fin − f0) / Kv</p>
+    <p class="sym">f0 the VCO’s free-running frequency, the frequency it makes when Vc = 0. Kv how many hertz the VCO moves per volt of control. Vc the filter output. fin the input frequency. Lock range: once locked, how far fin can wander before the loop loses it. Capture range: from an unlocked start, how close fin must be before the loop can catch it. Capture is the narrower of the two. April 2021 Q5a does not ask you to derive either range. It asks why this is an FM detector.</p>
+  </div>
+  <h3>Worked: the explanation April 2021 Q5a wants, plus one number</h3>
+  <p>An FM signal keeps its amplitude steady and puts the message into the frequency. Inside lock, the VCO is forced to the same instantaneous frequency. The only way the VCO can follow a changing frequency is if Vc changes. Vc is therefore the message. Write the three blocks, the sentence “Vc tracks the frequency deviation,” and stop.</p>
+  <p>A number, so the formula is not only words. Kv = 20 kHz/V, f0 equal to the carrier, deviation ±75 kHz. The control voltage swings ±75/20 = ±3.75 V. That swing is the recovered audio at full deviation.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>f0 = 500 kHz, Kv = 100 kHz/V. The input sits at 520 kHz and the loop is locked. What is Vc? If the input then jumps to 700 kHz and the lock range is only ±50 kHz, what happens?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Vc = (520 − 500) / 100 = 0.2 V. 700 kHz is 200 kHz away, which is outside ±50 kHz, so the loop unlocks. Vc is no longer a faithful copy of the deviation. Capture range would tell you whether it can lock again from here. It is narrower than the lock range, so do not assume it can.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../resources/pyqs/Endsem_2021.pdf">April 2021 Q5a</a>. The study plan said to leave a capture-range derivation closed. The definitions above are enough for an “explain” question.</div>
+</section>
+
+<section class="chapter" id="adc">
+  <p class="kicker">Not on the 2026 list</p>
+  <h2>Counting ADC, because April 2021 asked</h2>
+  <div class="remember"><strong>Summary.</strong> Step size times the count is the voltage. 8.2 V divided by 0.5 V is past the end of a 4-bit counter, so the output sits at 1111.</div>
+  <p>The 2026 section list does not name ADCs. The only full endsem you have does, for 2 marks, and the arithmetic is one division. A counting ADC clocks a counter until a DAC built from that count passes the input. The count is the answer.</p>
+  <div class="eq">
+    <p class="f">count = Vin / resolution &nbsp;&nbsp; full-scale count for n bits = 2<sup>n</sup> − 1</p>
+    <p class="sym">Resolution here means the step size, volts per count. n = 4, so the counter’s last code is 15, which is 1111.</p>
+  </div>
+  <h3>Worked: April 2021 Q3c</h3>
+  <p>Resolution 0.5 V, input 8.2 V. 8.2 / 0.5 = 16.4 counts. Code 15 is only 7.5 V. The input is above full scale, so a 4-bit counter stops at 1111 and stays there. Writing 10000 would need a fifth bit the question did not give you.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>4-bit, resolution 0.25 V, input 2.6 V. What is the code?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>2.6 / 0.25 = 10.4. The counter stops on 10, which is below 15, so the code is 1010. The leftover 0.4 of a step is the quantising error, within one step.</p>
+  </div>
+</section>
+
+<section class="chapter" id="sit">
+  <p class="kicker">The night before</p>
+  <h2>What to redo with the PDF shut</h2>
+  <ol>
+    <li>Tail current, then re, then balanced versus unbalanced gain. One numerical.</li>
+    <li>Inverting, non-inverting, and the unmatched difference amp. September Q3 is 11.6 V.</li>
+    <li>Slew: −15 V to +15 V at 0.5 V/µs is 60 µs. Bandwidth: gain 50 and 10 kHz means the most gain you can still have at 20 kHz is 25.</li>
+    <li>Schmitt thresholds from the divider. Wien gain of 3 and f = 1/(2πRC). Phase-shift gain of 29 and the √6 in the frequency.</li>
+    <li>555 astable, 1.44 in the numerator. PLL in three blocks, for the explain question.</li>
+    <li>Butterworth: if n comes out 2.91, you build 3, then you scale the capacitor table.</li>
+  </ol>
+  <p>If a box in the index is not in your handwriting yet, that box is the revision, not a new chapter. The crash course is still the right place for a second pass at the differential pair. It stops before Schmitt, filters, and the 555. Those start at chapter 15.</p>
+  <div class="where"><strong>Files.</strong> <a href="../ACD.md">Hub</a> · <a href="../notes/crash-course.md">crash course</a> · <a href="../notes/midsem-formulas.md">formula sheet</a> · <a href="../notes/midsem-map.md">map</a> · <a href="../notes/midsem-2026.md">September 2026</a> · <a href="../resources/pyqs/Endsem_2021.pdf">April 2021</a> · <a href="acd-interactive.html">drills</a>.</div>
+</section>
+
+</div>
+</body>
+</html>

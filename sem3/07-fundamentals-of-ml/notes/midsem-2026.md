@@ -14,7 +14,7 @@ Photos: [`../resources/pyqs/MST_2026_Sep_p1.jpg`](../resources/pyqs/MST_2026_Sep
 
 Build a regression tree with **MSE** and **weighted MSE**. Best split. Predict salary for Experience = 2 years, Education = Diploma (1).
 
-| Employee | Experience \(X_1\) | Education \(X_2\) | Salary \(Y\) (₹1000s) |
+| Employee | Experience $X_1$ | Education $X_2$ | Salary $Y$ (₹1000s) |
 |----------|-------------------:|-------------------|----------------------:|
 | 1 | 1 | Diploma (1) | 25 |
 | 2 | 2 | Diploma (1) | 30 |
@@ -46,9 +46,9 @@ Visible pairs: (50, 80), (60, 55). Page 2 continues the table; the left edge is 
 
 ## Q4 — simple linear regression
 
-Hours studied \(x\) vs exam score \(y\). Model \(y = \beta_0 + \beta_1 x\).
+Hours studied $x$ vs exam score $y$. Model $y = \beta_0 + \beta_1 x$.
 
-| Student | \(x\) | \(y\) |
+| Student | $x$ | $y$ |
 |---------|------:|------:|
 | 1 | 2 | 65 |
 | 2 | 4 | 72 |
@@ -56,24 +56,24 @@ Hours studied \(x\) vs exam score \(y\). Model \(y = \beta_0 + \beta_1 x\).
 | 4 | 7 | 85 |
 | 5 | 8 | 88 |
 
-(a) Least-squares \(\hat\beta_1\), \(\hat\beta_0\). (b) Predict for 6 hours.
+(a) Least-squares $\hat\beta_1$, $\hat\beta_0$. (b) Predict for 6 hours.
 
 ## Q5 — logistic regression
 
-\(Y=1\) purchase, \(Y=0\) no purchase.
+$Y=1$ purchase, $Y=0$ no purchase.
 
-\[
+$$
 P(Y=1\mid X)=\frac{1}{1+e^{1.5-0.4X}}
-\]
+$$
 
-Customer visits **2** times. Compute the probability. If the company calls them a buyer only when the probability is **≥ 0.4**, give the predicted class. Then binary cross-entropy for \(Y=0\):
+Customer visits **2** times. Compute the probability. If the company calls them a buyer only when the probability is **≥ 0.4**, give the predicted class. Then binary cross-entropy for $Y=0$:
 
-\[
+$$
 L=-[y\log p+(1-y)\log(1-p)]
-\]
+$$
 
 ## Q6 — Bayes, then eigenvalues
 
-**A.** Defective unit. Unit A makes 70% of products, Unit B 30%. Inspection says “made by Unit B” and is correct 85% of the time, wrong 15%. Find \(P(\text{actually B}\mid\text{inspection says B})\).
+**A.** Defective unit. Unit A makes 70% of products, Unit B 30%. Inspection says “made by Unit B” and is correct 85% of the time, wrong 15%. Find $P(\text{actually B}\mid\text{inspection says B})$.
 
-**B.** \(A=\begin{bmatrix}4&2\\1&3\end{bmatrix}\). Eigenvalues and eigenvectors.
+**B.** $A=\begin{bmatrix}4&2\\1&3\end{bmatrix}$. Eigenvalues and eigenvectors.

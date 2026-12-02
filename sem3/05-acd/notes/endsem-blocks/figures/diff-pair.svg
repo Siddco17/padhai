@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Differential pair</title>
+  <rect width="760" height="400" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">One tail, split in half at rest. Collectors move opposite ways.</text>
+
+  <line x1="200" y1="58" x2="560" y2="58" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="568" y="62" font-size="14" font-weight="700">+VCC</text>
+
+  <rect x="248" y="72" width="18" height="48" fill="#fffdf8" stroke="#1a1a1a"/>
+  <rect x="494" y="72" width="18" height="48" fill="#fffdf8" stroke="#1a1a1a"/>
+  <text x="274" y="102" font-size="13" font-weight="700">RC</text>
+  <text x="450" y="102" font-size="13" font-weight="700">RC</text>
+  <line x1="257" y1="58" x2="257" y2="72" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="503" y1="58" x2="503" y2="72" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="257" y1="120" x2="257" y2="150" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="503" y1="120" x2="503" y2="150" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="200" y="140" font-size="12" fill="#2a6f97">VC1</text>
+  <text x="512" y="140" font-size="12" fill="#2a6f97">VC2</text>
+
+  <!-- Q1 NPN, collector up at x=257 -->
+  <line x1="230" y1="168" x2="246" y2="168" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="246" y1="150" x2="246" y2="186" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="246" y1="158" x2="270" y2="146" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="257" y1="150" x2="270" y2="146" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="246" y1="176" x2="270" y2="196" stroke="#1a1a1a" stroke-width="2"/>
+  <polygon points="270,196 256,188 262,182" fill="#1a1a1a"/>
+  <line x1="270" y1="196" x2="270" y2="220" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="200" y="176" font-size="13" font-weight="700">Q1</text>
+  <line x1="120" y1="168" x2="230" y2="168" stroke="#2a6f97" stroke-width="2"/>
+  <text x="90" y="172" font-size="13" fill="#2a6f97">v1</text>
+
+  <!-- Q2 NPN mirrored, collector up at x=503 -->
+  <line x1="530" y1="168" x2="514" y2="168" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="514" y1="150" x2="514" y2="186" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="514" y1="158" x2="490" y2="146" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="503" y1="150" x2="490" y2="146" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="514" y1="176" x2="490" y2="196" stroke="#1a1a1a" stroke-width="2"/>
+  <polygon points="490,196 504,188 498,182" fill="#1a1a1a"/>
+  <line x1="490" y1="196" x2="490" y2="220" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="536" y="176" font-size="13" font-weight="700">Q2</text>
+  <line x1="530" y1="168" x2="640" y2="168" stroke="#2a6f97" stroke-width="2"/>
+  <text x="646" y="172" font-size="13" fill="#2a6f97">v2</text>
+
+  <line x1="270" y1="220" x2="380" y2="220" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="490" y1="220" x2="380" y2="220" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="380" y1="220" x2="380" y2="250" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="368" y="250" width="24" height="52" fill="#fffdf8" stroke="#c45c26" stroke-width="2"/>
+  <text x="400" y="282" font-size="14" font-weight="700" fill="#c45c26">RE</text>
+  <line x1="380" y1="302" x2="380" y2="340" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="392" y="336" font-size="14" font-weight="700">−VEE</text>
+
+  <text x="20" y="370" font-size="15" font-weight="700">IT = (|VEE| − 0.7) / RE. Each side gets IT / 2. VC = VCC − IC RC.</text>
+  <text x="20" y="392" font-size="13" fill="#555">re = 26 mV / IE. Single-ended gain ≈ RC / (2 re). Balanced output is about twice that.</text>
+</svg>

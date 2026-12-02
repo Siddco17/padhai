@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="420" height="280" fill="#f7f4ef"/>
+  <text x="16" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Projection = shadow along B</text>
+  <!-- B axis -->
+  <line x1="40" y1="200" x2="380" y2="200" stroke="#2a6f97" stroke-width="3"/>
+  <polygon points="380,200 368,194 368,206" fill="#2a6f97"/>
+  <text x="360" y="190" font-size="16" font-weight="700" fill="#2a6f97">B</text>
+  <!-- A arrow -->
+  <line x1="80" y1="200" x2="250" y2="70" stroke="#c45c26" stroke-width="4"/>
+  <polygon points="250,70 236,76 244,90" fill="#c45c26"/>
+  <text x="258" y="70" font-size="16" font-weight="700" fill="#c45c26">A</text>
+  <!-- drop to B -->
+  <line x1="250" y1="70" x2="250" y2="200" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- shadow segment -->
+  <line x1="80" y1="200" x2="250" y2="200" stroke="#2a9d8f" stroke-width="8" opacity="0.85"/>
+  <text x="130" y="230" font-size="14" font-weight="600" fill="#2a9d8f">shadow = A · B</text>
+  <text x="130" y="252" font-size="13" fill="#555">= |A| cos ¸</text>
+  <!-- angle arc -->
+  <path d="M 140 200 A 40 40 0 0 0 155 165" fill="none" stroke="#333" stroke-width="1.5"/>
+  <text x="158" y="185" font-size="14" fill="#333">¸</text>
+</svg>

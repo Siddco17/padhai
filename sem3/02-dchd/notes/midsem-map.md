@@ -26,22 +26,22 @@ Tutorials **must be redone by hand** the same sitting — that is the 5-credit i
 | Topic | Read | Drill |
 |-------|------|-------|
 | Binary / oct / hex / dec / base-5, fractions | BEFORE MID pp.1–10; Mano ch.1 | **Tutorial 1** Set 1 (a,f) of each family + all 5 word problems |
-| 1’s / 2’s complement subtract | BEFORE MID pp.43–46; Mano §1.5–1.6 | **S25 Q1a**; 7−3 as in notes; DCMP Q1a \((-358)_{10}\) |
+| 1’s / 2’s complement subtract | BEFORE MID pp.43–46; Mano §1.5–1.6 | **S25 Q1a**; 7−3 as in notes; DCMP Q1a $(-358)_{10}$ |
 | BCD add, Gray, Excess-3 | Mano §1.7 (notes barely cover codes) | **S25 Q1b–d**; DCMP Q1b–c |
 | Gates + DeMorgan + axioms | BEFORE MID pp.10–16 | Recite NAND/NOR/XOR/XNOR tables |
 | Boolean laws, consensus, absorption | BEFORE MID pp.14–15, 19 | **Tutorial 2b** 2-var 1–3; **S24 Q4d** |
 | Canonical SOP, truth table | BEFORE MID pp.17–18; Tutorial 2a | Tutorial 2a: 2-var #1, 3-var #2, 4-var #4 |
 | K-map 2/3/4, wrap, overlap | BEFORE MID pp.20–28; Mano §3.2–3.5 | **Tutorial 3a** 3-var #5, #9; 4-var #19, #24 |
-| Don’t-cares | same; Mano §3.5 | T3 3-var #5; T3 word #1–3; BEFORE MID pp.70–73 MUX \(d\) |
+| Don’t-cares | same; Mano §3.5 | T3 3-var #5; T3 word #1–3; BEFORE MID pp.70–73 MUX $d$ |
 | NAND-NAND / NOR-NOR | BEFORE MID p.58; Mano §3.6 | **S24 Q2a**; **S25 Q2a**; DCMP Q2 NAND locker |
-| Tabular QM, PI chart, uniqueness | Mano (gate-level min.; Kohavi tabular) — **not** in BEFORE MID but **Unit I + S24** | **S24 Q1** (5-var + \(d\)) |
+| Tabular QM, PI chart, uniqueness | Mano (gate-level min.; Kohavi tabular) — **not** in BEFORE MID but **Unit I + S24** | **S24 Q1** (5-var + $d$) |
 | HA / FA / HS / FS | BEFORE MID pp.29–37 | Recite the four equation pairs; FA from two HA |
-| Ripple adder, 4-bit add/sub \(M\) | BEFORE MID pp.40–48; Mano §4.5 | **S24 Q4a**; notes HW 8-bit |
-| 2-bit comparator | BEFORE MID pp.49–50; Mano §4.8 | \(L,E,G\) equations from the notes |
-| Decoder \(n\to2^n\) + enable | BEFORE MID pp.52–56; Mano §4.9 | **S24 Q3** 3-to-8 + squarer; Excess-3→BCD is a decoder |
-| MUX \(2^m:1\), trees, leftover var | BEFORE MID pp.60–77; Mano §4.11 | **S25 Q2b** (2nd LSB = data); notes pp.72–73 8:1; tree 16:1 from 4:1 |
+| Ripple adder, 4-bit add/sub $M$ | BEFORE MID pp.40–48; Mano §4.5 | **S24 Q4a**; notes HW 8-bit |
+| 2-bit comparator | BEFORE MID pp.49–50; Mano §4.8 | $L,E,G$ equations from the notes |
+| Decoder $n\to2^n$ + enable | BEFORE MID pp.52–56; Mano §4.9 | **S24 Q3** 3-to-8 + squarer; Excess-3→BCD is a decoder |
+| MUX $2^m:1$, trees, leftover var | BEFORE MID pp.60–77; Mano §4.11 | **S25 Q2b** (2nd LSB = data); notes pp.72–73 8:1; tree 16:1 from 4:1 |
 | Word → minterms → K-map | BEFORE MID p.38; Tutorial 3b | T3 irrigation / parking / alert; **S24 Q2** soldiers; **S25 Q3** RPSF |
-| Odd parity, 7-seg \(e\) | not in BEFORE MID; PYQ only | **S24 Q4b–c** after Block 4 if time |
+| Odd parity, 7-seg $e$ | not in BEFORE MID; PYQ only | **S24 Q4b–c** after Block 4 if time |
 | SR / JK / T excitation, Moore/Mealy, overlapping, race-free | Mano ch.5–6; DCMP endsem Q2 | **Skip grinding.** Formula sheet only unless Block 5 has 40 min left. DCMP **mid** Q4–Q5 (shift + lock counter) only then. |
 
 ## PYQ files
@@ -64,5 +64,5 @@ Course-code drift: tutorials say **ECLA201**, current paper will say **ECL216**.
 
 1. Any conversion / 2’s complement / BCD (you will finish these).
 2. K-map or QM with don’t-cares (high marks; write the PI chart even if arithmetic is ugly).
-3. MSI design: adder–subtractor, decoder, leftover MUX (draw, label \(M\) / enable / select).
+3. MSI design: adder–subtractor, decoder, leftover MUX (draw, label $M$ / enable / select).
 4. Word-to-Boolean last if the clock dies — minterm list + one valid grouping still scores.

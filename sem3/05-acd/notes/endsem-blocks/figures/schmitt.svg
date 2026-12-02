@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Inverting Schmitt trigger and hysteresis</title>
+  <rect width="760" height="400" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Positive feedback. Two thresholds. The output stays until the input crosses the far one.</text>
+
+  <text x="20" y="58" font-size="13" font-weight="700" fill="#2a6f97">INVERTING SCHMITT</text>
+  <line x1="24" y1="130" x2="150" y2="130" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="24" y="122" font-size="13">vin</text>
+  <polygon points="150,90 150,190 230,140" fill="#fffdf8" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="164" y="122" font-size="16" font-weight="700">−</text>
+  <text x="164" y="168" font-size="16" font-weight="700">+</text>
+  <line x1="230" y1="140" x2="330" y2="140" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="336" y="144" font-size="14" font-weight="700">vo</text>
+  <line x1="290" y1="140" x2="290" y2="78" stroke="#c45c26" stroke-width="2"/>
+  <line x1="290" y1="78" x2="184" y2="78" stroke="#c45c26" stroke-width="2"/>
+  <line x1="184" y1="78" x2="184" y2="155" stroke="#c45c26" stroke-width="2"/>
+  <rect x="214" y="66" width="36" height="22" fill="#f8ebe3" stroke="#c45c26"/>
+  <text x="232" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#c45c26">R2</text>
+  <line x1="184" y1="168" x2="184" y2="230" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="164" y="188" width="40" height="22" fill="#e7f3f1" stroke="#1a7a6d"/>
+  <text x="184" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#1a7a6d">R1</text>
+  <line x1="168" y1="230" x2="200" y2="230" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="174" y1="236" x2="194" y2="236" stroke="#1a1a1a" stroke-width="2"/>
+  <line x1="180" y1="242" x2="188" y2="242" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="20" y="280" font-size="14" fill="#1a1a1a">β = R1 / (R1 + R2)</text>
+  <text x="20" y="302" font-size="14" fill="#1a1a1a">VUT = +β Vsat    VLT = −β Vsat</text>
+  <text x="20" y="324" font-size="14" fill="#1a1a1a">VH = 2 β Vsat</text>
+  <text x="20" y="350" font-size="13" fill="#555">R1 = 10 kΩ, R2 = 40 kΩ, ±10 V → thresholds ±2 V, gap 4 V.</text>
+  <text x="20" y="372" font-size="13" fill="#555">Rising vin on − flips +Vsat to −Vsat at VUT.</text>
+
+  <text x="430" y="58" font-size="13" font-weight="700" fill="#c45c26">HYSTERESIS</text>
+  <line x1="470" y1="240" x2="720" y2="240" stroke="#1a1a1a" stroke-width="1.4"/>
+  <line x1="560" y1="80" x2="560" y2="300" stroke="#1a1a1a" stroke-width="1.4"/>
+  <text x="724" y="244" font-size="12">vin</text>
+  <text x="548" y="74" font-size="12">vo</text>
+  <line x1="500" y1="120" x2="620" y2="120" stroke="#2a6f97" stroke-width="2.4"/>
+  <line x1="620" y1="120" x2="620" y2="220" stroke="#2a6f97" stroke-width="2.4"/>
+  <line x1="500" y1="220" x2="620" y2="220" stroke="#c45c26" stroke-width="2.4"/>
+  <line x1="500" y1="120" x2="500" y2="220" stroke="#c45c26" stroke-width="2.4"/>
+  <polygon points="616,120 608,114 608,126" fill="#2a6f97"/>
+  <polygon points="504,220 496,214 496,226" fill="#c45c26"/>
+  <text x="500" y="112" font-size="12" fill="#2a6f97">+Vsat</text>
+  <text x="500" y="248" font-size="12" fill="#c45c26">−Vsat</text>
+  <text x="626" y="232" font-size="12" fill="#2a6f97">VUT</text>
+  <text x="448" y="232" font-size="12" fill="#c45c26">VLT</text>
+  <text x="500" y="330" font-size="13" fill="#555">Blue: output still high, rising.</text>
+  <text x="500" y="350" font-size="13" fill="#555">Rust: output now low, falling.</text>
+</svg>

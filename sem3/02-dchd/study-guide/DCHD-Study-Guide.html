@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCHD study guide — ECL216</title>
+<style>
+  :root {
+    --paper: #f3eee4;
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --teal: #0e5c55;
+    --teal-soft: #e5f2ef;
+    --rust: #8f3d22;
+    --rust-soft: #f8ebe3;
+    --gold: #8a6818;
+    --gold-soft: #f8f1d8;
+    --line: #d7cebf;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  }
+  a { color: var(--teal); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 22px 80px; }
+  h1 { font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h2 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h3 { font-weight: 500; font-size: 20px; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .kicker { font: 12px/1.3 "Avenir Next", "Segoe UI", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px; }
+  .muted { color: var(--muted); }
+  .lede { font-size: 19px; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; font-size: 15px; }
+  th { background: #f7f3ea; font-weight: 600; }
+  .center, td.center, th.center { text-align: center; }
+  code, .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; }
+  pre {
+    background: #1c2422; color: #f4efe6; padding: 12px 14px; border-radius: 10px;
+    overflow-x: auto; font: 13px/1.45 "SF Mono", ui-monospace, Menlo, monospace;
+  }
+  .card, .remember, .try, .sol, .where, .warn {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0;
+    background: var(--card);
+  }
+  .try, .sol, figure { break-inside: avoid; }
+  tr, pre { break-inside: avoid; }
+  .remember { background: var(--teal-soft); border-color: #b7d6d1; }
+  .remember strong, .card h3, .try h3, .sol h3 { font-weight: 600; }
+  .try { background: var(--gold-soft); border-color: #e4d7a4; }
+  .sol { background: #fff; }
+  .warn { background: var(--rust-soft); border-color: #ecc7b6; }
+  .where { background: #f7f3ea; }
+  figure { margin: 12px 0; break-inside: avoid; }
+  figcaption { font: 13px/1.4 "Avenir Next", "Segoe UI", sans-serif; color: var(--muted); margin-top: 4px; }
+  svg { max-width: 100%; height: auto; display: block; }
+  .index td:first-child { white-space: nowrap; font-weight: 600; }
+  .chapter { padding-top: 14px; margin-top: 22px; border-top: 2px solid var(--teal); }
+  #index { break-before: page; border-top: none; margin-top: 0; }
+  .eq { background: #fff; border-left: 3px solid var(--teal); padding: 6px 12px; margin: 8px 0; }
+  ul, ol { margin: 6px 0 10px; padding-left: 1.2em; }
+  li { margin: 3px 0; }
+  .screen-only {}
+  @media screen {
+    .sol { filter: blur(3.5px); transition: filter .15s ease; }
+    .sol:hover, .sol:focus-within { filter: none; }
+    body::before {
+      content: "Hover a greyed solution to read it. The PDF prints every solution in the clear.";
+      display: block; background: var(--teal); color: white; text-align: center;
+      font: 13px/1.4 "Avenir Next", "Segoe UI", sans-serif; padding: 6px 10px;
+    }
+  }
+  @media print {
+    body { background: white; }
+    body::before, .screen-only { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    .sol { filter: none !important; }
+    #index { break-before: page; }
+    h2, h3 { break-after: avoid; }
+    pre { white-space: pre-wrap; }
+  }
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">VNIT ECE · ECL216 / ECLA201 · Endsem 30 Nov, 2:00–5:00</p>
+  <h1>Digital Circuits,<br>taught slowly.</h1>
+  <p class="lede">A picture, a five-line summary, one fully worked example, and a past-paper question for every topic on the endsem list. Read a chapter once with the pen down. Then cover the solution and redo the example on paper.</p>
+  <p class="muted">Drills you can click: <a href="dchd-interactive.html">base converter, 4-variable K-map, flip-flop pins</a>. Same folder as this file. Class notebook, filed from the section Drive on 14 Nov: <a href="../resources/notes/drive-sec-b/DCHD_AFTER_MID_merged.pdf">after mid, 60 pages</a> · <a href="../resources/notes/drive-sec-b/dchd-till-15oct-aftermids.pdf">through 15 Oct</a> · <a href="../resources/notes/drive-sec-b/Counters.pdf">counters, 9 Oct</a>.</p>
+</header>
+
+<section>
+  <h2>How the paper is built</h2>
+  <p>The only full ECL216 endsem in the vault is 2023–24, 50 marks, 3 hours. It asked five things, about 10 marks each: a 5-variable Quine–McCluskey with every minimum expression, an overlapping sequence detector on D flip-flops, a synchronous counter on T flip-flops, and two Verilog questions. The 2026 section list adds hazards, master-slave, and the four shift-register modes on top of that. Midsem papers keep asking code converters and “build a big MUX out of small ones.”</p>
+  <p>The 2022–23 endsem is a different subject (8085). Use only its sequence-detector question. Skip the microprocessor questions.</p>
+  <div class="warn"><strong>Two rules Satpute has already set.</strong> Unused counter states are don’t-cares unless the question names where they must go. The 9 Oct notes do name it: a MOD-6 must send states 6 and 7 back to 0. After you use a don’t-care, still step through those states: a legal K-map can leave the counter stuck, and “is it lock-free?” was a 6-mark question. Tutorial 8 was VHDL. The endsem list, the 2023–24 paper, and the November notebook all say Verilog. Learn Verilog. A one-page VHDL crib is at the end so the tutorial is not wasted.</div>
+</section>
+
+<section class="chapter" id="index">
+  <p class="kicker">Index</p>
+  <h2>Every topic, in one line</h2>
+  <p>The summary you would write on the inside cover. Each line is the whole idea. The chapter is the same idea with the drawing and the arithmetic.</p>
+  <table class="index">
+    <tr><th>Topic</th><th>The whole idea</th><th>Where it paid</th></tr>
+    <tr><td><a href="#numbers">1. Numbers and codes</a></td><td>Weight × digit. Divide for integers, multiply for fractions. Octal is groups of 3, hex is groups of 4. Gray flips one bit at a time.</td><td>22–23 mid Q1. Two mids asked a multi-code converter.</td></tr>
+    <tr><td><a href="#boolean">2. Gates and Boolean</a></td><td>AND is series, OR is parallel. SOP is the 1s. POS is the 0s. NAND-NAND builds any SOP. NOR-NOR builds any POS.</td><td>22–23 mid Q2, the NAND locker.</td></tr>
+    <tr><td><a href="#kmap">3. K-maps</a></td><td>Gray order makes neighbours differ by one bit. Circle 1, 2, 4, 8… A don’t-care joins a circle only when the circle gets bigger.</td><td>Tutorial 3 and 5. Five variables is two 4-variable maps.</td></tr>
+    <tr><td><a href="#qm">4. Quine–McCluskey</a></td><td>The same circles, written as a table. Unticked rows are prime. The chart uses real 1s only, never the don’t-cares.</td><td>23–24 endsem Q1, 10 marks. 23–24 mid Q2.</td></tr>
+    <tr><td><a href="#hazards">5. Hazards</a></td><td>A single input change should move the output once. If two product terms hand over without an overlap, the output can blip. Add the consensus term.</td><td>On the 2026 section list. Fix it on the K-map.</td></tr>
+    <tr><td><a href="#adders">6. Add and subtract</a></td><td>Sum is the parity of the bits. Carry is the majority. One XOR in front of every B, plus Cin = M, turns an adder into a subtractor.</td><td>Mano’s standard 4-bit block. Draws in under a minute once you have done it twice.</td></tr>
+    <tr><td><a href="#mux">7. MUX, decoder, encoder</a></td><td>A decoder makes every minterm. A MUX picks one wire. A priority encoder reports the highest 1. Big blocks are trees of the small block you are allowed to use.</td><td>W25 mid Q1 (16:1 from 4:1). Tutorial 4.</td></tr>
+    <tr><td><a href="#ff">8. Latches and flip-flops</a></td><td>A latch is transparent while enable is active. A flip-flop samples an edge. Master-slave stops a JK from toggling all the way through a long clock pulse.</td><td>Tutorial 6. Master-slave is on the 2026 list.</td></tr>
+    <tr><td><a href="#shift">9. Registers</a></td><td>A buffer loads every bit on one clock. A shift register moves the word one place per clock. The four names say where the data comes from and where it leaves.</td><td>22–23 mid Q4. Tutorial 7 Q1–Q3.</td></tr>
+    <tr><td><a href="#counters">10. Counters</a></td><td>Ripple: each flip-flop clocks the next. Synchronous: one clock, and the T or J input decides who flips. Design is a next-state table, then a K-map per input.</td><td>23–24 endsem Q3. 22–23 mid Q5.</td></tr>
+    <tr><td><a href="#fsm">11. Sequence detectors</a></td><td>One state per prefix of the pattern. Moore writes the output on the state. Mealy writes it on the arrow. Overlap means you keep the suffix; non-overlap means you go home.</td><td>23–24 endsem Q2, 10 marks. 22–23 end Q2 (1101, non-overlap).</td></tr>
+    <tr><td><a href="#verilog">12. Verilog</a></td><td>assign is a wire. always @(posedge clk) is a flip-flop. Use &lt;= inside a clocked block. A big adder is a row of full-adder instances.</td><td>23–24 endsem Q4 and Q5. Tutorial 8 is the same ideas in VHDL.</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="numbers">
+  <p class="kicker">Chapter 1</p>
+  <h2>Numbers and codes</h2>
+  <div class="remember"><strong>Summary.</strong> In base b the digit in column k is worth d × b<sup>k</sup>. The point sits between k = 0 and k = −1. Decimal to base b: keep dividing the integer, remainders come out least-significant digit first. Fractions: keep multiplying, integers come off the top. Binary groups into octal by 3 and into hex by 4, starting at the point and padding zeros on the outside. Two’s complement of an n-bit word is 2<sup>n</sup> minus the word: copy up through the first 1, invert the rest. BCD stores each decimal digit in its own 4 bits, and a nibble past 9 gets +6. Gray code: the top bit stays, every other bit is the XOR of itself and the bit on its left.</div>
+
+  <h3>Place value, drawn</h3>
+  <p>1101.1 in binary is four weights above the point and one half below it.</p>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Place values of binary 1101.1">
+      <rect width="640" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" text-anchor="middle">
+        <g>
+          <rect x="20" y="30" width="70" height="54" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+          <text x="55" y="54" font-size="22">1</text><text x="55" y="72" font-size="12" fill="#5c564c">8</text>
+        </g>
+        <g>
+          <rect x="100" y="30" width="70" height="54" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+          <text x="135" y="54" font-size="22">1</text><text x="135" y="72" font-size="12" fill="#5c564c">4</text>
+        </g>
+        <g>
+          <rect x="180" y="30" width="70" height="54" rx="6" fill="#f7f3ea" stroke="#d7cebf"/>
+          <text x="215" y="54" font-size="22">0</text><text x="215" y="72" font-size="12" fill="#5c564c">2</text>
+        </g>
+        <g>
+          <rect x="260" y="30" width="70" height="54" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+          <text x="295" y="54" font-size="22">1</text><text x="295" y="72" font-size="12" fill="#5c564c">1</text>
+        </g>
+        <text x="350" y="62" font-size="28">.</text>
+        <g>
+          <rect x="370" y="30" width="70" height="54" rx="6" fill="#f8f1d8" stroke="#8a6818"/>
+          <text x="405" y="54" font-size="22">1</text><text x="405" y="72" font-size="12" fill="#5c564c">1/2</text>
+        </g>
+        <text x="500" y="62" font-size="20" fill="#0e5c55">= 13.5</text>
+      </g>
+    </svg>
+    <figcaption>Teal columns are the 1s that you add. The gold column is the fraction.</figcaption>
+  </figure>
+  <p>Any odd conversion goes through decimal, because decimal is the only base whose weights you can add in your head. Hex to octal is the exception: expand to binary, then regroup. Never turn one hex digit into one octal digit.</p>
+
+  <h3>Worked: Tutorial 1, 3A7F hex into bits, and 7B9D hex into octal</h3>
+  <p>Each hex digit is four bits. 3 is 0011, A is 1010, 7 is 0111, F is 1111. So 3A7F is <span class="mono">0011 1010 0111 1111</span>.</p>
+  <p>7B9D is <span class="mono">0111 1011 1001 1101</span>. Regroup by threes from the right: <span class="mono">0 111 101 110 011 101</span>, which is 075635 octal. The leading zero is padding. It is not a digit you invented in the middle.</p>
+
+  <h3>Worked: (−358)<sub>10</sub> and the rest of the 22–23 mid Q1</h3>
+  <p>State the width. 358 needs 9 magnitude bits (2<sup>9</sup> = 512), so a signed word needs 10 bits. +358 is <span class="mono">01 0110 0110</span>. Two’s complement is 2<sup>10</sup> − 358 = 666, which is <span class="mono">1010011010</span>. Shortcut: invert <span class="mono">0101100110</span> to <span class="mono">1010011001</span> and add 1.</p>
+  <p>1206 into BCD is one nibble per digit: <span class="mono">0001 0010 0000 0110</span>. Adding two BCD numbers is ordinary binary on each nibble; if a nibble exceeds 9, or throws a carry, add 0110 to that nibble.</p>
+  <p>01011011 into Gray. Keep the leftmost 0. Then XOR each bit with the neighbour on its left: 0⊕1=1, 1⊕0=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 0⊕1=1, 1⊕1=0. Gray is <span class="mono">01110110</span>. Going back, the leftmost bit stays and each next binary bit is the XOR of the previous binary bit with the next Gray bit.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>(3241302)<sub>5</sub> into hex. And: why is shifting a binary point three places left the same as multiplying by 8?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>To decimal: 3·5<sup>6</sup> + 2·5<sup>5</sup> + 4·5<sup>4</sup> + 1·5<sup>3</sup> + 3·5<sup>2</sup> + 0·5 + 2 = 46875 + 6250 + 2500 + 125 + 75 + 2 = 55827. Divide by 16. Remainders, bottom to top: 3, 1, A, D. So DA13 hex.</p>
+    <p>Three places left multiplies by 2<sup>3</sup> = 8. That is why 1.00011 binary and 1000.11 binary are the same fraction scaled by 8. Check both against decimal if a question asks.</p>
+  </div>
+
+  <h3>The multi-code box, which has shown up twice</h3>
+  <p>W25 mid and the 23–24 mid both give a 4-bit word and two mode bits. You build three small converters and a multiplexer. The valid bit in both papers is simply M1 AND M0: it is 1 only in the “block everything” mode. In that mode the data outputs are 0.</p>
+  <figure>
+    <svg viewBox="0 0 680 230" role="img" aria-label="Code converter made of three blocks and a mux">
+      <rect width="680" height="230" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="20" y="24" width="150" height="44" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="95" y="50" text-anchor="middle">Binary → Gray</text>
+        <rect x="20" y="84" width="150" height="44" rx="6" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="95" y="110" text-anchor="middle">Binary → XS-3</text>
+        <rect x="20" y="144" width="150" height="44" rx="6" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="95" y="170" text-anchor="middle">Gray → binary</text>
+        <rect x="280" y="70" width="120" height="80" rx="8" fill="#fff" stroke="#0e5c55"/>
+        <text x="340" y="105" text-anchor="middle">4-bit</text>
+        <text x="340" y="126" text-anchor="middle">MUX</text>
+        <path d="M170 46 H230 V100 H280" fill="none" stroke="#1c1915" stroke-width="1.4"/>
+        <path d="M170 106 H280" fill="none" stroke="#1c1915" stroke-width="1.4"/>
+        <path d="M170 166 H230 V120 H280" fill="none" stroke="#1c1915" stroke-width="1.4"/>
+        <text x="250" y="210">mode 11 ties the fourth data input to 0000</text>
+        <path d="M400 110 H470" fill="none" stroke="#1c1915" stroke-width="1.4"/>
+        <text x="480" y="114">outputs</text>
+        <text x="300" y="190">select = M1 M0</text>
+        <text x="470" y="180">V = M1 M0</text>
+      </g>
+    </svg>
+    <figcaption>Same skeleton for both papers. Only the middle three blocks change. W25 uses binary→Gray, binary→BCD, binary→excess-3.</figcaption>
+  </figure>
+  <div class="eq">Gray from binary: G3 = B3, G2 = B3⊕B2, G1 = B2⊕B1, G0 = B1⊕B0.</div>
+  <div class="eq">Binary from Gray: B3 = G3, B2 = B3⊕G2, B1 = B2⊕G1, B0 = B1⊕G0. The chain runs left to right. You cannot XOR a Gray bit with its neighbour and stop.</div>
+  <p>Excess-3 is the 4-bit number plus 0011, a tiny adder. Binary to BCD on a 4-bit input: if the number is 0–9, copy it. If it is 10–15, the tens bit is 1 and the units nibble is the number plus 0110. “At least 10” is B3 AND (B2 OR B1).</p>
+
+  <div class="where"><strong>Read next.</strong> <a href="dchd-interactive.html">Converter drill</a>. Class notes, first 10 pages: <a href="../resources/notes/DCHD_Before_Mid_Section_A.pdf">Before Mid, Section A</a>. Mano chapter 1. Worked prompts: <a href="../notes/crash-course.md">crash course, block 0</a>.</div>
+</section>
+
+<section class="chapter" id="boolean">
+  <p class="kicker">Chapter 2</p>
+  <h2>Gates and Boolean algebra</h2>
+  <div class="remember"><strong>Summary.</strong> A 1 is a closed path from the supply idea to the output. AND is switches in series. OR is switches in parallel. NOT is a bubble. NAND and NOR are each enough to build every other gate. SOP lists the input combinations that make 1, and ORs them. POS lists the combinations that make 0, and ANDs those sums. Two-level NAND-NAND is an SOP with the inversions folded into the bubbles. Two-level NOR-NOR is a POS.</div>
+
+  <figure>
+    <svg viewBox="0 0 680 120" role="img" aria-label="AND OR NOT NAND XOR shapes">
+      <rect width="680" height="120" fill="#fffdf8"/>
+      <g fill="none" stroke="#1c1915" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M30 25 H55 V85 H30 M55 25 Q95 25 95 55 Q95 85 55 85"/>
+        <path d="M160 25 H185 Q230 25 230 55 Q230 85 185 85 H160 Z"/>
+        <path d="M300 25 L360 55 L300 85 Z"/>
+        <path d="M430 25 H455 V85 H430 M455 25 Q495 25 495 55 Q495 85 455 85"/>
+        <circle cx="506" cy="55" r="6"/>
+        <path d="M560 30 H590 Q630 30 630 55 Q630 80 590 80 H560 Z"/>
+        <path d="M552 30 Q575 55 552 80"/>
+      </g>
+      <g font-family="Palatino, Georgia, serif" font-size="13" text-anchor="middle" fill="#5c564c">
+        <text x="70" y="108">AND</text>
+        <text x="195" y="108">OR</text>
+        <text x="330" y="108">NOT</text>
+        <text x="470" y="108">NAND</text>
+        <text x="600" y="108">XOR</text>
+      </g>
+    </svg>
+    <figcaption>Read a bubble as a NOT glued to that pin. NAND is an AND shape plus a bubble, which is also a bubbled OR. That second reading is how an SOP becomes NAND-NAND.</figcaption>
+  </figure>
+
+  <p>The identities that actually get used, in the order you should try them:</p>
+  <div class="eq">A + AB = A &nbsp;&nbsp;·&nbsp;&nbsp; A + A′B = A + B &nbsp;&nbsp;·&nbsp;&nbsp; A + BC = (A + B)(A + C)</div>
+  <div class="eq">AB + A′C + BC = AB + A′C &nbsp;&nbsp; the extra BC is the consensus term. In a hazard question you put it back.</div>
+  <p>XOR is 1 when the two bits differ: A′B + AB′. Three-input XOR is 1 when an odd number of inputs are 1. That single fact is the sum output of every adder and the parity bit.</p>
+
+  <h3>Worked: a nested expression that collapses to one AND</h3>
+  <p>F = A [ B + C′ (AB + AC′)′ ].</p>
+  <p>Inside: (AB + AC′)′ = (A′ + B′)(A′ + C) = A′ + B′C. Then C′ times that is A′C′. Then B + A′C′ inside the bracket, times A, is AB. One 2-input AND. “Minimize” means fewer gates, not a shorter way of writing the same mess.</p>
+
+  <h3>Worked: the five-key NAND locker (22–23 mid Q2)</h3>
+  <p>Keys A, B, C, D, E. The lock opens when a majority of the five keys are on, and C is one of them. Majority of five means at least three. C has to be one of those three, so C = 1 and at least two of A, B, D, E are 1.</p>
+  <div class="eq">Y = C (AB + AD + AE + BD + BE + DE)</div>
+  <p>Each of those six products is a weight-2 pattern, so none of them can be deleted. Implement Y as NAND-NAND: six NAND gates for the products (C goes into each, or you AND C once at the end by DeMorgan and stay in NAND). Draw the bubbles. A bare SOP drawn with AND-OR will lose the “NAND only” mark even when the algebra is right.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Simplify (A′ + C)(A′ + C′)(A′ + B + C′D). Then say which two-level form you would build.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>(A′ + C)(A′ + C′) = A′ + CC′ = A′. Then A′(A′ + B + C′D) = A′. The function is just NOT A. A single inverter. If they insist on two-level NAND, a NAND with both inputs tied to A is that inverter.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/tutorial-2-solutions.md">Tutorial 2 solutions</a> if you have rewritten them; otherwise redo Tutorial 2 from <a href="../resources/tutorials/Tutorial_2.pdf">the sheet</a>. Laws live on one page in <a href="../notes/midsem-formulas.md">the formula sheet</a>.</div>
+</section>
+
+<section class="chapter" id="kmap">
+  <p class="kicker">Chapter 3</p>
+  <h2>K-maps</h2>
+  <div class="remember"><strong>Summary.</strong> Write the variables in Gray order so that every step, including the wrap from the last column back to the first, changes one bit. Put a 1 in each minterm, a 0 in each maxterm, and a d where the question says you do not care. Circles contain 1, 2, 4, 8, 16 cells, rectangles only, wrapping allowed, overlapping allowed. A circle of 2<sup>k</sup> cells deletes k variables: the variables that still change inside the circle. SOP circles the 1s. POS circles the 0s and writes sums. A don’t-care is invited in only when it enlarges a circle. It is never a cell you are required to cover.</div>
+
+  <p>Memorise the 4-variable numbering. AB is the row, CD is the column, both Gray. The cell number is 8A + 4B + 2C + D.</p>
+  <table>
+    <tr><th>AB \ CD</th><th class="center">00</th><th class="center">01</th><th class="center">11</th><th class="center">10</th></tr>
+    <tr><th>00</th><td class="center">0</td><td class="center">1</td><td class="center">3</td><td class="center">2</td></tr>
+    <tr><th>01</th><td class="center">4</td><td class="center">5</td><td class="center">7</td><td class="center">6</td></tr>
+    <tr><th>11</th><td class="center">12</td><td class="center">13</td><td class="center">15</td><td class="center">14</td></tr>
+    <tr><th>10</th><td class="center">8</td><td class="center">9</td><td class="center">11</td><td class="center">10</td></tr>
+  </table>
+  <p>Notice column 11 sits between 01 and 10. People who write columns as 00, 01, 10, 11 circle cells that are not neighbours, and the algebra comes out wrong.</p>
+
+  <h3>Worked: Tutorial 3, the 4-variable map with don’t-cares</h3>
+  <p>F = Σ m(0, 1, 4, 5, 7, 8, 9, 12, 13, 15) + d(2, 3, 6, 14).</p>
+  <p>The two left columns are CD = 00 and 01, so D = 0, and every one of those eight cells is a 1 or a don’t-care you are happy to take. That octet is D′. It covers 0, 1, 4, 5, 8, 9, 12, 13. Left over: 7 and 15, both with BC = 11. Cells 6 and 14 are don’t-cares and they complete a quad, BC. So F = D′ + BC. The don’t-cares at 2 and 3 were used inside D′. Leaving them out would have split that octet into smaller, more expensive terms.</p>
+
+  <h3>Five variables without a poster-sized map</h3>
+  <p>Draw two ordinary 4-variable maps, one for E = 0 and one for E = 1. A group that looks the same on both maps does not contain E. A group that lives on only one map keeps E or E′. Cells in the same position on the two maps are neighbours.</p>
+  <p>Tutorial 5, question 1(b), is the picture that makes this obvious: every even minterm from 0 to 30. Even means E = 0. Both “maps” are full in the E = 0 layer and empty in E = 1. The whole layer is one group. F = E′.</p>
+  <p>Tutorial 5, 1(a), the one worth redoing by hand:</p>
+  <div class="eq">Σ m(1, 3, 4, 5, 7, 12, 13, 15, 17, 19, 21, 23, 28, 29, 31) = B′E + CE + A′CD′ + BCD′</div>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Irrigation: A dry, B hot, C no rain. The pump runs when at least two of those are true. Give the minimum SOP and the gate count if every gate has two inputs.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Minterms 3, 5, 6, 7. Three pairs: F = AB + BC + AC. Three 2-input ANDs. ORing three wires with 2-input ORs takes two OR gates. Five gates, and you should draw them.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Click the map in <a href="dchd-interactive.html">the drills</a> and check a grouping before you trust it. <a href="../notes/tutorial-3-solutions.md">Tutorial 3</a> and <a href="../notes/tutorial-5-solutions.md">Tutorial 5</a> have the 5- and 6-variable maps already looped, including the mirror line on a 6-variable grid. The 6-variable photo from class is <a href="../resources/notes/Kmap_6_Variable.jpg">Kmap_6_Variable.jpg</a>. Mano, sections 3.3–3.5.</div>
+</section>
+
+<section class="chapter" id="qm">
+  <p class="kicker">Chapter 4</p>
+  <h2>Quine–McCluskey</h2>
+  <div class="remember"><strong>Summary.</strong> List every required 1 and every don’t-care, in binary, in groups by how many 1s they contain. Combine two rows when they differ in exactly one bit and their dashes already line up. Put a dash in the bit that disappeared, and tick both parents. A row that never gets ticked is a prime implicant. Build the chart with prime implicants as rows and required 1s as columns. Don’t-cares do not get a column. A prime that is the only tick in some column is essential. Cover whatever remains with as few primes as possible. If two covers use the same number of products and literals, write both and say the minimum is not unique.</div>
+
+  <h3>Worked, small enough to finish in the exam</h3>
+  <p>F(A,B,C,D) = Σ m(0, 2, 5, 6, 7, 8, 10, 13) + d(1, 15).</p>
+  <table>
+    <tr><th>1s in the word</th><th>Binary (star = don’t-care)</th></tr>
+    <tr><td>0</td><td>0000</td></tr>
+    <tr><td>1</td><td>0001*, 0010, 1000</td></tr>
+    <tr><td>2</td><td>0101, 0110, 1010</td></tr>
+    <tr><td>3</td><td>0111, 1101</td></tr>
+    <tr><td>4</td><td>1111*</td></tr>
+  </table>
+  <p>Combine 0000 with 0001, 0010 and 1000. Combine onward until nothing adjacent remains. The unticked implicants are:</p>
+  <table>
+    <tr><th>Prime</th><th>Reads as</th><th>Required minterms it covers</th></tr>
+    <tr><td>000-</td><td>A′B′C′</td><td>0</td></tr>
+    <tr><td>0-10</td><td>A′CD′</td><td>2, 6</td></tr>
+    <tr><td>0-01</td><td>A′C′D</td><td>5</td></tr>
+    <tr><td>011-</td><td>A′BC</td><td>6, 7</td></tr>
+    <tr><td>-0-0</td><td>B′D′</td><td>0, 2, 8, 10</td></tr>
+    <tr><td>-1-1</td><td>BD</td><td>5, 7, 13</td></tr>
+  </table>
+  <p>Column 8 has a tick only in B′D′. Column 10 agrees. Column 13 has a tick only in BD. Those two are essential, and together they also cover 0, 2, 5 and 7. The only minterm left is 6, and either A′CD′ or A′BC covers it. Two minimum sums, so the answer is not unique:</p>
+  <div class="eq">F = B′D′ + BD + A′CD′ &nbsp;&nbsp; or &nbsp;&nbsp; F = B′D′ + BD + A′BC</div>
+  <p>Check one minterm the essentials might have missed, and one 0 that must stay 0. Here m4 = 0100 is a required 0: B′D′ is 0 because B = 1, BD is 0 because D = 0, and both optional terms are 0. Good.</p>
+
+  <h3>The 10-mark version: 23–24 endsem Q1</h3>
+  <p>F(A,B,C,D,E) = Σ m(0, 1, 3, 8, 9, 13, 14, 15, 16, 17, 19, 24, 25, 27, 31). No don’t-cares. Run the table the same way. The minimum covers have five products, and there are two of them:</p>
+  <div class="eq">F = C′D′ + B′C′E + A′BD′E + A′BCD + ABDE</div>
+  <div class="eq">F = C′D′ + B′C′E + A′BCE + A′BCD + ABDE</div>
+  <p>Write “two minimum expressions” on the script. The difference is only the term that covers m13: A′BD′E in one, A′BCE in the other. If you stall while pairing, still draw the prime chart of whatever primes you have. That chart is where the marks sit.</p>
+  <p>Same paper’s sibling, the S24 five-variable with don’t-cares m(13, 15, 17, 18, 19, 20, 21, 23, 25, 27, 29, 31) + d(1, 2, 12, 24), also has two covers:</p>
+  <div class="eq">AE + BCE + AB′CD′ + B′C′DE′ &nbsp;&nbsp; or &nbsp;&nbsp; AE + BCE + AB′CD′ + AB′C′D</div>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>In the small example, why is m1 absent from the prime chart even though 0001 was in the first column?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>m1 is a don’t-care. It is allowed to help form a prime. It does not need to be covered, so it gets no column. Covering it or not is equally correct.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/tutorial-5-solutions.md">Tutorial 5</a> for the 5-variable maps side by side with this method. Kohavi and Jha, the tabular-minimization chapter, if a prime chart gets ambiguous: <a href="../resources/books/Kohavi_Jha_Switching_and_Finite_Automata.pdf">the PDF</a>. The paper itself: <a href="../resources/pyqs/DCHD%2023-24.pdf">DCHD 23–24</a>, endsem Q1.</div>
+</section>
+
+<section class="chapter" id="hazards">
+  <p class="kicker">Chapter 5</p>
+  <h2>Hazards</h2>
+  <div class="remember"><strong>Summary.</strong> A static-1 hazard is an output that should stay 1 while one input changes, but dips to 0 because one product turns off before the other turns on. You can see it on the K-map: the two 1-groups that cover the two ends of the move do not overlap. The fix is the consensus term, the group that bridges them. A static-0 hazard is the same story for a POS cover that should stay 0. A dynamic hazard is a single wanted transition that glitches in the middle, usually because two paths have different delays. Fix the static hazards first; the dynamic one is often those static hazards stacked.</div>
+
+  <h3>The picture</h3>
+  <p>F = AB + A′C, and B = C = 1. As A falls from 1 to 0 the function stays logically 1: first term hands over to the second. If the inverter that makes A′ is slow, there is a moment when AB is already 0 and A′C is not yet 1. The output blips.</p>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Timing blip and the bridge term">
+      <rect width="680" height="160" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <text x="16" y="28">A</text>
+        <path d="M40 20 H120 V40 H230" fill="none" stroke="#1c1915" stroke-width="1.6"/>
+        <text x="16" y="78">F</text>
+        <path d="M40 60 H110 V78 H140 V60 H230" fill="none" stroke="#8f3d22" stroke-width="1.8"/>
+        <text x="250" y="50" fill="#5c564c">blip while A′ is late</text>
+        <text x="400" y="28">Add BC</text>
+        <path d="M470 40 H640" fill="none" stroke="#0e5c55" stroke-width="1.8"/>
+        <text x="470" y="70" fill="#5c564c">F = AB + A′C + BC</text>
+        <text x="470" y="92" fill="#5c564c">stays 1 for the whole move</text>
+      </g>
+    </svg>
+    <figcaption>The red dip is the hazard. BC is 1 the whole time B and C are 1, so the output has a term that never lets go.</figcaption>
+  </figure>
+  <p>On the 3-variable map of AB + A′C with B = C = 1, the two pairs touch at a corner and do not share a cell. Corners are not an overlap. The quad you get by also taking the cells where B = C = 1, regardless of A, is the pair BC. Static-1 hazard-free SOP is the one where every pair of adjacent 1s sits together inside some circle.</p>
+  <p>For a cover that should hold 0, do the same on the 0-groups of a POS and add the bridging sum.</p>
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>F = A′B + AC. Which single change of A is hazardous when B = C = 1, and what term removes it?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>When B = C = 1, F = A′ + A = 1 for both values of A. Changing A in either direction hands over between A′B and AC. Consensus of A′B and AC is BC. F = A′B + AC + BC.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Mano, the hazard section at the end of the combinational chapter. The consensus identity in <a href="#boolean">chapter 2</a> is the same term: there you may delete it, here you must keep it.</div>
+</section>
+
+<section class="chapter" id="adders">
+  <p class="kicker">Chapter 6</p>
+  <h2>Adders and subtractors</h2>
+  <div class="remember"><strong>Summary.</strong> A half adder has no carry in: sum = A⊕B, carry = AB. A full adder adds three bits: sum = A⊕B⊕Cin, and the carry is the majority, AB + BCin + ACin. A full adder is two half adders and an OR. An n-bit ripple adder chains the carry. To subtract, invert every B bit and set the first carry to 1, because that is two’s complement. One control wire M does both jobs: XOR it with every B, and tie it to Cin.</div>
+
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Full adder built from two half adders, and the add or subtract control">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915" stroke-linejoin="round">
+        <rect x="70" y="30" width="70" height="40" rx="4" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="105" y="54" text-anchor="middle">HA</text>
+        <rect x="190" y="30" width="70" height="40" rx="4" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="225" y="54" text-anchor="middle">HA</text>
+        <rect x="190" y="100" width="50" height="32" rx="4" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="215" y="120" text-anchor="middle">OR</text>
+        <text x="20" y="46">A</text><text x="20" y="70">B</text><text x="150" y="100">Cin</text>
+        <path d="M36 42 H70 M36 66 H70" stroke="#1c1915" fill="none"/>
+        <path d="M140 50 H190" stroke="#1c1915" fill="none"/>
+        <path d="M170 96 H190" stroke="#1c1915" fill="none"/>
+        <path d="M105 70 V130 H190" stroke="#1c1915" fill="none"/>
+        <path d="M225 70 V100" stroke="#1c1915" fill="none"/>
+        <text x="270" y="50">sum</text>
+        <text x="250" y="122">Cout</text>
+        <rect x="400" y="36" width="56" height="36" rx="4" fill="#fff" stroke="#1c1915"/>
+        <text x="428" y="58" text-anchor="middle">XOR</text>
+        <rect x="500" y="28" width="70" height="52" rx="4" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="535" y="58" text-anchor="middle">FA</text>
+        <text x="360" y="46">Bi</text>
+        <text x="360" y="110">M</text>
+        <path d="M378 42 H400 M428 54 H500" stroke="#1c1915" fill="none"/>
+        <path d="M370 106 H430 V72 H400" stroke="#1c1915" fill="none"/>
+        <path d="M430 106 H520 V80" stroke="#1c1915" fill="none"/>
+        <text x="430" y="150">M = 0 adds. M = 1 subtracts.</text>
+        <text x="430" y="170">Cin of the least bit is M.</text>
+      </g>
+    </svg>
+    <figcaption>Left: full adder. Right: one bit of the add/subtract chain. Copy the FA four times and wire Cout of bit i into Cin of bit i+1.</figcaption>
+  </figure>
+  <p>Half subtractor: difference = A⊕B, borrow = A′B. Full subtractor: difference = A⊕B⊕Bin, borrow = A′B + A′Bin + B Bin. You rarely draw this, because the adder with M already subtracts.</p>
+  <p>Overflow on a signed add is Cin XOR Cout of the top bit. The two signs agreed and the result sign disagreed.</p>
+  <p>A 2-bit comparator, if it shows up, is three tiny maps. A is A1 A0, B is B1 B0.</p>
+  <div class="eq">E = (A1 ⊕ B1)′ (A0 ⊕ B0)′ &nbsp;&nbsp; L = A1′B1 + A1′A0′B0 + A0′B1 B0 &nbsp;&nbsp; G is L with A and B swapped.</div>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Draw a 4-bit adder-subtractor and compute 0110 minus 0011 with M = 1. What lands on the sum bits?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>M = 1 inverts B from 0011 to 1100 and adds the first carry. 0110 + 1100 + 1 = 10011. Drop the end carry. Sum bits are 0011, which is 3. Six minus three.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Before Mid notes, the adder pages, inside <a href="../resources/notes/DCHD_Before_Mid_Section_A.pdf">the Section A PDF</a>. Mano, the arithmetic section of chapter 4. The Verilog of this block is <a href="#verilog">chapter 12</a>.</div>
+</section>
+
+<section class="chapter" id="mux">
+  <p class="kicker">Chapter 7</p>
+  <h2>Decoders, encoders, multiplexers</h2>
+  <div class="remember"><strong>Summary.</strong> An n-to-2<sup>n</sup> decoder lights exactly one output, the minterm of its input, and only if enable is on. Any function is the OR of the decoder outputs whose minterms are 1. An encoder does the reverse and gets confused when two inputs are 1. A priority encoder lets the highest-numbered 1 win, and grows a valid bit so “nothing is on” is different from “input 0 is on.” A 2<sup>m</sup>-to-1 MUX selects one data wire with m address bits. A demux sends one wire out to the selected pin. A large MUX or demux is a tree: the first rank uses the low address bits, the last rank uses the high ones.</div>
+
+  <h3>1-to-2 demux, the 17 Sep page</h3>
+  <p>One input I, one control C, two outputs. The selected output copies I. The other stays 0.</p>
+  <div class="eq">Y0 = C′ I &nbsp;&nbsp; Y1 = C I</div>
+  <p>C = 0 sends I to Y0. C = 1 sends I to Y1. Each equation is one AND gate, with an inverter on C for Y0. A 1-to-4 is the same idea with two controls: each output is I ANDed with one minterm of the controls. The tree that builds a big demux out of small ones is the MUX tree below, arrows reversed. Tutorial 4 question 14 asks for a 1:32 from 1:4 blocks.</p>
+
+  <h3>16-to-1 from 4-to-1 only (W25 mid Q1)</h3>
+  <p>You are allowed one building block: a 4-to-1 MUX, two select bits. A 16-to-1 needs four select bits, S3 S2 S1 S0. Use five chips.</p>
+  <figure>
+    <svg viewBox="0 0 680 220" role="img" aria-label="Five 4-to-1 muxes making a 16-to-1">
+      <rect width="680" height="220" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <rect x="40" y="20" width="70" height="36" rx="4" fill="#e5f2ef" stroke="#0e5c55"/><text x="75" y="42" text-anchor="middle">4:1</text>
+        <rect x="40" y="66" width="70" height="36" rx="4" fill="#e5f2ef" stroke="#0e5c55"/><text x="75" y="88" text-anchor="middle">4:1</text>
+        <rect x="40" y="112" width="70" height="36" rx="4" fill="#e5f2ef" stroke="#0e5c55"/><text x="75" y="134" text-anchor="middle">4:1</text>
+        <rect x="40" y="158" width="70" height="36" rx="4" fill="#e5f2ef" stroke="#0e5c55"/><text x="75" y="180" text-anchor="middle">4:1</text>
+        <text x="40" y="210">inputs I0 to I15, four per chip</text>
+        <rect x="280" y="80" width="80" height="48" rx="4" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="320" y="108" text-anchor="middle">4:1</text>
+        <path d="M110 38 H200 V96 H280" fill="none" stroke="#1c1915"/>
+        <path d="M110 84 H280" fill="none" stroke="#1c1915"/>
+        <path d="M110 130 H200 V112 H280" fill="none" stroke="#1c1915"/>
+        <path d="M110 176 H200 V120 H280" fill="none" stroke="#1c1915"/>
+        <text x="300" y="150">select S3 S2</text>
+        <path d="M360 104 H430" stroke="#1c1915" fill="none"/>
+        <text x="440" y="108">Y</text>
+      </g>
+    </svg>
+    <figcaption>Front rank: chip k gets I4k through I4k+3. Back chip picks which front chip, using the two high select bits. 1 + 4 = 5 chips. A 1:32 demux from 1:4 demuxes is the same tree pointed the other way and needs 1 + 2 + 8 = 11, which is Tutorial 4 question 14.</figcaption>
+  </figure>
+
+  <h3>Leftover variable</h3>
+  <p>An n-variable function on a MUX that has only n−1 select bits: park n−1 variables on the select pins. Each data pin then sees the two rows that differ only in the parked variable. The pin is tied to 0, 1, the parked variable, or its complement.</p>
+  <table>
+    <tr><th>Row at D = 0</th><th>Row at D = 1</th><th>Tie the pin to</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>0</td><td>1</td><td>D</td></tr>
+    <tr><td>1</td><td>0</td><td>D′</td></tr>
+  </table>
+  <p>A don’t-care in either row lets you pick whichever of those four is a constant, if a constant is possible. Tutorial 4 question 7 is this table for Σ m(1, 3, 5, 10, 11, 13, 14) + d(0, 2) on an 8:1 with selects ABC: the pins are 1, 1, D, 0, 0, 1, D, D′.</p>
+
+  <h3>Priority encoder into a MUX</h3>
+  <p>Tutorial 4 question 11. A 16-to-4 priority encoder, I15 highest, drives the select of a 16:1 whose data pin k is 1 exactly when k is odd. The output is 1 when the winning input has an odd index. Even inputs show up only as “the inputs above me are off.” If every input is 0, the code is 0, the MUX reads a 0, and F is 0. The valid pin is not a select bit.</p>
+
+  <h3>Tracing a decoder wired into two MUXes</h3>
+  <p>22–23 mid Q3 and 23–24 mid Q1 are the same kind of drawing. Do not guess the gate at the end from memory. For each of the 8 input combinations, exactly one decoder output is 1. See which MUX that wire feeds, see whether that MUX’s select is pointing at it, and write the two MUX outputs. Then apply the final gate. The method is the answer; the Boolean expression is one line at the end. If the question says NAND only, take that expression into NAND-NAND afterwards.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A 3-to-8 decoder with inputs ABC, active-high outputs. Build an odd-parity bit P so that A, B, C, P together contain an odd number of 1s. Which outputs do you OR?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>P must be 1 when ABC already has an even number of 1s, so the total becomes odd. Even patterns are 000, 011, 101, 110, minterms 0, 3, 5, 6. P = D0 + D3 + D5 + D6. That is Tutorial 4 question 12.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="../notes/tutorial-4-solutions.md">Tutorial 4 solutions</a>, all 15 questions, especially the tree, the leftover-variable table, and the priority encoder. W25 mid, question 1, is the five-chip drawing above: <a href="../resources/pyqs/DCHD%2025.pdf">DCHD 25</a>.</div>
+</section>
+
+<section class="chapter" id="ff">
+  <p class="kicker">Chapter 8</p>
+  <h2>Latches and flip-flops</h2>
+  <div class="remember"><strong>Summary.</strong> Cross-coupled NOR is an SR latch: 10 sets, 01 resets, 00 holds, 11 is illegal. Cross-coupled NAND is the pin-opposite latch: inputs are active low, 11 holds, 00 is illegal. A gated latch listens only while enable is 1, and it is transparent: the output follows the input for the whole pulse. A flip-flop samples one edge and then ignores the input. D copies its pin. T flips when its pin is 1. JK is universal: 00 holds, 10 sets, 01 resets, 11 toggles. Master-slave is two latches in series with opposite enables, so a level-sensitive JK toggles once per pulse instead of racing for as long as the clock stays high.</div>
+
+  <h3>Which latch is which</h3>
+  <table>
+    <tr><th></th><th>Hold</th><th>Set Q = 1</th><th>Reset Q = 0</th><th>Illegal</th></tr>
+    <tr><td>NOR, inputs S R</td><td>0 0</td><td>1 0</td><td>0 1</td><td>1 1</td></tr>
+    <tr><td>NAND, inputs S′ R′</td><td>1 1</td><td>0 1</td><td>1 0</td><td>0 0</td></tr>
+  </table>
+  <p>Tutorial 6 question 3 applies X, Y = 01, then 00, then 11 to a NAND latch. Name the pins before you start: take X as S′ and Y as R′. First, 01 sets Q = 1. Second, 00 forces both outputs to 1, which is the illegal row. Third, 11 asks the latch to hold, but it is holding an illegal pair of 1s, so the two gates race and the final state is not determined. Write “unpredictable, because 00 was followed by 11.” That sentence is the mark.</p>
+
+  <h3>Edge, and why master-slave exists</h3>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Master slave block with opposite clock enables">
+      <rect width="680" height="150" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="80" y="40" width="120" height="60" rx="6" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="140" y="74" text-anchor="middle">Master</text>
+        <rect x="280" y="40" width="120" height="60" rx="6" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="340" y="74" text-anchor="middle">Slave</text>
+        <path d="M200 70 H280" stroke="#1c1915" fill="none"/>
+        <text x="20" y="74">J K</text>
+        <path d="M50 70 H80" stroke="#1c1915" fill="none"/>
+        <text x="420" y="74">Q</text>
+        <path d="M400 70 H450" stroke="#1c1915" fill="none"/>
+        <text x="110" y="130">enabled while CLK = 1</text>
+        <text x="300" y="130">enabled while CLK = 0</text>
+        <path d="M140 100 V118" stroke="#0e5c55" fill="none"/>
+        <path d="M340 118 V100" stroke="#8a6818" fill="none"/>
+      </g>
+    </svg>
+    <figcaption>While the clock is high the master listens and the slave is shut, so Q stays still. When the clock falls, the master shuts and the slave copies. One change of Q per pulse. A level-triggered JK with J = K = 1 would have toggled on every gate delay for the whole high time. The 9 Oct notes call that blur the race-around condition, and draw this pair as the cure: master on CLK, slave on the inverted clock.</figcaption>
+  </figure>
+  <p>Positive edge: a triangle on the clock pin. Negative edge: a triangle and a bubble. The characteristic equations, which you use when you are reading a circuit:</p>
+  <div class="eq">D: Q⁺ = D &nbsp;&nbsp; T: Q⁺ = T ⊕ Q &nbsp;&nbsp; JK: Q⁺ = J Q′ + K′ Q &nbsp;&nbsp; SR: Q⁺ = S + R′ Q, and only while SR = 0</div>
+  <p>The excitation table is the same information backwards. This is the table every counter and every state machine turns into K-maps. X means you may use either 0 or 1.</p>
+  <table>
+    <tr><th>Q → Q⁺</th><th>SR</th><th>JK</th><th>T</th><th>D</th></tr>
+    <tr><td>0 → 0</td><td class="center">0 X</td><td class="center">0 X</td><td class="center">0</td><td class="center">0</td></tr>
+    <tr><td>0 → 1</td><td class="center">1 0</td><td class="center">1 X</td><td class="center">1</td><td class="center">1</td></tr>
+    <tr><td>1 → 0</td><td class="center">0 1</td><td class="center">X 1</td><td class="center">1</td><td class="center">0</td></tr>
+    <tr><td>1 → 1</td><td class="center">X 0</td><td class="center">X 0</td><td class="center">0</td><td class="center">1</td></tr>
+  </table>
+  <p>Reading down the JK column is worth memorising as a sentence. To stay 0, J must be 0. To become 1, J must be 1. To become 0, K must be 1. To stay 1, K must be 0. The other pin is free.</p>
+  <p>Tutorial 6 question 5: build a JK from a D, a 2-to-1 MUX, and an inverter. D has to equal the JK next state, J Q′ + K′ Q. A 2-to-1 MUX with select Q implements that: when Q = 0 the D pin gets J, when Q = 1 the D pin gets K′. One inverter makes K′.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A JK flip-flop is cleared, then J = K = 1 for six clocks. What is Q after each clock? Use the drill page if you want to press one clock at a time.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>J = K = 1 toggles. From 0 the sequence is 1, 0, 1, 0, 1, 0. Six pulses, back at 0. If it had been a master-slave and the clock was a clean pulse, you still get one toggle per pulse, not a blur of toggles inside the pulse.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> <a href="dchd-interactive.html">Flip-flop drill</a>. Tutorial 6 questions 1–8 are all this chapter: <a href="../resources/20261017T153739Z_89d6b9fc_Tutorial%206%20DCHD%20(1).pdf">the sheet</a>. Mano chapter 5.</div>
+</section>
+
+<section class="chapter" id="shift">
+  <p class="kicker">Chapter 9</p>
+  <h2>Registers and shift registers</h2>
+  <div class="remember"><strong>Summary.</strong> A buffer (parallel) register is a row of D flip-flops sharing one clock. Every bit loads together, and every bit is available on its own Q. A shift register connects Q of one stage to D of the next. The four names say the shape of the door: serial-in serial-out, serial-in parallel-out, parallel-in serial-out, parallel-in parallel-out. A universal shift register has a mode pair for hold, shift left, shift right, and parallel load. Right shift inserts the new bit at the left end if the bits move toward lower indices.</div>
+
+  <figure>
+    <svg viewBox="0 0 680 120" role="img" aria-label="Four bit right shift register">
+      <rect width="680" height="120" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="14" fill="#1c1915">
+        <rect x="90" y="36" width="70" height="44" rx="5" fill="#e5f2ef" stroke="#0e5c55"/><text x="125" y="62" text-anchor="middle">Q3</text>
+        <rect x="220" y="36" width="70" height="44" rx="5" fill="#e5f2ef" stroke="#0e5c55"/><text x="255" y="62" text-anchor="middle">Q2</text>
+        <rect x="350" y="36" width="70" height="44" rx="5" fill="#e5f2ef" stroke="#0e5c55"/><text x="385" y="62" text-anchor="middle">Q1</text>
+        <rect x="480" y="36" width="70" height="44" rx="5" fill="#e5f2ef" stroke="#0e5c55"/><text x="515" y="62" text-anchor="middle">Q0</text>
+        <path d="M20 58 H90" stroke="#1c1915" fill="none"/>
+        <path d="M160 58 H220" stroke="#1c1915" fill="none"/>
+        <path d="M290 58 H350" stroke="#1c1915" fill="none"/>
+        <path d="M420 58 H480" stroke="#1c1915" fill="none"/>
+        <path d="M550 58 H640" stroke="#1c1915" fill="none"/>
+        <text x="24" y="48">SI</text>
+        <text x="600" y="48">SO</text>
+        <text x="230" y="108">one clock, all four. Arrows are the only wiring of a SISO right shift.</text>
+      </g>
+    </svg>
+    <figcaption>SIPO reads Q3 Q2 Q1 Q0 after the shifts, instead of waiting for the bits to fall out of SO. PISO loads all four on a load pulse, then shifts. PIPO is the buffer: load, and read, with no shift at all.</figcaption>
+  </figure>
+
+  <h3>PISO, the two stages in the 15 Oct notes</h3>
+  <p>A parallel-in serial-out register does not shift on the load clock. A 2-to-1 MUX sits in front of every D. Load/shift = 1 selects the parallel pins D0 D1 D2 D3. Load/shift = 0 selects the neighbour, so the word walks toward the serial output and the vacated end fills with 0. Clear first, or the old word mixes with the new one.</p>
+  <table>
+    <tr><th>Load/shift</th><th>Clock</th><th>Q0 Q1 Q2 Q3</th></tr>
+    <tr><td>clear</td><td class="center">0</td><td class="center">0 0 0 0</td></tr>
+    <tr><td>1, load</td><td class="center">1</td><td class="center">1 1 0 1</td></tr>
+    <tr><td>0, shift</td><td class="center">2</td><td class="center">0 1 1 0</td></tr>
+    <tr><td>0</td><td class="center">3</td><td class="center">0 0 1 1</td></tr>
+    <tr><td>0</td><td class="center">4</td><td class="center">0 0 0 1</td></tr>
+    <tr><td>0</td><td class="center">5</td><td class="center">0 0 0 0</td></tr>
+  </table>
+  <p>The loaded word was 1101. Each shift clock moves it one place toward Q3, which is the serial output, and a 0 enters at Q0. The same table with symbols D0 D1 D2 D3 in place of 1101 is the one drawn in the notes.</p>
+
+  <h3>Worked: Tutorial 7 question 1</h3>
+  <p>A 4-bit register holds 0110. It is shifted right six times. The serial input, first bit first, is 1011100. Six shifts use the first six of those bits. New bit enters Q3.</p>
+  <table>
+    <tr><th>After shift</th><th>Bit that entered</th><th>Q3 Q2 Q1 Q0</th></tr>
+    <tr><td>start</td><td></td><td class="center">0 1 1 0</td></tr>
+    <tr><td>1</td><td>1</td><td class="center">1 0 1 1</td></tr>
+    <tr><td>2</td><td>0</td><td class="center">0 1 0 1</td></tr>
+    <tr><td>3</td><td>1</td><td class="center">1 0 1 0</td></tr>
+    <tr><td>4</td><td>1</td><td class="center">1 1 0 1</td></tr>
+    <tr><td>5</td><td>1</td><td class="center">1 1 1 0</td></tr>
+    <tr><td>6</td><td>0</td><td class="center">0 1 1 1</td></tr>
+  </table>
+  <p>22–23 mid Q4 is the same exercise with a drawing. Three D flip-flops, right shift, input stream 0110 with the first bit called the MSB. Assume the register starts cleared unless the figure shows otherwise, and make a column per clock: time, the bit entering, Q2, Q1, Q0. “Explain the waveform” means one sentence: each rising edge drops the new bit into Q2 and the old Q2 into Q1, Q1 into Q0, and Q0 is lost.</p>
+
+  <h3>Serial two’s complement</h3>
+  <p>Tutorial 7 question 3. Shift the word out LSB first. Copy bits into the other end until, and including, the first 1. Invert every bit after that. One flip-flop remembers whether the first 1 has already been seen. Before it, the output bit equals the input bit and the flip-flop stays 0. On the first 1, the output is still 1 and the flip-flop sets. After that, the output is the inverse. That is the copy-through-the-first-1 rule, done one bit per clock.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>A universal 4-bit shift register has modes hold, shift left, shift right, parallel load. How many control bits do you need, and what is D of flip-flop i in the shift-right mode?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>Four modes need two control bits. In shift-right mode, Di = Q of the stage on its left, and the leftmost D is the serial input. Parallel-load mode sets Di to the load pin Pi. Hold sets Di = Qi. A 4-to-1 MUX in front of each D, steered by the two mode bits, is the whole circuit. Tutorial 8 question 11 asks this in VHDL; the wiring is the same in Verilog.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Tutorial 7 questions 1–3: <a href="../resources/20261025T161239Z_d9eb87ab_Tutorial%207%20DCHD%20(1).pdf">the sheet</a>. Mano chapter 6, the register sections, in <a href="../resources/books/Mano_Ciletti_Digital_Design_5e.pdf">Mano and Ciletti</a>.</div>
+</section>
+
+<section class="chapter" id="counters">
+  <p class="kicker">Chapter 10</p>
+  <h2>Counters</h2>
+  <div class="remember"><strong>Summary.</strong> A binary ripple counter wires Q (or Q′) of each flip-flop to the clock of the next. They do not share a clock, so the carries ripple and the outputs are briefly wrong. A synchronous counter gives every flip-flop the same clock. The toggle decision is a logic function of the present state: T = 1 when that bit must change. Design steps: list present state and the required next state, fill T or JK or D from the excitation table, K-map each input, draw the gates, then step every unused state. If the question is silent, unused states are don’t-cares. If it names where they must go, those next states are required. A counter that can sit forever in an unused state is locked. One that falls back into the cycle is lock-free.</div>
+
+  <figure>
+    <svg viewBox="0 0 680 140" role="img" aria-label="Ripple counter against a synchronous counter">
+      <rect width="680" height="140" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <text x="20" y="22" fill="#0e5c55">Ripple, negative edge</text>
+        <rect x="20" y="40" width="50" height="36" rx="3" fill="#e5f2ef" stroke="#0e5c55"/><text x="45" y="62" text-anchor="middle">T=1</text>
+        <rect x="110" y="40" width="50" height="36" rx="3" fill="#e5f2ef" stroke="#0e5c55"/><text x="135" y="62" text-anchor="middle">T=1</text>
+        <rect x="200" y="40" width="50" height="36" rx="3" fill="#e5f2ef" stroke="#0e5c55"/><text x="225" y="62" text-anchor="middle">T=1</text>
+        <path d="M70 70 H110 M160 70 H200" stroke="#1c1915" fill="none"/>
+        <text x="20" y="100">CLK only into the first. Q chains to the next clock.</text>
+        <text x="360" y="22" fill="#8a6818">Synchronous</text>
+        <rect x="360" y="40" width="50" height="36" rx="3" fill="#f8f1d8" stroke="#8a6818"/>
+        <rect x="440" y="40" width="50" height="36" rx="3" fill="#f8f1d8" stroke="#8a6818"/>
+        <rect x="520" y="40" width="50" height="36" rx="3" fill="#f8f1d8" stroke="#8a6818"/>
+        <path d="M350 110 H590" stroke="#8a6818" fill="none"/>
+        <path d="M385 110 V76 M465 110 V76 M545 110 V76" stroke="#8a6818" fill="none"/>
+        <text x="360" y="128">one clock. T inputs do the thinking.</text>
+      </g>
+    </svg>
+    <figcaption>Up-counting ripple on a negative-edge T flip-flop takes Q into the next clock. The same flip-flops triggered on the rising edge need Q′ as the next clock, or they count down. That is Tutorial 7 question 4: draw both.</figcaption>
+  </figure>
+
+  <h3>Worked: MOD-6 from the 9 Oct notes, illegal states go home</h3>
+  <p>Six states, so three negative-edge T flip-flops. The cycle is 0, 1, 2, 3, 4, 5, and back to 0. States 6 and 7 are illegal, and the notes say they must return to 0. Those two rows are required, not X.</p>
+  <table>
+    <tr><th>Now</th><th>Next</th><th>T2 T1 T0</th></tr>
+    <tr><td>000</td><td>001</td><td class="center">0 0 1</td></tr>
+    <tr><td>001</td><td>010</td><td class="center">0 1 1</td></tr>
+    <tr><td>010</td><td>011</td><td class="center">0 0 1</td></tr>
+    <tr><td>011</td><td>100</td><td class="center">1 1 1</td></tr>
+    <tr><td>100</td><td>101</td><td class="center">0 0 1</td></tr>
+    <tr><td>101</td><td>000</td><td class="center">1 0 1</td></tr>
+    <tr><td>110</td><td>000</td><td class="center">1 1 0</td></tr>
+    <tr><td>111</td><td>000</td><td class="center">1 1 1</td></tr>
+  </table>
+  <div class="eq">T2 = Q1 Q0 + Q2 Q1 + Q2 Q0 &nbsp;&nbsp; T1 = Q2′ Q0 + Q2 Q1 &nbsp;&nbsp; T0 = Q2′ + Q1′ + Q0</div>
+  <p>Check the two rows that matter. From 110, T is 110, so Q2 and Q1 flip and the next state is 000. From 111, T is 111, every bit flips, and the next state is 000. The edge only says which clock drawing to use. The T equations are the same for a rising edge.</p>
+
+  <h3>Worked: the sequence 0, 1, 3, 7, 6, 4, and the lock</h3>
+  <p>Tutorial 7 question 8. Three bits ABC, T flip-flops. States 010 and 101 are the ones the cycle never uses.</p>
+  <table>
+    <tr><th>Now</th><th>Next</th><th>TA TB TC</th></tr>
+    <tr><td>000</td><td>001</td><td class="center">0 0 1</td></tr>
+    <tr><td>001</td><td>011</td><td class="center">0 1 0</td></tr>
+    <tr><td>011</td><td>111</td><td class="center">1 0 0</td></tr>
+    <tr><td>111</td><td>110</td><td class="center">0 0 1</td></tr>
+    <tr><td>110</td><td>100</td><td class="center">0 1 0</td></tr>
+    <tr><td>100</td><td>000</td><td class="center">1 0 0</td></tr>
+  </table>
+  <p>If you refuse the don’t-cares and implement only those 1s, one correct set of equations is TA = A′BC + AB′C′, TB = A′B′C + ABC′, TC = A′B′C′ + ABC. Step the unused states. Both have T = 0 on every flip-flop, so 010 stays 010 and 101 stays 101. The counter locks. The algebra covered every required 1 and it is still a bad counter.</p>
+  <p>The repair is to choose a next state inside the cycle and put those rows in the table as ordinary rows, not X. Send 010 to 011 and 101 to 111. Then:</p>
+  <div class="eq">TA = A′BC + AB′C′ &nbsp;&nbsp; TB = B′C + ABC′ &nbsp;&nbsp; TC = A′C′ + ABC</div>
+  <p>Check 010: TA = 0, TB = 0, TC = 1, so C flips and the next state is 011, which is in the cycle. Check 101: TA = 0, TB = 1, TC = 0, so B flips and the next state is 111, also in the cycle.</p>
+  <p>Using the don’t-cares freely can also self-heal. TA = A⊕B, TB = B⊕C, TC = (A⊕C)′ sends 010 to 101 and 101 to 011. That one is lock-free. A different legal use of the same X’s is not. So the last step is never optional: write the two unused present states, compute the next state from your equations, and say “returns” or “locks.”</p>
+  <p>23–24 endsem Q3 tells you the repair in advance. Whatever the drawn cycle is, every odd unused state must go to 6 and every even unused state must go to 11. Those are filled rows, not X’s. Then T maps, then the circuit. The procedure above is the whole question. The 22–23 mid Q5 is the checking half only: copy the figure’s wires into an 8-row next-state table and see whether any state points at itself or at a private loop.</p>
+  <p>How many flip-flops toggle, Tutorial 7 question 6. In a binary ripple counter the bits that change are a trailing run of 1s, plus the 0 that ends the run. After 1001100111 the last three bits are 1 and the next is 0, so four flip-flops complement. After 0000001111, five complement. After 1111000111, four complement.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Synchronous binary up counter, 2 bits, T flip-flops, count 00, 01, 10, 11. Find TA and TB.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>B toggles every clock, so TB = 1. A toggles when B is 1: from 01 to 10, and from 11 to 00. TA = B. That is the synchronous “AND the lower bits” rule, cut off at two bits.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Tutorial 7 from question 4 onward. Mano chapter 6. For the exact 23–24 drawing, open <a href="../resources/pyqs/DCHD%2023-24.pdf">DCHD 23–24</a> endsem Q3 and fill the table beside the figure. Do not study the figure from memory. The arrows are the question.</div>
+</section>
+
+<section class="chapter" id="fsm">
+  <p class="kicker">Chapter 11</p>
+  <h2>Sequence detectors</h2>
+  <div class="remember"><strong>Summary.</strong> Give the machine one state for each prefix of the pattern it has seen so far. From each state, one arrow per input bit, landing on the longest prefix that is also a suffix of what has just arrived. Moore hangs the output on the state, so the 1 appears on the clock after you enter the “found it” state. Mealy hangs the output on the arrow, so the 1 appears on the same clock that eats the last bit. Overlapping: after a hit, stay with whatever suffix of the pattern is sitting in the input. Non-overlapping: after a hit, go back to the empty state. D flip-flops are the easy case, because D equals the next-state bit. JK or T means the excitation table from chapter 8, then a K-map per pin.</div>
+
+  <h3>Worked: 1010, overlapping, Mealy, D flip-flops</h3>
+  <p>This is 23–24 endsem Q2, with the output high on the detecting step and low otherwise. States remember the matched length. Encoding is chosen so the main path changes one bit at a time: S0 = 00, S1 = 01 (saw 1), S2 = 11 (saw 10), S3 = 10 (saw 101). A is the first bit.</p>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Mealy state diagram for overlapping 1010">
+      <rect width="680" height="200" fill="#fffdf8"/>
+      <g font-family="Palatino, Georgia, serif" font-size="13" fill="#1c1915">
+        <circle cx="80" cy="100" r="28" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="80" y="104" text-anchor="middle">S0</text>
+        <circle cx="230" cy="100" r="28" fill="#e5f2ef" stroke="#0e5c55"/>
+        <text x="230" y="104" text-anchor="middle">S1</text>
+        <circle cx="400" cy="100" r="28" fill="#f8f1d8" stroke="#8a6818"/>
+        <text x="400" y="104" text-anchor="middle">S2</text>
+        <circle cx="560" cy="100" r="28" fill="#f8ebe3" stroke="#8f3d22"/>
+        <text x="560" y="104" text-anchor="middle">S3</text>
+        <path d="M108 100 H202" stroke="#1c1915" fill="none"/>
+        <path d="M258 100 H372" stroke="#1c1915" fill="none"/>
+        <path d="M428 100 H532" stroke="#1c1915" fill="none"/>
+        <text x="150" y="92">1 / 0</text>
+        <text x="300" y="92">0 / 0</text>
+        <text x="470" y="92">1 / 0</text>
+        <path d="M560 72 C560 20, 400 20, 400 72" fill="none" stroke="#8f3d22"/>
+        <text x="470" y="28">0 / 1  back to S2</text>
+        <path d="M230 72 C230 30, 80 30, 80 72" fill="none" stroke="#5c564c"/>
+        <text x="120" y="48" fill="#5c564c">0 / 0 from S0 stays, drawn as a habit</text>
+      </g>
+    </svg>
+    <figcaption>The detecting arrow is S3 on input 0. It outputs 1 and returns to S2, because 1010 ends in 10, which is exactly S2’s prefix. A non-overlapping machine would return to S0 on that same arrow.</figcaption>
+  </figure>
+  <p>The arrows that the picture does not shout:</p>
+  <ul>
+    <li>S0 on 0 stays S0, output 0. S0 on 1 goes to S1, output 0.</li>
+    <li>S1 on 1 stays S1, because the input still ends in a single 1. S1 on 0 goes to S2.</li>
+    <li>S2 on 0 goes to S0, output 0. The bits were 100, which ends in 0.</li>
+    <li>S2 on 1 goes to S3. S3 on 1 goes to S1, output 0. The bits were 1011, which ends in 1.</li>
+    <li>S3 on 0 goes to S2, output 1.</li>
+  </ul>
+  <table>
+    <tr><th>AB</th><th>x</th><th>A⁺ B⁺</th><th>z</th></tr>
+    <tr><td>00</td><td class="center">0</td><td class="center">00</td><td class="center">0</td></tr>
+    <tr><td>00</td><td class="center">1</td><td class="center">01</td><td class="center">0</td></tr>
+    <tr><td>01</td><td class="center">0</td><td class="center">11</td><td class="center">0</td></tr>
+    <tr><td>01</td><td class="center">1</td><td class="center">01</td><td class="center">0</td></tr>
+    <tr><td>11</td><td class="center">0</td><td class="center">00</td><td class="center">0</td></tr>
+    <tr><td>11</td><td class="center">1</td><td class="center">10</td><td class="center">0</td></tr>
+    <tr><td>10</td><td class="center">0</td><td class="center">11</td><td class="center">1</td></tr>
+    <tr><td>10</td><td class="center">1</td><td class="center">01</td><td class="center">0</td></tr>
+  </table>
+  <p>For D flip-flops the input is the next state. K-map those two columns and the output:</p>
+  <div class="eq">DA = A′B x′ + AB x + AB′ x′ &nbsp;&nbsp; DB = (A ⊕ B) + A′ x &nbsp;&nbsp; z = A B′ x′</div>
+  <p>Draw two D flip-flops, the combinational cloud in front of DA, DB and z, and the clock into both. Reset is asynchronous to S0 if they ask; tie it to the clear pins.</p>
+  <p>1101, non-overlapping, is the other paper’s detector (22–23 endsem Q2). Prefixes: empty, 1, 11, 110. The detecting input is a final 1, and because it must not overlap you return to empty rather than to “saw 1.” From “saw 11,” another 1 stays there, because the string still ends in 11. Same five design steps. Only the arrows change.</p>
+
+  <h3>When two states are the same state</h3>
+  <p>Tutorial 6 question 9 asks you to merge states. Two states are equivalent when, for every input, they produce the same output and their next states are equivalent. First split by the output pattern. Then split a block if two of its states, on the same input, leave for different blocks. What remains can be drawn as one state per block.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>In the 1010 machine, the input is 101010, starting from S0. On which clocks is z = 1, and why does the second detection happen one bit earlier than a cold start would suggest?</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+    <p>S0 -1→ S1 -0→ S2 -1→ S3 -0→ S2 with z = 1. From S2, which already means “saw 10,” the next 1 goes to S3 and the next 0 detects again. Outputs: 0, 0, 0, 1, 0, 1. The second 1010 reuses the trailing 10 of the first. A non-overlapping design would have returned to S0 on the first hit and would need four fresh bits.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Mano chapter 5, the design procedure, in <a href="../resources/books/Morris_Mano_Digital_Design.pdf">Morris Mano</a>. State equivalence is the Kohavi half: <a href="../resources/books/Kohavi_Jha_Switching_and_Finite_Automata.pdf">Kohavi and Jha</a>. The question to redo under a timer is endsem Q2 in <a href="../resources/pyqs/DCHD%2023-24.pdf">DCHD 23–24</a>.</div>
+</section>
+
+<section class="chapter" id="verilog">
+  <p class="kicker">Chapter 12</p>
+  <h2>Verilog, and the VHDL you already wrote</h2>
+  <div class="remember"><strong>Summary.</strong> A module has inputs, outputs, and wires. Continuous assign describes a gate: the left side updates whenever the right side changes. always @(*) is combinational behaviour, for case and if. always @(posedge clk) is a flip-flop, and the assignments inside it are non-blocking, written &lt;=. Blocking = is for the testbench and for combinational locals you truly want in order. A structural description names gates or smaller modules and wires them. The 2023–24 endsem asked exactly three programs: a 4-to-1 MUX in behavioural and in gates, one dataflow function, and an 8-bit adder built by placing full adders.</div>
+
+  <h3>What the November notes actually wrote</h3>
+  <p>A wire is driven all the time and cannot remember. A reg can hold a value. Inside a clocked always, the lecture stored the count in a reg. The four values a single bit may take are 0, 1, x, and z. integer, real, and time are the other register kinds; you will not need them on this paper.</p>
+  <p>The gate page is one module, three continuous assignments, and a comment that the last line is a NAND of the two intermediate wires:</p>
+<pre>module digckt (a, b, c, d, f);
+  input a, b, c, d;
+  output f;
+  wire t1, t2;
+  assign t1 = a &amp; b;
+  assign t2 = ~(c | d);
+  assign f  = ~(t1 &amp; t2);
+endmodule</pre>
+  <p>The counter page resets on the clock. rst is sampled when clk rises, so this reset is synchronous. The notebook writes the update with =. Hand in the same module with &lt;=, so the right-hand side is the count from before the clock.</p>
+<pre>module SimpleCounter (clk, count, rst);
+  input clk, rst;
+  output [31:0] count;
+  reg [31:0] count;
+  always @(posedge clk) begin
+    if (rst)
+      count &lt;= 32'b0;
+    else
+      count &lt;= count + 1;
+  end
+endmodule</pre>
+  <p>The next page makes the reset asynchronous. The sensitivity list has to mention the reset edge, or a reset that arrives between clocks is ignored:</p>
+<pre>always @(posedge clk or negedge rst) begin
+  if (!rst)
+    count &lt;= 32'b0;
+  else
+    count &lt;= count + 1;
+end</pre>
+  <p>Active-low reset is the bubble on the pin: the body tests !rst. Active-high reset tests rst, and the sensitivity edge is posedge rst. The 2023–24 programs below are the ones to be able to write cold. This counter is the one the notebook drilled.</p>
+
+  <h3>4-to-1 MUX, both ways (endsem Q4a)</h3>
+<pre>module mux4b (
+  input  [3:0] I,
+  input  [1:0] S,
+  output reg   Y
+);
+  always @(*) begin
+    case (S)
+      2'b00: Y = I[0];
+      2'b01: Y = I[1];
+      2'b10: Y = I[2];
+      2'b11: Y = I[3];
+    endcase
+  end
+endmodule
+
+module mux4g (
+  input  I0, I1, I2, I3,
+  input  S1, S0,
+  output Y
+);
+  wire nS1, nS0, a, b, c, d;
+  not (nS1, S1);
+  not (nS0, S0);
+  and (a, nS1, nS0, I0);
+  and (b, nS1, S0,  I1);
+  and (c, S1,  nS0, I2);
+  and (d, S1,  S0,  I3);
+  or  (Y, a, b, c, d);
+endmodule</pre>
+  <p>Behavioural uses reg and a case, because the assignment happens inside always. Gate level uses wire and primitive names. Do not mix a reg with a gate primitive on the same output.</p>
+
+  <h3>Dataflow (endsem Q4b)</h3>
+  <p>F(P, Q, R, S) = Σ m(0, 2, 4, 6, 7, 8, 10, 12, 13, 15). Dataflow means assign, not a process. Either the minterm sum or a minimum cover is honest. One minimum cover:</p>
+<pre>module fblock (
+  input P, Q, R, S,
+  output F
+);
+  assign F = (~R &amp; ~S) | (~Q &amp; ~S) | (~P &amp; Q &amp; R) | (P &amp; Q &amp; S);
+endmodule</pre>
+  <p>The other cover, equally short, is (~Q &amp; ~S) | (Q &amp; R &amp; S) | (~P &amp; ~S) | (P &amp; Q &amp; ~R). Pick one and move on.</p>
+
+  <h3>8-bit adder from a gate-level full adder (endsem Q5)</h3>
+<pre>module full_adder (
+  input a, b, cin,
+  output sum, cout
+);
+  wire axb, c1, c2;
+  xor (axb, a, b);
+  xor (sum, axb, cin);
+  and (c1, a, b);
+  and (c2, axb, cin);
+  or  (cout, c1, c2);
+endmodule
+
+module adder8 (
+  input  [7:0] A, B,
+  output [7:0] S,
+  output Cout
+);
+  wire [7:0] c;
+  full_adder fa0 (A[0], B[0], 1'b0, S[0], c[0]);
+  full_adder fa1 (A[1], B[1], c[0], S[1], c[1]);
+  full_adder fa2 (A[2], B[2], c[1], S[2], c[2]);
+  full_adder fa3 (A[3], B[3], c[2], S[3], c[3]);
+  full_adder fa4 (A[4], B[4], c[3], S[4], c[4]);
+  full_adder fa5 (A[5], B[5], c[4], S[5], c[5]);
+  full_adder fa6 (A[6], B[6], c[5], S[6], c[6]);
+  full_adder fa7 (A[7], B[7], c[6], S[7], c[7]);
+  assign Cout = c[7];
+endmodule</pre>
+  <p>Writing the eight lines is slower than a generate loop and it is what you can finish without wondering about syntax. Cin of fa0 is 0 for a plain add. For the add/subtract of chapter 6, that pin is M, and each B bit is XORed with M before it enters.</p>
+
+  <h3>The VHDL crib, because Tutorial 8 is VHDL</h3>
+  <p>Same three styles, different punctuation. entity declares the pins. architecture holds the body. Concurrent assignments use &lt;=. A process with a clock in its sensitivity list is the flip-flop. case lives inside a process. A structural full adder from two half adders is component declarations and a port map.</p>
+<pre>library ieee;
+use ieee.std_logic_1164.all;
+
+entity mux4 is
+  port (I : in std_logic_vector(3 downto 0);
+        S : in std_logic_vector(1 downto 0);
+        Y : out std_logic);
+end mux4;
+
+architecture beh of mux4 is
+begin
+  process (I, S)
+  begin
+    case S is
+      when "00"   =&gt; Y &lt;= I(0);
+      when "01"   =&gt; Y &lt;= I(1);
+      when "10"   =&gt; Y &lt;= I(2);
+      when others =&gt; Y &lt;= I(3);
+    end case;
+  end process;
+end beh;</pre>
+  <p>If the paper says Verilog, write Verilog. If a viva or a leftover tutorial question says VHDL, this is the translation: module becomes entity plus architecture, assign becomes a concurrent &lt;=, always @(posedge clk) becomes process(clk), reg becomes a signal.</p>
+
+  <div class="try">
+    <h3>Your turn</h3>
+    <p>Write the dataflow line for a half adder, sum and carry, and say why sum is a wire here and was a reg in the behavioural MUX.</p>
+  </div>
+  <div class="sol">
+    <h3>Solution</h3>
+<pre>assign sum   = a ^ b;
+assign carry = a &amp; b;</pre>
+    <p>assign drives a wire. The behavioural MUX assigned Y from inside always, and that form of assignment needs a reg. The hardware is combinational either way. reg is a Verilog rule about who is allowed to write the name, not a request for a flip-flop. The flip-flop appears only when the always waits on a clock edge.</p>
+  </div>
+  <div class="where"><strong>Read next.</strong> Tutorial 8, and translate one of its VHDL answers into the Verilog above so the two languages occupy one mental shelf: <a href="../resources/20261101T141023Z_e18e326a_Tutorial%208%20DCHD.pdf">Tutorial 8</a>. Mano and Ciletti sprinkle legal Verilog beside each block in <a href="../resources/books/Mano_Ciletti_Digital_Design_5e.pdf">the 5th edition</a>. Endsem Q4 and Q5 are the programs to hand-write once from a blank page.</div>
+</section>
+
+<section class="chapter" id="papers">
+  <p class="kicker">Past papers, mapped</p>
+  <h2>What to open, and what to skip</h2>
+  <table>
+    <tr><th>Paper</th><th>Use it for</th><th>Leave it</th></tr>
+    <tr><td><a href="../resources/pyqs/DCHD%2023-24.pdf">23–24 endsem</a>, 50 marks, 3 h</td><td>The dress rehearsal. QM, overlapping 1010, T counter with named illegal states, three Verilog programs.</td><td>Nothing on that page. It is the paper.</td></tr>
+    <tr><td><a href="../resources/pyqs/DCHD%2023-24.pdf">23–24 mid</a></td><td>Decoder-plus-MUX trace in NAND, a 5-variable QM, the code-converter box.</td><td></td></tr>
+    <tr><td><a href="../resources/pyqs/DCHD%2025.pdf">W25 mid</a>, this year’s</td><td>16:1 from 4:1 only. Four functions whose outputs become select lines. Code converter again, this time binary to Gray, BCD, and excess-3.</td><td></td></tr>
+    <tr><td><a href="../resources/pyqs/MS-S24-ECL207.pdf">S24 mid, ECL207</a>, EEE, 25 marks</td><td>A 5-variable Quine–McCluskey with don’t-cares, the same shape as the endsem. Then a word problem into SOP, binary-to-octal into a squarer, the 4-bit adder-subtractor, segment e of a 7-segment decoder, a 3-bit odd-parity generator.</td><td>It is a midsem, so there is no sequential question. The QM is still worth doing.</td></tr>
+    <tr><td><a href="../resources/pyqs/MS-S25-ECL207.pdf">S25 mid, ECL207</a>, EEE, 30 marks</td><td>Two’s complement subtractions, BCD addition of 609 and 516, hex conversion, an excess-3 to BCD decoder that uses the unused codes as don’t-cares. NAND-only and NOR-only for one function. An 8:1 MUX with the two low bits as the leftover variables. A priority combinational circuit for the rock-paper-scissors LEDs.</td><td>No flip-flops on this paper either.</td></tr>
+    <tr><td><a href="../resources/pyqs/DCHD%2022-23.pdf">22–23 mid</a></td><td>Conversions, the NAND locker, a shift-register waveform, “is this counter locked?”</td><td></td></tr>
+    <tr><td>22–23 endsem, same PDF, page 2</td><td>Question 2 only: non-overlapping 1101.</td><td>Every 8085 question. Different course.</td></tr>
+  </table>
+  <h3>W25 mid, question 2, the part that is a truth table</h3>
+  <p>Four functions of ABCD become the select of the 16:1 you just built. With the don’t-cares on Y0 taken the cheap way, Y0 = B′ + (C⊙D). The other three minimum covers are longer; the marks are the table, not the algebra. For each ABCD, write Y3 Y2 Y1 Y0, then the output of the big MUX is whichever data input that number points at.</p>
+  <table>
+    <tr><th>ABCD</th><th>Y3 Y2 Y1 Y0</th><th>ABCD</th><th>Y3 Y2 Y1 Y0</th></tr>
+    <tr><td>0000</td><td>1 0 0 1</td><td>1000</td><td>1 1 1 1</td></tr>
+    <tr><td>0001</td><td>1 1 1 1</td><td>1001</td><td>1 1 1 1</td></tr>
+    <tr><td>0010</td><td>0 0 0 d</td><td>1010</td><td>1 1 0 1</td></tr>
+    <tr><td>0011</td><td>1 1 1 1</td><td>1011</td><td>0 1 1 1</td></tr>
+    <tr><td>0100</td><td>1 1 1 1</td><td>1100</td><td>0 1 1 1</td></tr>
+    <tr><td>0101</td><td>1 1 1 0</td><td>1101</td><td>0 0 0 0</td></tr>
+    <tr><td>0110</td><td>1 1 1 d</td><td>1110</td><td>0 1 1 0</td></tr>
+    <tr><td>0111</td><td>1 0 0 1</td><td>1111</td><td>1 0 0 1</td></tr>
+  </table>
+  <p>Say which value you pick for each d, because it changes which input the MUX selects. With Y0 = B′ + (C⊙D), the don’t-care at 0010 becomes 1 and the don’t-care at 0110 becomes 0.</p>
+  <p>One minimum each, if you still have time after the table: Y3 = B′C′ + BCD + A′D + AB′D′ + A′B. Y2 = B′D + A′BC′ + AB′ + BD′. Y1 = B′D + A′BC′ + AC′D′ + BD′.</p>
+
+  <h3>A two-evening order</h3>
+  <ol>
+    <li>Chapters 1–4 with the pen, then 23–24 endsem Q1 from a blank sheet.</li>
+    <li>Chapters 6–7, then W25 Q1 drawn from memory, five boxes and the select labels.</li>
+    <li>Chapters 8–10, then the lock check on a counter you designed, not on one you read.</li>
+    <li>Chapter 11, the 1010 table, closed book.</li>
+    <li>Chapter 12, the three programs, handwritten. Then one of them rewritten in VHDL so Tutorial 8 does not feel like a different subject.</li>
+  </ol>
+  <div class="where"><strong>Also in the vault.</strong> <a href="../notes/midsem-formulas.md">One-page formulas</a>, <a href="../notes/crash-course.md">the midsem crash course</a>, <a href="../notes/midsem-map.md">what each old question was testing</a>, <a href="../DCHD.md">the course hub</a>. Class notes before the mid: <a href="../resources/notes/DCHD_Before_Mid_Section_A.pdf">Section A, 77 pages</a>. After the mid, from the section folder: <a href="../resources/notes/drive-sec-b/DCHD_AFTER_MID_merged.pdf">the 60-page notebook</a> (demux on 17 Sep through the Verilog counter), <a href="../resources/notes/drive-sec-b/Counters.pdf">the counter pages</a>, and <a href="../resources/notes/drive-sec-b/dchd-till-15oct-aftermids.pdf">the copy through 15 Oct</a>. Books: <a href="../resources/books/Mano_Ciletti_Digital_Design_5e.pdf">Mano and Ciletti</a> for blocks and Verilog, <a href="../resources/books/Kohavi_Jha_Switching_and_Finite_Automata.pdf">Kohavi and Jha</a> for the prime chart and equivalent states. The clickable checks sit beside this file: <a href="dchd-interactive.html">dchd-interactive.html</a>.</div>
+</section>
+
+<p class="muted" style="margin-top:28px">ECL216 endsem, Monday 30 Nov 2026, 2:00–5:00. Unused counter states are don’t-cares unless the question says otherwise, and you still check that the counter comes home.</p>
+
+
+</div>
+</body>
+</html>

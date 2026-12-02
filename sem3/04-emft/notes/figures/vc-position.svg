@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="640" height="300" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">Distance vector starts at the first point, not the origin.</text>
+
+  <line x1="70" y1="230" x2="250" y2="230" stroke="#888" stroke-width="1.5"/>
+  <line x1="70" y1="230" x2="70" y2="50" stroke="#888" stroke-width="1.5"/>
+  <polygon points="250,230 238,224 238,236" fill="#888"/>
+  <polygon points="70,50 64,62 76,62" fill="#888"/>
+  <text x="256" y="234" font-size="13" fill="#555">x</text>
+  <text x="52" y="48" font-size="13" fill="#555">z</text>
+  <circle cx="70" cy="230" r="4" fill="#1a1a1a"/>
+  <text x="48" y="250" font-size="14" font-weight="700">O</text>
+
+  <line x1="70" y1="230" x2="200" y2="120" stroke="#c45c26" stroke-width="2.5"/>
+  <polygon points="200,120 184,128 196,140" fill="#c45c26"/>
+  <circle cx="200" cy="120" r="5" fill="#c45c26"/>
+  <text x="208" y="114" font-size="16" font-weight="700" fill="#c45c26">P</text>
+  <text x="110" y="160" font-size="14" fill="#c45c26">rP</text>
+
+  <line x1="70" y1="230" x2="360" y2="70" stroke="#2a6f97" stroke-width="2.5"/>
+  <polygon points="360,70 344,80 358,92" fill="#2a6f97"/>
+  <circle cx="360" cy="70" r="5" fill="#2a6f97"/>
+  <text x="368" y="66" font-size="16" font-weight="700" fill="#2a6f97">Q</text>
+  <text x="250" y="175" font-size="14" fill="#2a6f97">rQ</text>
+
+  <line x1="200" y1="120" x2="360" y2="70" stroke="#2a9d8f" stroke-width="3"/>
+  <polygon points="360,70 342,78 352,90" fill="#2a9d8f"/>
+  <text x="268" y="84" font-size="14" font-weight="700" fill="#1a7a6d">rPQ</text>
+
+  <rect x="400" y="110" width="220" height="120" rx="8" fill="#fff" stroke="#e4ddd4"/>
+  <text x="416" y="140" font-size="14" fill="#1a1a1a">rPQ = rQ − rP</text>
+  <text x="416" y="166" font-size="14" fill="#1a1a1a">d = |rPQ|</text>
+  <text x="416" y="192" font-size="13" fill="#555">Line: r = rP + λ rPQ</text>
+  <text x="416" y="214" font-size="13" fill="#555">λ = 0 at P, λ = 1 at Q</text>
+</svg>

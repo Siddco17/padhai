@@ -90,7 +90,7 @@ Thu afternoon free block = **SnS deep + weakest theory**, not Netflix.
 
 ### MNI (4) — repair after 4/30
 - “Easy AA” is retired. The 2026 paper is the drill: [`notes/midsem-2026.md`](../06-mni/notes/midsem-2026.md).
-- First rebuild: voltmeter loading, first-order ramp, limiting error on \(Z\), Wheatstone half/full, Ayrton.
+- First rebuild: voltmeter loading, first-order ramp, limiting error on $Z$, Wheatstone half/full, Ayrton.
 - Quote definitions only after those numericals are clean.
 - Mini-project and lab file stay early and complete. That is the mark the mid did not touch.
 

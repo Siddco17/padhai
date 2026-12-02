@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before Sem 4</title>
+<style>
+  :root {
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --teal: #0e5c55;
+    --teal-soft: #e7f3f1;
+    --rust: #8f3d22;
+    --rust-soft: #f8ebe3;
+    --gold: #8a6818;
+    --gold-soft: #f8f1d8;
+    --line: #d9d0c2;
+    --paper: #fbf8f2;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15.5px/1.5 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 28px 8px 64px; }
+  h1 { font-weight: 500; font-size: 44px; line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 10px; }
+  h2 { font-weight: 500; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 8px; break-after: avoid; }
+  h3 { font-weight: 600; font-size: 17.5px; margin: 16px 0 4px; break-after: avoid; }
+  p { margin: 7px 0; }
+  a { color: var(--teal); }
+  .kicker {
+    font: 11.5px/1.3 "Avenir Next", "Segoe UI", sans-serif;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0 0 8px;
+  }
+  .muted { color: var(--muted); }
+  .lede { font-size: 18.5px; }
+  .title-page { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; }
+  .rule { height: 3px; width: 72px; background: var(--teal); margin: 18px 0; border: 0; }
+  ul, ol { margin: 6px 0 12px; padding-left: 1.2em; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; background: var(--card); break-inside: avoid; }
+  table.scheme th:nth-child(3), table.scheme td:nth-child(3) { white-space: nowrap; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; font-size: 13.5px; }
+  th { background: #f4efe4; font-weight: 600; }
+  code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.84em; }
+  .card, .keep, .work, .answer, .skip, .eq, .ext {
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 11px 0;
+    background: var(--card); break-inside: avoid;
+  }
+  .keep { background: var(--teal-soft); border-color: #b7d6d1; }
+  .work { background: var(--gold-soft); border-color: #e4d7a4; }
+  .answer { background: #fff; }
+  .skip { background: var(--rust-soft); border-color: #ecc7b6; }
+  .ext { background: #f4efe4; border-color: #e0d3b8; }
+  .eq { background: #fff; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; }
+  .eq p { margin: 2px 0; }
+  .eq .f { font-size: 16.5px; }
+  .label {
+    font: 11px/1.3 "Avenir Next", "Segoe UI", sans-serif;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px;
+  }
+  figure { margin: 12px 0; break-inside: avoid; }
+  figcaption { font: 12.5px/1.4 "Avenir Next", "Segoe UI", sans-serif; color: var(--muted); margin-top: 4px; }
+  svg { width: 100%; height: auto; display: block; }
+  .chapter { break-before: page; padding-top: 2px; }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc li { margin: 4px 0; }
+  .small { font: 13px/1.45 "Avenir Next", "Segoe UI", sans-serif; }
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 11px;
+      color: #5c564c;
+    }
+  }
+  @media print {
+    body { background: white; }
+    .wrap { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    .title-page { min-height: 0; padding-top: 26vh; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="title-page">
+  <p class="kicker">VNIT ECE · NEP · January 2027</p>
+  <h1>Before Sem 4</h1>
+  <hr class="rule">
+  <p class="lede">The December text for the six courses that start on 4 January. The repairs from Sem 1–3 are worked here. The first month of each new course is worked here too.</p>
+  <p class="muted">Open this after the DCHD paper on 30 November. Registration on AIMS runs 10–31 December. Classes start 4 January. Endsem revision stays in the Sem 3 notes until that last paper is over.</p>
+  <p class="small muted">This PDF is the thing you study. Boxes marked “Outside this PDF” name a file already in the vault, or a book that is not on this machine, for figures, extra problems, and the official wording. You do not need those files to follow the argument.</p>
+</section>
+
+<section>
+  <p class="kicker">Contents</p>
+  <h2>What is in the book</h2>
+  <ol class="toc">
+    <li>How to read it, and where the other files are</li>
+    <li>Six courses, one phone</li>
+    <li>Signals</li>
+    <li>Fields and lines</li>
+    <li>Registers, memory, and a bus</li>
+    <li>Probability, tests, and random signals</li>
+    <li>The bench</li>
+    <li>Analog communication</li>
+    <li>Digital signal processing</li>
+    <li>Statistical signal processing, as a course</li>
+    <li>Waveguides and antennas</li>
+    <li>The 8086 and the 8051</li>
+    <li>A board that works</li>
+    <li>December</li>
+    <li>Checks, with the working, and a formula card</li>
+  </ol>
+  <div class="keep">
+    <strong>Two speeds.</strong> A full day is two hours with a pen. The teal boxes are the slice that keeps January from being a blank. The rest of the chapter is the text, for the evenings you spend in this PDF alone. If a week collapses, drop in this order: the workshop procedure, the microprocessor preview, the antenna link budget, then the hypothesis tests past Bayes. Keep the signals chapter and the AM spectrum.
+  </div>
+</section>
+
+<section class="chapter" id="how">
+  <p class="kicker">Chapter 1</p>
+  <h2>How to read it, and where the other files are</h2>
+  <p>Every formula you are going to use in the first month is derived or computed in the chapter that owns it. When a step is an integral or a table that belongs to a published book, the step is named and the book is named. The numerical examples close on their own.</p>
+  <p>Paths are from the vault root, the <code>padhai</code> folder. A path in a box is a file you already have. A title with no path is not on this machine: library, or a later download, and only when you want a second voice or a figure this PDF does not redraw.</p>
+
+  <h3>Already in the vault</h3>
+  <table>
+    <tr><th>When</th><th>Open</th></tr>
+    <tr><td>Official outcomes and the credit table</td><td><code>Coursebook.pdf</code> at the vault root. Scheme page 13. Syllabi pages 27–35 and 45–46.</td></tr>
+    <tr><td>Continuous-time signals, Fourier, sampling</td><td><code>sem3/03-sns/resources/books/Oppenheim_Signals_and_Systems.pdf</code>. Concept notes in <code>sem3/_concepts/</code>: Fourier series and transform, Convolution, LTI systems, Sampling and aliasing, Impulse and step. A Schaum outline of signals sits in <code>sem3/03-sns/resources/</code> for extra drill.</td></tr>
+    <tr><td>Maxwell, plane waves, reflection</td><td><code>sem3/04-emft/resources/books/Sadiku_Elements_of_Electromagnetics.pdf</code> and <code>Sadiku_Solutions.pdf</code>. Concept notes: Maxwell equations, Uniform plane waves, Reflection of EM waves, Gradient divergence curl, Coordinate systems.</td></tr>
+    <tr><td>Number systems, flip-flops, registers</td><td><code>sem3/02-dchd/resources/books/Mano_Ciletti_Digital_Design_5e.pdf</code>. Concept note: Number systems. Leave the HDL notes alone.</td></tr>
+    <tr><td>Bayes, regression, covariance</td><td><code>sem3/_concepts/Bayes rule.md</code>, <code>Linear regression.md</code>, <code>PCA.md</code>. FoML notes in <code>sem3/07-fundamentals-of-ml/resources/notes/</code>. MNI regression: <code>sem3/06-mni/resources/notes/6-Regression-Analysis.pdf</code>.</td></tr>
+    <tr><td>Scope habits from ACD lab</td><td>Your ACD lab journal and <code>sem3/05-acd/</code>. Boylestad only if a device pin is mysterious, and only the sections already marked in the Sem 3 remediation notes. The whole of year-1 circuits is not the job.</td></tr>
+    <tr><td>Analog communication</td><td>Lathi and the Lathi solutions manual in <code>sem4/02-analog-communication/resources/books/</code>. Class notes in that folder’s <code>notes/</code>, especially <code>Analog Comm Notes updated.pdf</code> and <code>Joydeep Theory.pdf</code>. Lab sheets in <code>sem4/02-analog-communication-lab/resources/</code>. Past papers in <code>resources/pyqs/</code>.</td></tr>
+    <tr><td>DSP</td><td>Oppenheim and Schafer, Proakis and Manolakis, and the Schaum DSP outline in <code>sem4/05-dsp/resources/books/</code>. Lecture scans in <code>notes/</code> and the filter set in <code>notes/after-midsem/</code>. Lab assignments 1–5 in the DSP lab resources. Papers in <code>resources/pyqs/</code>.</td></tr>
+    <tr><td>Waveguides and antennas</td><td><code>sem4/03-waveguides/resources/notes/WGA Complete Govardhani.pdf</code>, the Neeraj Rao notes, <code>KD Prasad Numerical 1.pdf</code>, and <code>Smith Chart.zip</code>. Sadiku, above, for the field chapters. Papers in <code>resources/pyqs/</code>.</td></tr>
+    <tr><td>8051 and 8086</td><td><code>sem4/04-microprocessors/resources/books/Mazidi 8051 Embedded Systems.pdf</code>. <code>notes/micro notes 1.pdf</code>, <code>Timing Diagrams.pdf</code>, <code>Interfacing.pdf</code>. Papers in <code>resources/pyqs/</code>. The folder <code>8085-old-course/</code> is the previous processor.</td></tr>
+    <tr><td>Workshop</td><td><code>sem4/06-product-workshop/resources/sample-journal-BT20ECE059.pdf</code> and <code>LAB_Report_Template.pdf</code>. There is no textbook and no past paper in the pack.</td></tr>
+    <tr><td>Random processes, the one local note</td><td><code>sem4/01-ssp/resources/notes/Stochastic Process.pdf</code>. There is no SSP past paper in the pack.</td></tr>
+  </table>
+
+  <h3>Not on this machine</h3>
+  <p>These are the coursebook’s own recommendations. Use them when you want the author’s figures or a second set of problems. Nothing in the chapters below waits on them.</p>
+  <ul>
+    <li>Papoulis, <em>Probability, Random Variables, and Stochastic Processes</em>. Franks, <em>Signal Theory</em>. Haykin, <em>Adaptive Filter Theory</em>. Gallager, <em>Stochastic Processes</em>. Oppenheim, <em>Signals, Systems, and Inference</em>. This is the SSP shelf. Haykin’s <em>Signals and Systems</em>, which is already in the Sem 3 signals folder, is a different book.</li>
+    <li>Kennedy, <em>Electronic Communication Systems</em>, and Frenzel, <em>Communication Electronics</em>. A second Lathi file was left undownloaded because one Lathi is in the vault. Gandhi’s lab book matches the fifteen analog experiments more closely than Lathi does.</li>
+    <li>Mitra, <em>Digital Signal Processing</em>, the third DSP text. Oppenheim’s solution-manual chapters were left undownloaded; the Schaum outline is the local drill book.</li>
+    <li>K. D. Prasad, the full antenna book. Chapters of scans were left undownloaded; one numerical set is local. Jordan and Balmain, <em>Electromagnetic Waves and Radiating Systems</em>. Kraus. Shevgaonkar. Raju’s two transmission-line and antenna books.</li>
+    <li>Bhurchandi and Ray for the 8086. Ayala, Lyla B. Das, Raj Kamal, and K. V. Shibu for the embedded half. Gaonkar is an 8085 book; a solutions file is local and the big textbook file was left undownloaded on purpose.</li>
+  </ul>
+  <div class="skip">
+    <strong>Two labels that will waste a week if you trust them.</strong> The folder <code>8085-old-course</code> supports an older paper. This year’s microprocessor course is the 8086 and the 8051. ECL307 is printed twice in the coursebook: page 27 is the 4-credit course you register (statistics, tests, regression, random processes), and page 56 is a 3-credit random-process and signal-space sheet. Study page 27, and keep the signal-space section of this book for the week the teacher hands out a sheet that matches page 56.
+  </div>
+</section>
+
+<section class="chapter" id="phone">
+  <p class="kicker">Chapter 2</p>
+  <h2>Six courses, one phone</h2>
+  <p>Hold the phone on a call. Six courses are already happening inside that, and they are the six cores of Sem 4.</p>
+  <p>Your voice is a voltage that wiggles a few thousand times a second. A wire that long only works inside the room. Analog communication shifts that wiggle onto a carrier the antenna can actually launch, and builds the receiver that shifts it back. The medium-wave band, the FM band, and the trainer kits in the lab are this course with the covers off.</p>
+  <p>The microphone did not hand the radio a smooth curve. It handed a list of numbers, taken fast enough that the curve can be rebuilt. Digital signal processing is arithmetic on that list: delays, averages, and a transform that shows which pitches are present. The same arithmetic designs the filters in a headset and the spectrum display on the analyzer.</p>
+  <p>The list is never clean. A bit of the room, a bit of the converter, a bit of somebody else’s carrier, sits on top of the voice. Statistical signal processing is how you describe that mess, decide whether a change is real, and still recover a spectrum from one noisy record.</p>
+  <p>The carrier has to leave the case. At 900 MHz the wavelength is 33 cm. At 2.4 GHz it is 12.5 cm. Waveguides and antennas are the metal that aims that wave, matches it so it is not reflected back into the transmitter, and collects it at the other end.</p>
+  <p>Something has to run the timers, the display, and the buttons. The 8051 is a small computer whose pins are the product. The 8086 is the larger ancestor whose bus timing still explains how a processor talks to memory. The workshop is the week you stop drawing the circuit and solder one that lights.</p>
+
+  <h3>The credit line you register</h3>
+  <p>The scheme row for Sem 4 is 21 credits of department core, plus a 3-credit institute elective, plus up to 3 more credits from one open elective or a humanities course. That is 24 or 27 on the degree table, once you confirm it on AIMS. A 4-credit department elective can push you over the extra band. Ask before you add one.</p>
+  <table class="scheme">
+    <tr><th>Code</th><th>Course</th><th>L-T-P</th><th>Credits</th><th>Printed prerequisite</th></tr>
+    <tr><td>ECL307</td><td>Statistical signal processing</td><td>3-1-0</td><td>4</td><td>None on the 4-credit page. The other writeup asks for signals.</td></tr>
+    <tr><td>ECL301</td><td>Analog communication</td><td>3-1-2</td><td>5</td><td>Signals and systems</td></tr>
+    <tr><td>ECL405</td><td>Waveguides and antennas</td><td>3-0-0</td><td>3</td><td>Electromagnetic fields</td></tr>
+    <tr><td>ECL315</td><td>Microprocessors and microcontrollers</td><td>2-1-2</td><td>4</td><td>Digital circuits and hardware design</td></tr>
+    <tr><td>ECL304</td><td>Digital signal processing</td><td>3-0-2</td><td>4</td><td>Signals and systems</td></tr>
+    <tr><td>ECP307</td><td>Product engineering workshop</td><td>0-0-2</td><td>1</td><td>None. The bench habits from ACD lab are the useful ones.</td></tr>
+  </table>
+  <p>Sem 5, which is not this vacation, is where digital communication, control, RF and microwave, and IC design sit. If an elective’s prerequisite is one of those, it is not a January elective.</p>
+  <div class="keep">
+    <strong>What “ready” means on 4 January.</strong> You can compute a convolution, an alias, an AM spectrum and its efficiency, a cutoff frequency, a Bayes update, and a physical address on the 8086. You have seen the DFT, a linear-phase FIR, wide-sense stationarity, and a blink loop. The lectures will go faster than that. They will not have to invent the objects.
+  </div>
+</section>
+
+<section class="chapter" id="signals">
+  <p class="kicker">Chapter 3</p>
+  <h2>Signals</h2>
+  <p>Analog communication and DSP both list signals and systems as the prerequisite. The first two weeks of analog communication are Fourier, convolution, filters, and sampling, taught again at speed. This chapter is that material with the numbers filled in.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> Convolution of two short lists, the product-to-sum identity, distortionless transmission, and one alias. The rest is the text those four results sit in.
+  </div>
+
+  <h3>What you are holding</h3>
+  <p>A continuous-time signal x(t) has a value at every real t. A discrete-time signal x[n] has a value only at integer n. A digital signal is discrete in time and rounded in amplitude. The microphone wave is continuous. The list inside the phone is digital. DSP studies the list. Analog communication studies the wave before it is listed, and the wave that carries it.</p>
+  <p>A signal is periodic when x(t + T) = x(t) for every t, and the fundamental period is the smallest such T &gt; 0. cos(2π · 100 t) has period 10 ms. A sum of two periodic signals is periodic when the ratio of their periods is rational. cos(t) + cos(π t) is not periodic, because π is irrational. That one fact explains a lot of “why doesn’t this scope trace sit still.”</p>
+  <p>Even means x(−t) = x(t). Odd means x(−t) = −x(t). Any signal is an even part plus an odd part:</p>
+  <div class="eq"><p class="f">x<sub>e</sub>(t) = [x(t) + x(−t)] / 2, &nbsp; x<sub>o</sub>(t) = [x(t) − x(−t)] / 2.</p></div>
+  <p>Cosine is even, sine is odd, and the Fourier transform respects that: an even real signal has a real transform, an odd real signal has a purely imaginary one.</p>
+  <p>Energy and power decide which theorems you are allowed to use later. Energy is the total squared area. Power is the average of that area over all time.</p>
+  <div class="eq">
+    <p class="f">E = ∫<sub>−∞</sub><sup>∞</sup> |x(t)|² dt</p>
+    <p class="f">P = lim<sub>T→∞</sub> (1 / 2T) ∫<sub>−T</sub><sup>T</sup> |x(t)|² dt</p>
+  </div>
+  <p>A single pulse of height 2 and width 3 has energy 12 and power 0. A sine that has been on forever has infinite energy and power 1/2 if its amplitude is 1. A growing exponential e<sup>t</sup> u(t) has neither finite energy nor finite power. Energy signals get an ordinary Fourier transform. Power signals get a transform in the sense of impulses, or you work with their autocorrelation. That split returns in the spectrum chapter of DSP and in random processes.</p>
+
+  <h3>The small set of shapes</h3>
+  <p>The unit impulse δ(t) is zero everywhere except the origin, and its area is 1. It is the derivative of the unit step u(t), which is 0 for t &lt; 0 and 1 for t &gt; 0. The value exactly at 0 does not affect integrals. Sampling property: ∫ x(t) δ(t − t<sub>0</sub>) dt = x(t<sub>0</sub>) when the impulse is inside the interval. The ramp is r(t) = t u(t).</p>
+  <p>Euler’s identity is the bridge between the oscillator you build and the exponent the algebra wants:</p>
+  <div class="eq"><p class="f">e<sup>jθ</sup> = cos θ + j sin θ, &nbsp; cos θ = (e<sup>jθ</sup> + e<sup>−jθ</sup>) / 2, &nbsp; sin θ = (e<sup>jθ</sup> − e<sup>−jθ</sup>) / (2j).</p></div>
+  <p>A real cosine is two complex tones, at +ω and at −ω, each of amplitude 1/2. Every spectrum drawing in the communication chapter is that sentence.</p>
+  <p>The product identity that builds amplitude modulation:</p>
+  <div class="eq"><p class="f">cos A cos B = ½ [cos(A + B) + cos(A − B)].</p></div>
+  <p>Multiply a voice by a carrier and the voice moves to the sum frequency and to the difference frequency. That is the entire trick. Check it on numbers you can hear. A = 2π · 1000 t, B = 2π · 5 t. The product contains 1005 Hz and 995 Hz, and the original 5 Hz is gone.</p>
+  <p>On lists, the impulse δ[n] is 1 at n = 0 and 0 elsewhere. The step u[n] is 1 for n ≥ 0. A one-sided exponential a<sup>n</sup> u[n] decays when |a| &lt; 1. That sequence is the impulse response of the simplest useful digital filter.</p>
+
+  <h3>Systems, tested on purpose</h3>
+  <p>A system maps an input to an output. Four tests decide which theory applies.</p>
+  <p><strong>Linearity.</strong> Scale the input by α and the output scales by α. Add two inputs and the outputs add. y = 2 x(t − 3) is linear. y = x² is not: (2x)² is 4 x², not 2 x². y = 2x + 3 is not: the 3 is still 3 when you double x. An added constant is a separate input, the zero-input response, and it breaks homogeneity.</p>
+  <p><strong>Time invariance.</strong> Shift the input by t<sub>0</sub> and the output shifts by the same t<sub>0</sub>. A system that multiplies by t, y(t) = t x(t), is linear and time-varying: the gain depends on when you arrive. Communication channels in this course are treated as time-invariant until a lecture says otherwise.</p>
+  <p><strong>Causality.</strong> The output at t depends only on the input at times ≤ t. y[n] = x[n + 1] is a peek at the future. Ideal filters that you write as formulas are often noncausal. Realizable filters are the delayed, windowed versions. DSP will make that concrete.</p>
+  <p><strong>BIBO stability.</strong> Every bounded input produces a bounded output. For a linear time-invariant system this is equivalent to the impulse response being absolutely integrable, or absolutely summable on lists:</p>
+  <div class="eq"><p class="f">∫ |h(t)| dt &lt; ∞, &nbsp; or &nbsp; Σ |h[n]| &lt; ∞.</p></div>
+  <p>h[n] = (1/2)<sup>n</sup> u[n] sums to 2, so it is stable. h[n] = 2<sup>n</sup> u[n] sums to infinity, so it is not. A pole outside the unit circle is this fact in the z-plane.</p>
+  <p><strong>Memory.</strong> y(t) = 3 x(t) is a scale, memoryless. Anything with a derivative, an integral, or a delay has memory. Filters have memory. A resistor does not.</p>
+
+  <h3>Convolution</h3>
+  <p>If a system is linear and time-invariant, the impulse response h is the whole system. The response to any input is the convolution</p>
+  <div class="eq">
+    <p class="f">y(t) = ∫ x(τ) h(t − τ) dτ = x ∗ h</p>
+    <p class="f">y[n] = Σ<sub>k</sub> x[k] h[n − k]</p>
+  </div>
+  <p>The mechanical picture: flip one list, slide it, multiply where they overlap, add. Convolution commutes, associates, and distributes over addition. δ is the identity: x ∗ δ = x. A delay in one factor delays the result. The step response is the running integral of h, because the step is the running integral of δ.</p>
+  <div class="work">
+    <strong>Two lists.</strong> x = [1, 2, 1], h = [1, 1], both starting at index 0.
+    <p>y[0] = 1·1 = 1.</p>
+    <p>y[1] = 1·1 + 2·1 = 3.</p>
+    <p>y[2] = 2·1 + 1·1 = 3.</p>
+    <p>y[3] = 1·1 = 1.</p>
+    <p>y = [1, 3, 3, 1]. The length of a convolution is length(x) + length(h) − 1.</p>
+    <p>Second pair, because a minus sign is where slips happen. h = [1, −1].</p>
+    <p>y[0] = 1. y[1] = −1 + 2 = 1. y[2] = −2 + 1 = −1. y[3] = −1. So y = [1, 1, −1, −1].</p>
+  </div>
+  <p>A continuous case you can see: a pulse of width 1 convolved with a pulse of width 1 is a triangle of width 2 and height 1. Overlap grows from 0 to 1 over the first second and shrinks from 1 to 0 over the next. Area of the triangle is 1, and the area of a convolution is the product of the areas, which is a useful check.</p>
+  <p>Why this is the receiver. A filter is an LTI system. The channel is another. The cascade is one convolution, or one product of frequency responses. You never need a new theory for “filter after channel.” You multiply.</p>
+
+  <h3>Why exponentials diagonalize an LTI system</h3>
+  <p>Put x(t) = e<sup>jωt</sup> into convolution:</p>
+  <div class="eq"><p class="f">y(t) = ∫ h(τ) e<sup>jω(t − τ)</sup> dτ = e<sup>jωt</sup> ∫ h(τ) e<sup>−jωτ</sup> dτ = H(jω) e<sup>jωt</sup>.</p></div>
+  <p>The output is the same exponential, multiplied by the complex number H(jω). Magnitude of H says how much that pitch is amplified. Angle of H says how much it is delayed. Every Fourier method in this book is “break the signal into exponentials, multiply each by H, add them back.”</p>
+
+  <h3>Fourier series</h3>
+  <p>A periodic signal with period T and ω<sub>0</sub> = 2π/T is a sum of harmonically related exponentials:</p>
+  <div class="eq">
+    <p class="f">x(t) = Σ<sub>k</sub> c<sub>k</sub> e<sup>jk ω<sub>0</sub> t</sup></p>
+    <p class="f">c<sub>k</sub> = (1/T) ∫<sub>T</sub> x(t) e<sup>−jk ω<sub>0</sub> t</sup> dt</p>
+  </div>
+  <p>A cosine of amplitude A at the fundamental is two coefficients, c<sub>1</sub> = c<sub>−1</sub> = A/2, and every other c<sub>k</sub> is 0. A constant is only c<sub>0</sub>. A square wave that is +1 then −1 has only odd harmonics, and they fall as 1/k. You do not need the square-wave integral in December. You need the habit: periodic means a comb of lines, spaced by the fundamental, and a real even waveform has real coefficients.</p>
+  <p>Parseval for the series says the average power is Σ |c<sub>k</sub>|². For a unit-amplitude cosine, |c<sub>1</sub>|² + |c<sub>−1</sub>|² = 1/4 + 1/4 = 1/2, which matches (amplitude)² / 2. Power lives at the lines. That is how you will read a spectrum analyzer.</p>
+
+  <h3>Fourier transform</h3>
+  <p>Drop periodicity and the lines become a density:</p>
+  <div class="eq">
+    <p class="f">X(jω) = ∫<sub>−∞</sub><sup>∞</sup> x(t) e<sup>−jωt</sup> dt</p>
+    <p class="f">x(t) = (1 / 2π) ∫<sub>−∞</sub><sup>∞</sup> X(jω) e<sup>jωt</sup> dω</p>
+  </div>
+  <p>ω is in radians per second. A frequency f in hertz is ω / 2π. The 2π has to live somewhere; in this book it lives in the inverse transform. Communication texts sometimes move it. If a formula from Lathi looks twice as big, check where the 2π went before you decide you have the wrong answer.</p>
+  <table>
+    <tr><th>x(t)</th><th>X(jω)</th><th>Use</th></tr>
+    <tr><td>δ(t)</td><td>1</td><td>An impulse hits every frequency equally. That is why an impulse response’s transform is H.</td></tr>
+    <tr><td>1</td><td>2π δ(ω)</td><td>DC is a line at the origin.</td></tr>
+    <tr><td>e<sup>jω<sub>0</sub> t</sup></td><td>2π δ(ω − ω<sub>0</sub>)</td><td>A complex tone is one line.</td></tr>
+    <tr><td>cos(ω<sub>0</sub> t)</td><td>π [δ(ω − ω<sub>0</sub>) + δ(ω + ω<sub>0</sub>)]</td><td>Two lines, height π in this 2π convention.</td></tr>
+    <tr><td>Pulse of width τ, height 1, centered</td><td>τ sin(ωτ/2) / (ωτ/2)</td><td>A wider pulse is a narrower main lobe. Time and frequency trade.</td></tr>
+    <tr><td>e<sup>−at</sup> u(t), a &gt; 0</td><td>1 / (a + jω)</td><td>A decaying exponential is a low-pass shape. Magnitude a / √(a² + ω²).</td></tr>
+  </table>
+  <p>Properties you will actually turn:</p>
+  <ul>
+    <li>Linearity. The transform of a sum is the sum of the transforms.</li>
+    <li>Delay by t<sub>0</sub> multiplies X by e<sup>−jω t<sub>0</sub></sup>. Delay is linear phase. Linear phase is a delay.</li>
+    <li>Modulation. Multiply by e<sup>jω<sub>0</sub> t</sup> and the transform slides by ω<sub>0</sub>. Multiply by cos(ω<sub>0</sub> t) and you get half of X shifted up plus half of X shifted down. This is AM, written as a theorem.</li>
+    <li>Convolution in time is a product in frequency. A product in time is convolution in frequency, with a factor 1/2π in this convention.</li>
+    <li>Differentiation in time multiplies by jω. Integration divides by jω and can add an impulse at the origin if there is DC.</li>
+  </ul>
+  <p>Ideal filters are rectangles in frequency. An ideal low-pass that keeps |ω| &lt; ω<sub>c</sub> and has gain 1 has an impulse response proportional to a sinc, which rings forever in both directions. It is noncausal and unrealizable. Every practical filter is a compromise: a transition band that is not zero width, and a delay so the ringing happens after the input arrives.</p>
+
+  <h3>Distortionless transmission</h3>
+  <p>A channel that only scales and delays, y(t) = K x(t − t<sub>d</sub>), does not change the shape. Its frequency response is</p>
+  <div class="eq"><p class="f">H(jω) = K e<sup>−jω t<sub>d</sub></sup>.</p></div>
+  <p>The magnitude is the constant K. The phase is a straight line through the origin, −ω t<sub>d</sub>. Group delay is −dφ/dω, which equals t<sub>d</sub>, the same at every frequency. Three ways a real channel fails this:</p>
+  <ul>
+    <li>Magnitude that depends on frequency. The highs of the voice get quieter than the lows. Amplitude distortion.</li>
+    <li>Phase that is not a straight line. Different pitches arrive at different times. Phase distortion, also called delay distortion. A pulse spreads even when the magnitude response looks flat.</li>
+    <li>A magnitude that is flat and a phase that is linear, but the line does not pass through the origin, φ = −ω t<sub>d</sub> + φ<sub>0</sub>. A constant phase offset. Ears often forgive it. Some demodulators do not.</li>
+  </ul>
+  <p>This is the first week of the transmission chapter in analog communication, and it is the specification you are trying to meet when you design a filter in DSP. A linear-phase FIR is popular because it can be made to satisfy the phase half of this definition exactly.</p>
+
+  <h3>Sampling</h3>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="A sine wave with samples taken at the peaks and troughs">
+      <line x1="24" y1="78" x2="620" y2="78" stroke="#d9d0c2"/>
+      <path d="M24 78 C 64 18, 104 18, 144 78 S 224 138, 264 78 S 344 18, 384 78 S 464 138, 504 78 S 584 18, 620 78" fill="none" stroke="#0e5c55" stroke-width="2.5"/>
+      <circle cx="84" cy="28" r="5" fill="#8f3d22"/>
+      <circle cx="204" cy="128" r="5" fill="#8f3d22"/>
+      <circle cx="324" cy="28" r="5" fill="#8f3d22"/>
+      <circle cx="444" cy="128" r="5" fill="#8f3d22"/>
+      <circle cx="564" cy="36" r="5" fill="#8f3d22"/>
+    </svg>
+    <figcaption>Samples taken at the crests and troughs still see the sine. Samples taken only at the zero crossings would hand you a list of zeros and a lost signal. Where you sample matters as much as how often.</figcaption>
+  </figure>
+  <p>Sample x(t) every T<sub>s</sub> seconds, f<sub>s</sub> = 1/T<sub>s</sub>. In frequency, the transform is copied and repeated every ω<sub>s</sub> = 2π f<sub>s</sub>. If the copies do not overlap, a low-pass filter can keep the original and throw the copies away. That is reconstruction. The copies stay apart when the highest frequency in the signal, f<sub>max</sub>, satisfies</p>
+  <div class="eq"><p class="f">f<sub>s</sub> &gt; 2 f<sub>max</sub>.</p></div>
+  <p>The bound 2 f<sub>max</sub> is the Nyquist rate. Sampling exactly at 2 f<sub>max</sub> works only for a signal that has no energy at exactly f<sub>max</sub> and a reconstruction filter that is a perfect rectangle, so in the lab you leave a margin. Telephone speech is kept under about 3.4 kHz and sampled at 8 kHz. The margin is the filter’s transition band.</p>
+  <div class="work">
+    <strong>An alias you can hear.</strong> A 4 kHz sine, sampled at 5 kHz. The sampling frequency is below 8 kHz, so the condition fails. The copy of the tone that sits at f<sub>s</sub> − 4 kHz = 1 kHz lands inside the reconstruction band. You played 4 kHz. The list claims 1 kHz. The general fold: subtract the nearest integer number of f<sub>s</sub> until the frequency lies between −f<sub>s</sub>/2 and f<sub>s</sub>/2.
+    <p>A second one. Sample a 9 kHz tone at 8 kHz. 9 − 8 = 1 kHz. Same audible result, different input. Once it has aliased, the list does not remember which one it was. The cure is an analog low-pass, the anti-alias filter, before the sampler. No digital filter can undo this, because the damage is already in the numbers.</p>
+  </div>
+  <p>Flat-top sampling holds each value for a short time. That multiplies the ideal spectrum by a sinc and droops the highs. A later equalizer lifts them. PAM in the lab will show you both the instantaneous samples and the held ones.</p>
+
+  <h3>Lists, the DTFT, and the z-transform</h3>
+  <p>Once the signal is a list, the complex exponential that passes straight through an LTI system is z<sup>n</sup>, and on the unit circle z = e<sup>jω̂</sup> where ω̂ is in radians per sample, not radians per second. One full turn of the unit circle is ω̂ from −π to π, which is from −f<sub>s</sub>/2 to f<sub>s</sub>/2. Frequencies that differ by 2π are the same list. That is aliasing, seen from the discrete side.</p>
+  <p>The discrete-time Fourier transform is the transform of a list, possibly infinite:</p>
+  <div class="eq"><p class="f">X(e<sup>jω̂</sup>) = Σ<sub>n</sub> x[n] e<sup>−jω̂ n</sup>.</p></div>
+  <p>The DFT, which owns a chapter of its own later, is N samples of this transform, taken on a finite list and read as one period of a periodic list. People say “FFT” for the fast algorithm that computes the DFT. The DTFT is the underlying curve. The DFT is N points on that curve, with the periodicity assumption bolted on.</p>
+  <p>The z-transform keeps the radius as a variable:</p>
+  <div class="eq"><p class="f">X(z) = Σ<sub>n</sub> x[n] z<sup>−n</sup>, &nbsp; region of convergence where the sum is finite.</p></div>
+  <div class="work">
+    <strong>The exponential.</strong> x[n] = a<sup>n</sup> u[n].
+    <p>X(z) = Σ<sub>n=0</sub><sup>∞</sup> (a z<sup>−1</sup>)<sup>n</sup> = 1 / (1 − a z<sup>−1</sup>), provided |a z<sup>−1</sup>| &lt; 1, that is |z| &gt; |a|.</p>
+    <p>There is a pole at z = a. For a causal sequence, stability is “every pole inside the unit circle,” because the region of convergence has to include the unit circle and also be the outside of a circle. a = 1/2 is stable. a = 2 is not. You already summed |h[n]| and got the same answer.</p>
+  </div>
+  <p>A rational H(z) is zeros over poles. A zero on the unit circle kills one digital frequency. The three-point moving average, later, puts zeros at ±120 degrees and kills a period-3 oscillation. A pole close to the unit circle makes a long ringing response at that frequency. That is a resonator, and it is how the Goertzel algorithm listens for one telephone tone.</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Oppenheim, Willsky, <em>Signals and Systems</em>, in <code>sem3/03-sns/resources/books/Oppenheim_Signals_and_Systems.pdf</code>. Read his chapters on LTI systems, the continuous-time Fourier transform, and sampling when you want the proofs at full length and his end-of-chapter problems. The Schaum outline in <code>sem3/03-sns/resources/</code> is the drill book. Your own concept notes cover Fourier, convolution, LTI, sampling, and the impulse. Haykin’s signals book in that same folder is a second explanation. It is not Haykin’s <em>Adaptive Filter Theory</em>, which the SSP course lists and which is not on disk.
+  </div>
+</section>
+
+<section class="chapter" id="fields">
+  <p class="kicker">Chapter 4</p>
+  <h2>Fields and lines</h2>
+  <p>Waveguides and antennas list electromagnetic fields as the prerequisite. The course starts by writing Maxwell’s equations again and then putting metal around the wave. This chapter gets you from a vector to a reflection coefficient you can compute, and to the transmission-line facts the Smith chart is a picture of.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> The four Maxwell equations in words, η and λ for a plane wave, and one reflection coefficient. The line equations are here because the January unit on stubs uses them immediately.
+  </div>
+
+  <h3>Vectors, enough to parse a field</h3>
+  <p>A vector in rectangular coordinates is A = A<sub>x</sub> a<sub>x</sub> + A<sub>y</sub> a<sub>y</sub> + A<sub>z</sub> a<sub>z</sub>. The dot product A · B = |A| |B| cos θ is a scalar: how much of A lies along B. Power through a surface uses it. The cross product has magnitude |A| |B| sin θ and a direction given by the right hand. A wave’s magnetic field is arranged as a cross product with the direction of travel.</p>
+  <div class="work">
+    <strong>Perpendicular check.</strong> A = a<sub>x</sub> + 2 a<sub>y</sub>, B = 2 a<sub>x</sub> − a<sub>y</sub>. Dot product 1·2 + 2·(−1) = 0. They are perpendicular. Magnitude of A is √5. These are the only vector operations the first waveguide lecture needs you to do without looking them up.
+  </div>
+  <p>Cylindrical coordinates (r, φ, z) fit a wire and a coax. A small step along the wire is dz. A small step around the wire is r dφ, not dφ. Spherical coordinates fit an antenna, because the far field is a function of angle on a sphere. Sadiku’s front chapters have the scale factors drawn. You do not need to re-derive them. You need to stop treating r dφ as dφ.</p>
+
+  <h3>Gradient, divergence, curl</h3>
+  <p>Gradient turns a scalar into a vector that points uphill. The electric field of a static charge is the downhill slope of voltage: E = −∇V. In rectangular coordinates,</p>
+  <div class="eq"><p class="f">∇V = (∂V/∂x) a<sub>x</sub> + (∂V/∂y) a<sub>y</sub> + (∂V/∂z) a<sub>z</sub>.</p></div>
+  <p>Divergence of a vector is the net flux out of a tiny volume, per unit volume. ∇ · D = ρ<sub>v</sub> says charge is where electric flux begins. ∇ · B = 0 says magnetic flux lines close. They have no beginning.</p>
+  <p>Curl is circulation per unit area. A nonzero curl means the field swirls. Faraday says a changing magnetic field curls the electric field. Ampere, with Maxwell’s correction, says a current or a changing electric field curls the magnetic field. The determinant recipe for curl is in the concept note and in Sadiku. The physical sentence is the one that unlocks the lecture: curl of E is −∂B/∂t, curl of H is current plus ∂D/∂t.</p>
+
+  <h3>Maxwell, in the form the course writes</h3>
+  <div class="eq">
+    <p class="f">∇ · D = ρ<sub>v</sub></p>
+    <p class="f">∇ · B = 0</p>
+    <p class="f">∇ × E = −∂B/∂t</p>
+    <p class="f">∇ × H = J + ∂D/∂t</p>
+  </div>
+  <p>In a simple material, D = ε E, B = μ H, and J = σ E. In free space, ε<sub>0</sub> = 8.854 × 10<sup>−12</sup> F/m and μ<sub>0</sub> = 4π × 10<sup>−7</sup> H/m. Their product fixes the speed:</p>
+  <div class="eq"><p class="f">c = 1 / √(μ<sub>0</sub> ε<sub>0</sub>) = 2.998 × 10<sup>8</sup> m/s ≈ 3 × 10<sup>8</sup> m/s.</p></div>
+  <p>For time-harmonic fields, every time derivative becomes multiplication by jω, and the phasor of E already contains the e<sup>jωt</sup> that we agree not to write. A wave travelling in the +z direction in a lossless medium is</p>
+  <div class="eq"><p class="f">E = E<sub>0</sub> e<sup>−jβz</sup> a<sub>x</sub>, &nbsp; H = (E<sub>0</sub> / η) e<sup>−jβz</sup> a<sub>y</sub>.</p></div>
+  <p>The phase constant, the speed, the wavelength, and the intrinsic impedance come as a set:</p>
+  <div class="eq">
+    <p class="f">β = ω √(με) = ω / v, &nbsp; v = 1 / √(με), &nbsp; λ = v / f = 2π / β</p>
+    <p class="f">η = √(μ / ε), &nbsp; and in free space η<sub>0</sub> ≈ 377 Ω</p>
+  </div>
+  <div class="work">
+    <strong>Wavelengths you can point at.</strong>
+    <p>1 kHz in air: λ = 3 × 10<sup>8</sup> / 10<sup>3</sup> = 300 km. An antenna for this would be a landscape. This is why a voice is modulated onto a carrier before anyone tries to radiate it.</p>
+    <p>900 MHz: λ = 3 × 10<sup>8</sup> / 9 × 10<sup>8</sup> = 0.333 m.</p>
+    <p>2.4 GHz: λ = 3 × 10<sup>8</sup> / 2.4 × 10<sup>9</sup> = 0.125 m = 12.5 cm. A patch antenna a few centimetres across is a reasonable fraction of this wave. The same patch at 1 kHz would be a joke. Frequency is geometry.</p>
+  </div>
+  <p>In a good conductor the wave dies as it enters. The skin depth is the distance at which a plane wave has fallen to 1/e:</p>
+  <div class="eq"><p class="f">δ = √(2 / (ω μ σ)).</p></div>
+  <p>For copper, σ ≈ 5.8 × 10<sup>7</sup> S/m. At 1 GHz, δ is about 2 μm. Current in a waveguide wall or an antenna conductor rides a film thinner than a hair. A thick wall does not give you a thicker current path at microwave frequencies. It gives you mechanical strength. Silver plating is a skin-depth idea: put the good conductor where the current actually is.</p>
+
+  <h3>A wave hitting a flat boundary</h3>
+  <p>Normal incidence, from medium 1 into medium 2. The reflected and transmitted electric fields, relative to the incident field, are</p>
+  <div class="eq">
+    <p class="f">Γ = (η<sub>2</sub> − η<sub>1</sub>) / (η<sub>2</sub> + η<sub>1</sub>)</p>
+    <p class="f">τ = 2 η<sub>2</sub> / (η<sub>2</sub> + η<sub>1</sub>) = 1 + Γ</p>
+  </div>
+  <p>τ = 1 + Γ is for the electric field at a single interface. Power is not conserved by adding Γ and τ. Power uses |Γ|² and the ratio of the impedances and the areas. The voltage standing wave ratio on a line is the same shape as the standing wave in front of this interface:</p>
+  <div class="eq"><p class="f">VSWR = (1 + |Γ|) / (1 − |Γ|).</p></div>
+  <div class="work">
+    <strong>A number.</strong> η<sub>1</sub> = 377 Ω, η<sub>2</sub> = 200 Ω.
+    <p>Γ = (200 − 377) / (200 + 377) = −177 / 577 ≈ −0.307.</p>
+    <p>About 31% of the electric-field amplitude comes back, inverted. |Γ|² ≈ 0.094, so about 9% of the power comes back.</p>
+    <p>VSWR = (1.307) / (0.693) ≈ 1.89.</p>
+    <p>A matched boundary has Γ = 0 and VSWR = 1. A short circuit, η<sub>2</sub> = 0, has Γ = −1 and VSWR infinite: the reflected field cancels the incident field at the metal, which is the boundary condition. An open circuit on a transmission line has Γ = +1.</p>
+  </div>
+
+  <h3>Transmission lines</h3>
+  <p>At low frequency a pair of wires is a connection. When the wire is an appreciable fraction of a wavelength, the voltage at one end is not the voltage at the other, and we promote the pair to a transmission line. The distributed series impedance and shunt admittance per metre give the telegrapher’s equations. Their solution is a wave in each direction. The characteristic impedance and the propagation constant are</p>
+  <div class="eq">
+    <p class="f">Z<sub>0</sub> = √( (R + jωL) / (G + jωC) )</p>
+    <p class="f">γ = α + jβ = √( (R + jωL)(G + jωC) )</p>
+  </div>
+  <p>On a lossless line, R = G = 0, so Z<sub>0</sub> = √(L/C) is real and α = 0. A distortionless line, Heaviside’s condition R/L = G/C, keeps α independent of frequency and keeps the velocity 1/√(LC) independent of frequency. Adding series inductance, “loading” the line, was the classical way to push a real line toward that condition. The syllabus names it. The modern version is: design the line so the geometry sets L and C, and keep R small.</p>
+  <p>A load Z<sub>L</sub> at the end reflects</p>
+  <div class="eq"><p class="f">Γ<sub>L</sub> = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>).</p></div>
+  <p>A distance d back toward the generator, the reflection coefficient has wound clockwise on the complex plane by 2βd, because the wave made a round trip. The input impedance is</p>
+  <div class="eq"><p class="f">Z<sub>in</sub>(d) = Z<sub>0</sub> (Z<sub>L</sub> + j Z<sub>0</sub> tan βd) / (Z<sub>0</sub> + j Z<sub>L</sub> tan βd).</p></div>
+  <p>Special cases the course expects you to say out loud:</p>
+  <ul>
+    <li>Shorted line, Z<sub>L</sub> = 0: Z<sub>in</sub> = j Z<sub>0</sub> tan βd. A shorted stub is a pure reactance. Lengths from 0 to λ/4 look inductive.</li>
+    <li>Open line: Z<sub>in</sub> = −j Z<sub>0</sub> cot βd. From 0 to λ/4 it looks capacitive.</li>
+    <li>Quarter wave, βd = π/2, tan goes to infinity: Z<sub>in</sub> = Z<sub>0</sub>² / Z<sub>L</sub>. A quarter-wave short is an open circuit. That is an RF insulator, used as a metallic support that does not short the signal. A quarter-wave piece of line with impedance Z<sub>1</sub> = √(Z<sub>0</sub> Z<sub>L</sub>) matches Z<sub>L</sub> to Z<sub>0</sub> at the design frequency.</li>
+    <li>Half wave: Z<sub>in</sub> = Z<sub>L</sub>. The load repeats.</li>
+  </ul>
+  <div class="work">
+    <strong>Quarter-wave match.</strong> A 50 Ω line feeding a 200 Ω resistive antenna. The matching section wants Z<sub>1</sub> = √(50 · 200) = 100 Ω, and a length of λ/4 at the frequency you care about. At twice that frequency the section is λ/2 and the match is gone. Matching is narrowband unless you work to make it otherwise. Check: Z<sub>in</sub> = 100² / 200 = 50 Ω. The source sees 50 Ω. Γ at the junction with the feed line is 0.
+  </div>
+
+  <h3>The Smith chart is this calculation, drawn</h3>
+  <p>Normalized impedance z = Z / Z<sub>0</sub>. The chart maps every z in the right half-plane onto the unit disk of Γ, because a passive load has |Γ| ≤ 1. The horizontal diameter is pure resistance: the right-hand end is an open (Γ = +1), the left-hand end is a short (Γ = −1), and the centre is a match (Γ = 0). The upper half is inductive. The lower half is capacitive. Moving toward the generator is clockwise, one full turn per half wavelength, because of the round trip.</p>
+  <p>A single-stub match, done with the formula so you can see what the chart is for. Z<sub>0</sub> = 50 Ω, Z<sub>L</sub> = 100 Ω, so z<sub>L</sub> = 2 and y<sub>L</sub> = 0.5. Walk a distance d toward the generator until the normalized conductance is 1, then cancel the remaining susceptance with a shorted stub.</p>
+  <div class="eq"><p class="f">y(d) = (y<sub>L</sub> + j t) / (1 + j y<sub>L</sub> t), &nbsp; t = tan βd.</p></div>
+  <p>Set the real part equal to 1. With y<sub>L</sub> = 0.5 this gives t² = 2, so t = √2 and βd ≈ 54.7°, which is d ≈ 0.152 λ. The susceptance there is about +0.71. A shorted stub has input admittance −j cot βℓ. Choose cot βℓ ≈ 0.71, so βℓ ≈ 54.7° and ℓ ≈ 0.152 λ. The stub sits across the line at that point and cancels the imaginary part. What remains is y = 1, a match.</p>
+  <p>There is a second solution with t = −√2, a longer line and a longer stub. Build the shorter pair. The chart’s g = 1 circle crosses your rotated load at those two points. A ruler on the chart in the vault replaces the algebra once the algebra has been done once by hand.</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Sadiku, in <code>sem3/04-emft/resources/books/</code>, for the drawings of the plane wave, the boundary, and the line. His solutions manual is next to it. The Sem 3 concept notes on Maxwell, plane waves, reflection, gradient, and coordinates are the short versions of your own words. The Smith-chart worksheet and the worked antenna numbers live in <code>sem4/03-waveguides/resources/notes/</code>, especially <code>Smith Chart.zip</code>, <code>KD Prasad Numerical 1.pdf</code>, and <code>WGA Complete Govardhani.pdf</code>. Jordan and Balmain is the coursebook’s other textbook and is not on disk. Hayt is named in the Sem 3 remediation notes; a second copy was not downloaded because Sadiku is local.
+  </div>
+</section>
+
+<section class="chapter" id="bus">
+  <p class="kicker">Chapter 5</p>
+  <h2>Registers, memory, and a bus</h2>
+  <p>The microprocessor course lists digital circuits as its prerequisite. It does not need Verilog. It needs you fluent at the level of “a register holds a word, a bus is a shared set of wires, and a read has a timing window.” The 8086 chapter then has somewhere to put ALE, RD, and the interrupt vector.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> One number-base conversion, what a register is, and the picture of CPU, memory, and a peripheral sharing address and data wires.
+  </div>
+
+  <h3>Numbers the processor actually stores</h3>
+  <p>A bit is 0 or 1. Eight bits are a byte. The 8086’s natural word is 16 bits. The 8051’s natural word is 8.</p>
+  <div class="work">
+    <strong>One conversion, both directions.</strong> 2027 in binary, by remaining division. 2027 = 2048 − 21 = 2<sup>11</sup> − 21, so start from the 2<sup>10</sup> place: 2027 = 1024 + 512 + 256 + 128 + 64 + 32 + 8 + 2 + 1 = 11111101011<sub>2</sub>. Check: 1024+512=1536, +256=1792, +128=1920, +64=1984, +32=2016, +8=2024, +2+1=2027.
+    <p>Hex is binary in groups of four, from the right: 0111 1110 1011 = 7EB<sub>16</sub>. The leading zero was padding. 0x7EB = 7·256 + 14·16 + 11 = 1792 + 224 + 11 = 2027.</p>
+    <p>Two’s complement negation flips the bits and adds 1. On 8 bits, +1 is 00000001 and −1 is 11111111. The top bit is the sign. An 8-bit unsigned range is 0 to 255. An 8-bit signed range is −128 to +127. When a timer count wraps from 255 to 0, that wrap is the event the 8051 calls an overflow.</p>
+  </div>
+
+  <h3>Memory as a timed conversation</h3>
+  <p>A flip-flop holds one bit. A register is flip-flops that share a clock and hold a word. A counter is a register wired to step through a sequence; the 8051 timers are counters that count clock cycles. You do not need the Karnaugh map of a JK flip-flop again. You need the behaviour: on the active clock edge, the bit that is presented at D is the bit that comes out, and it stays until the next edge.</p>
+  <p>A memory chip has an address bus, a data bus, a chip-select, and a read/write line. The address picks one cell. Chip-select says this chip, not the neighbouring one, is being talked to. The processor then either drives the data bus (a write) or lets the memory drive it (a read).</p>
+  <p>The timing window has two edges that matter more than the rest of the datasheet, for the purpose of understanding the 8086 diagram:</p>
+  <ul>
+    <li><strong>Setup.</strong> The address and the chip-select have to be valid for a minimum time before the read or write strobe is believed.</li>
+    <li><strong>Hold.</strong> They have to stay valid for a minimum time after.</li>
+  </ul>
+  <p>If the memory is slower than the processor’s bus cycle, the processor inserts wait states: it holds the strobes and waits for a READY line. The 8086 chapter’s T-states are this conversation with the names filled in. ALE, the address latch enable, exists because the low address and the data share the same pins. During the first part of the cycle those pins are an address, and a latch freezes that address when ALE pulses. During the rest of the cycle the same pins are data. Multiplexing is a pin-count decision, not a different theory of memory.</p>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="CPU, memory, and a port sharing an address and data bus">
+      <rect x="30" y="40" width="120" height="70" rx="8" fill="#e7f3f1" stroke="#0e5c55"/>
+      <text x="90" y="80" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="16" fill="#1c1915">CPU</text>
+      <rect x="260" y="18" width="130" height="50" rx="8" fill="#fffdf8" stroke="#8a6818"/>
+      <text x="325" y="48" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="15">Memory</text>
+      <rect x="260" y="88" width="130" height="50" rx="8" fill="#fffdf8" stroke="#8f3d22"/>
+      <text x="325" y="118" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="15">Port / LED</text>
+      <line x1="150" y1="75" x2="250" y2="75" stroke="#1c1915" stroke-width="3"/>
+      <line x1="250" y1="43" x2="250" y2="113" stroke="#1c1915" stroke-width="3"/>
+      <line x1="250" y1="43" x2="260" y2="43"/>
+      <line x1="250" y1="113" x2="260" y2="113"/>
+      <text x="430" y="78" font-family="Avenir Next, Segoe UI, sans-serif" font-size="13" fill="#5c564c">address picks who answers</text>
+      <text x="430" y="96" font-family="Avenir Next, Segoe UI, sans-serif" font-size="13" fill="#5c564c">data is the word</text>
+    </svg>
+    <figcaption>One bus, several devices. Chip-select, which is decoded from the address, is how the LED does not answer when the processor is talking to memory.</figcaption>
+  </figure>
+  <p>An interrupt is a hardware request that the processor finish or suspend the current instruction, save the return address, and run a service routine. On the 8086 the flag register and the return address go on the stack. The routine ends with a return-from-interrupt that restores them. Maskable means a bit in the flag register can ignore the pin. Non-maskable means it cannot. The 8051 has the same idea with different letters: EA, the individual enable bits, and RETI.</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Mano and Ciletti, in <code>sem3/02-dchd/resources/books/Mano_Ciletti_Digital_Design_5e.pdf</code>, chapters on registers and counters if the flip-flop itself has gone cold. The number-systems concept note is <code>sem3/_concepts/Number systems.md</code>. Timing drawings for the processor, as opposed to a generic RAM, are <code>sem4/04-microprocessors/resources/notes/Timing Diagrams.pdf</code>. Do not reopen the HDL and FPGA notes for this course.
+  </div>
+</section>
+
+<section class="chapter" id="chance">
+  <p class="kicker">Chapter 6</p>
+  <h2>Probability, tests, and random signals</h2>
+  <p>This is the longest repair, because the 4-credit statistical signal processing course has no textbook in the vault and no past paper in the pack. The chapter is the first month of that course, written out. The later SSP chapter says how the lectures are likely to use it and what the other printed outline would swap in.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> One Bayes calculation, the Gaussian 68% rule, and the meaning of a p-value. Regression, the z-test, and wide-sense stationarity are the next evening.
+  </div>
+
+  <h3>Describing a list of numbers</h3>
+  <p>Discrete data are counts. Continuous data are measurements. Categorical data are labels. The mean is the balance point. The median is the middle after sorting. The mode is the most common value. A long tail pulls the mean and leaves the median. The list 1, 2, 3, 4, 10 has mean 4 and median 3, so the tail is on the right. That is right skew. A symmetric list has skewness about 0. Kurtosis describes the tails. A Gaussian is the reference: its excess kurtosis is 0. Heavier tails give a positive excess kurtosis. You can survive January by knowing what the words claim and computing mean, median, and variance by hand. The moment formulas for sample skewness are in Papoulis and in the lecture slides when they arrive.</p>
+  <div class="eq">
+    <p class="f">sample mean &nbsp; x̄ = (1/N) Σ x<sub>i</sub></p>
+    <p class="f">variance, divide by N &nbsp; σ² = (1/N) Σ (x<sub>i</sub> − x̄)² = (1/N) Σ x<sub>i</sub>² − x̄²</p>
+  </div>
+  <p>The version that divides by N − 1 is the unbiased sample variance, used when the list is a sample from a larger world and you will run a t-test. The version that divides by N is the second moment of the list you actually hold. Say which one you used. For 4, 5, 6 the mean is 5 and the divide-by-N variance is (1 + 0 + 1) / 3 = 2/3.</p>
+
+  <h3>Axioms, condition, Bayes</h3>
+  <p>A probability is a number in [0, 1]. The whole sample space has probability 1. For disjoint events, probabilities add. From those three, P(not A) = 1 − P(A), and P(A or B) = P(A) + P(B) − P(A and B).</p>
+  <p>Conditional probability is a restriction of the universe:</p>
+  <div class="eq"><p class="f">P(A | B) = P(A and B) / P(B), &nbsp; when P(B) &gt; 0.</p></div>
+  <p>Independence means P(A and B) = P(A) P(B), which is the same as P(A | B) = P(A). Independence is a statement about the probabilities, not about whether the story “feels unrelated.”</p>
+  <p>The law of total probability breaks an event across a partition. If the B<sub>i</sub> cover the world and do not overlap,</p>
+  <div class="eq"><p class="f">P(A) = Σ P(A | B<sub>i</sub>) P(B<sub>i</sub>).</p></div>
+  <p>Bayes’ theorem runs the conditional backwards. It is the sentence behind a spam filter, a medical test, and a decoder that picks the most likely bit:</p>
+  <div class="eq"><p class="f">P(B<sub>j</sub> | A) = P(A | B<sub>j</sub>) P(B<sub>j</sub>) / Σ<sub>i</sub> P(A | B<sub>i</sub>) P(B<sub>i</sub>).</p></div>
+  <div class="work">
+    <strong>A word in a message.</strong> P(spam) = 0.2, so P(not spam) = 0.8. The word appears in 80% of spam and in 10% of other mail.
+    <p>P(spam | word) = (0.8 · 0.2) / (0.8 · 0.2 + 0.1 · 0.8) = 0.16 / 0.24 = 2/3.</p>
+    <p>The word is evidence. It is not proof. The prior 0.2 moved to 0.67. A second rare word, treated as independent given the class, multiplies another factor of this kind. That product is a naive Bayes classifier, which you have already met in FoML. The “naive” is the independence assumption.</p>
+  </div>
+  <div class="work">
+    <strong>A test with a rare event.</strong> A condition has prevalence 1%. The test catches it 99% of the time and raises a false alarm on 5% of healthy cases.
+    <p>P(D | +) = (0.99 · 0.01) / (0.99 · 0.01 + 0.05 · 0.99) = 0.0099 / (0.0099 + 0.0495) = 0.0099 / 0.0594 = 1/6 ≈ 0.167.</p>
+    <p>A positive test still leaves the condition unlikely, because the condition was rare and the false-alarm rate, applied to the huge healthy population, produces more positives than the disease does. Sensitivity is P(+ | D). Specificity is P(− | healthy). The base rate is what people forget. Communication theory writes the same fraction with priors called “probability the bit was 1” and likelihoods called “channel.”</p>
+  </div>
+
+  <h3>Random variables</h3>
+  <p>A random variable X is a number attached to an outcome. A discrete X has a probability mass function p<sub>X</sub>(k) = P(X = k). A continuous X has a density f<sub>X</sub>(x), and probability lives on intervals:</p>
+  <div class="eq"><p class="f">P(a &lt; X ≤ b) = ∫<sub>a</sub><sup>b</sup> f<sub>X</sub>(x) dx, &nbsp; ∫<sub>−∞</sub><sup>∞</sup> f = 1, &nbsp; f ≥ 0.</p></div>
+  <p>The cumulative distribution F(x) = P(X ≤ x) always exists. Where the density exists, f = dF/dx. Expectation is the centre of mass. Variance is the moment of inertia about that centre.</p>
+  <div class="eq">
+    <p class="f">E[X] = Σ k p(k) &nbsp; or &nbsp; ∫ x f(x) dx</p>
+    <p class="f">Var(X) = E[(X − E[X])²] = E[X²] − (E[X])²</p>
+    <p class="f">E[aX + b] = a E[X] + b, &nbsp; Var(aX + b) = a² Var(X)</p>
+  </div>
+  <p>For independent random variables, the variance of a sum is the sum of the variances. Without independence you add 2 Cov as well. Linearity of expectation does not need independence. That asymmetry surprises people once and then saves them.</p>
+
+  <h3>The distributions the syllabus names</h3>
+  <table>
+    <tr><th>Law</th><th>When it appears</th><th>Mean, and a check</th></tr>
+    <tr><td>Bernoulli(p)</td><td>One yes/no trial. A bit through a useless channel is this plus a crossover.</td><td>Mean p. Variance p(1 − p).</td></tr>
+    <tr><td>Binomial(n, p)</td><td>n independent Bernoulli trials. Number of errors in a fixed-length packet, if each bit fails independently.</td><td>Mean np. P(K = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n − k</sup>. For n = 4, p = 1/2, P(K = 2) = 6/16 = 0.375.</td></tr>
+    <tr><td>Poisson(λ)</td><td>Counts of rare events in a fixed window, when the binomial n is large and p is small with np = λ.</td><td>Mean λ, variance λ. P(K = k) = e<sup>−λ</sup> λ<sup>k</sup> / k!. For λ = 2, P(0) = e<sup>−2</sup> ≈ 0.135.</td></tr>
+    <tr><td>Uniform(a, b)</td><td>A quantization error is often modelled as uniform across one step. A roundoff error too.</td><td>Mean (a + b)/2. Variance (b − a)² / 12. On [−1/2, 1/2], variance is 1/12. That number reappears as the noise of a quantizer.</td></tr>
+    <tr><td>Exponential(λ)</td><td>Waiting time until the next Poisson event. Memoryless: the chance of waiting another t does not depend on how long you have already waited.</td><td>Mean 1/λ. Density λ e<sup>−λx</sup> for x ≥ 0. The exponential is the gamma law with shape 1.</td></tr>
+    <tr><td>Gamma</td><td>Waiting time until the k-th Poisson event. Shape k, rate λ, mean k/λ. Called Erlang when k is an integer.</td><td>Use it when a problem says “time until the third arrival.”</td></tr>
+    <tr><td>Gaussian(μ, σ²)</td><td>Noise that is the sum of many small contributions. Thermal noise. The central-limit destination.</td><td>Density (1 / √(2πσ²)) exp( −(x − μ)² / (2σ²) ). About 68% of the mass is inside μ ± σ, 95% inside μ ± 2σ, 99.7% inside μ ± 3σ. P(X &gt; μ + σ) ≈ 0.16.</td></tr>
+  </table>
+  <p>Standardizing a Gaussian is how every table works. Z = (X − μ) / σ has mean 0 and variance 1. You compute z and read a tail. For the examples in this book the tails you need are: P(|Z| &gt; 1.96) ≈ 0.05 and P(|Z| &gt; 2.58) ≈ 0.01.</p>
+
+  <h3>Two variables at once</h3>
+  <p>A joint mass or density gives probabilities for pairs. The marginal of X is the joint with Y summed or integrated out. Independence is “joint equals the product of the marginals.” The covariance and the correlation coefficient are</p>
+  <div class="eq">
+    <p class="f">Cov(X, Y) = E[(X − E[X])(Y − E[Y])] = E[XY] − E[X] E[Y]</p>
+    <p class="f">ρ = Cov(X, Y) / (σ<sub>X</sub> σ<sub>Y</sub>), &nbsp; and −1 ≤ ρ ≤ 1</p>
+  </div>
+  <p>ρ = 0 means uncorrelated. Independent implies uncorrelated. The converse is true for jointly Gaussian variables and false in general. A multivariate normal is completely described by its mean vector and its covariance matrix. That is why PCA, which diagonalizes the covariance, is the natural coordinate system for Gaussian features. The concept note on PCA is the picture. You do not need to re-derive eigenvectors in December. You need to recognize “the off-diagonal of the covariance is the thing the multivariate normal is warning you about.”</p>
+  <p>The central limit theorem: the sum of many independent, identically distributed random variables with finite variance, scaled to have a fixed mean and variance, approaches a Gaussian. The average of n of them has variance σ²/n, so the standard deviation of the average shrinks as 1/√n. Four coin flips do not look Gaussian. Four hundred start to. This is why thermal noise, a sum of enormous numbers of tiny kicks, is modelled as Gaussian, and why averaging a measurement helps, slowly.</p>
+
+  <h3>A hypothesis test</h3>
+  <p>You have a claim and a list. The null hypothesis H<sub>0</sub> is the dull claim: the mean is still 50, the coin is still fair, the filter did not change the level. The alternative H<sub>1</sub> is the claim you are willing to be convinced of. A test statistic is one number computed from the list. The p-value is the probability, if H<sub>0</sub> were true, of a statistic at least as extreme as the one you saw. A small p-value means the data are awkward for the null.</p>
+  <p>You pick a significance level α before you look, often 0.05. Reject the null when p &lt; α. Two ways to be wrong:</p>
+  <ul>
+    <li>Type I, false alarm. Reject a true null. The test is built so this happens with probability about α.</li>
+    <li>Type II, miss. Fail to reject a false null. Its probability is β. Power is 1 − β. The syllabus names both. You rarely compute β by hand in week one, but you should be able to say which error a design is trading.</li>
+  </ul>
+  <p>In a receiver those two errors are a false alarm and a missed detection. The names changed. The table did not.</p>
+  <table>
+    <tr><th>Test</th><th>The question it answers</th><th>Statistic</th></tr>
+    <tr><td>z</td><td>Is the mean μ<sub>0</sub>, when you know σ?</td><td>z = (x̄ − μ<sub>0</sub>) / (σ / √n). Reject at 5% two-sided when |z| &gt; 1.96.</td></tr>
+    <tr><td>t</td><td>Same question, σ unknown, estimated by the sample standard deviation s, with the N − 1 version.</td><td>t = (x̄ − μ<sub>0</sub>) / (s / √n), degrees of freedom n − 1. The critical value is a little past 1.96 for small n.</td></tr>
+    <tr><td>Chi-square</td><td>Do these counts match a proposed distribution?</td><td>Σ (O − E)² / E. Degrees of freedom depend on how many categories and how many parameters you estimated.</td></tr>
+    <tr><td>ANOVA</td><td>Do several groups share one mean?</td><td>Compare the spread between group means with the spread inside groups. The ratio is an F statistic.</td></tr>
+  </table>
+  <p>Critical values used for the worked examples in this book, two-sided 5% unless noted:</p>
+  <table>
+    <tr><th>Case</th><th>Critical value</th></tr>
+    <tr><td>z</td><td>1.96 (and 2.58 at 1%)</td></tr>
+    <tr><td>t, df = 9</td><td>2.26</td></tr>
+    <tr><td>t, df = 19</td><td>2.09</td></tr>
+    <tr><td>χ², df = 1</td><td>3.84</td></tr>
+    <tr><td>F, df = (1, 2)</td><td>18.5</td></tr>
+  </table>
+  <div class="work">
+    <strong>A z-test.</strong> The specification says the mean level is 50. You know σ = 4. Sixteen observations have mean 53.
+    <p>Standard error = 4 / √16 = 1. z = (53 − 50) / 1 = 3.</p>
+    <p>|z| = 3 &gt; 1.96, and also &gt; 2.58. You reject the null at 5% and at 1%. The level has moved, or something in the setup has. The test does not tell you which.</p>
+  </div>
+  <div class="work">
+    <strong>A t-test, σ unknown.</strong> n = 10, x̄ = 53, s = 4, null mean 50. Use the N − 1 variance so that s is the one the t table expects; here s is given.
+    <p>Standard error = 4 / √10 ≈ 4 / 3.16 ≈ 1.27. t ≈ 3 / 1.27 ≈ 2.37.</p>
+    <p>df = 9. Critical value 2.26. You reject at 5%. The penalty for not knowing σ was small here because the shift is large. With t = 2.1 you would have rejected on a z-test and failed to reject on a t-test. That gap is why the two tests both exist.</p>
+  </div>
+  <div class="work">
+    <strong>Chi-square, a coin.</strong> 100 tosses, 60 heads and 40 tails. A fair coin predicts 50 and 50.
+    <p>χ² = (60 − 50)² / 50 + (40 − 50)² / 50 = 2 + 2 = 4.</p>
+    <p>df = 1. Critical value 3.84. The coin’s result is just past the 5% line. One more heads-and-tails swap and it would have sat on the line. Report the statistic and the comparison. “Unfair” is a conclusion about the null, at a stated α, not a personality judgment.</p>
+  </div>
+  <div class="work">
+    <strong>ANOVA, and why a small sample stays quiet.</strong> Group A is 2 and 4, mean 3. Group B is 6 and 8, mean 7. Grand mean 5.
+    <p>Between-group sum of squares = 2(3 − 5)² + 2(7 − 5)² = 16, on 1 degree of freedom. Mean square = 16.</p>
+    <p>Within-group sum of squares = (2−3)² + (4−3)² + (6−7)² + (8−7)² = 4, on 2 degrees of freedom. Mean square = 2.</p>
+    <p>F = 16 / 2 = 8. The critical value for F(1, 2) at 5% is about 18.5. You do not reject. The means look far apart, and with two points in each group the within-group noise is still allowed to be that large. If the four points had been tighter and the within sum had been 1, F would have been 32 and you would have rejected. ANOVA is a comparison of two spreads, not a glance at the means.</p>
+  </div>
+
+  <h3>Regression</h3>
+  <p>Linear regression fits y = a + b x by least squares. The slope and intercept from n points are</p>
+  <div class="eq">
+    <p class="f">b = Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) / Σ (x<sub>i</sub> − x̄)²</p>
+    <p class="f">a = ȳ − b x̄</p>
+  </div>
+  <p>The correlation r uses the same numerator and divides by √(S<sub>xx</sub> S<sub>yy</sub>). r² is the fraction of the variance of y that the line accounts for, in the least-squares sense.</p>
+  <div class="work">
+    <strong>Three points.</strong> (1, 2), (2, 3), (3, 5). Then x̄ = 2, ȳ = 10/3.
+    <p>S<sub>xx</sub> = 1 + 0 + 1 = 2.</p>
+    <p>S<sub>xy</sub> = (−1)(2 − 10/3) + 0 + (1)(5 − 10/3) = (−1)(−4/3) + 5/3 = 3.</p>
+    <p>b = 3/2. a = 10/3 − 3 = 1/3.</p>
+    <p>The line is y = 1/3 + (3/2) x. At x = 1 it predicts 11/6 ≈ 1.83 against the observed 2. At x = 3 it predicts 29/6 ≈ 4.83 against 5.</p>
+    <p>S<sub>yy</sub> = (−4/3)² + (−1/3)² + (5/3)² = 42/9 = 14/3. Then r = 3 / √(2 · 14/3) = 3 / √(28/3) ≈ 0.98. The line fits this tiny set tightly. Three points always look suggestive. The t-test on the slope, which the lecture will add, is what asks whether the slope is distinguishable from zero in a larger set.</p>
+  </div>
+  <p>Logistic regression is the version for a yes/no outcome. A line is a poor model for a probability because a line leaves [0, 1]. The logistic curve stays inside:</p>
+  <div class="eq"><p class="f">p = 1 / (1 + e<sup>−(a + b x)</sup>).</p></div>
+  <p>The quantity a + b x is the log-odds, log(p / (1 − p)). With a = −1 and b = 0.5, an input x = 0 gives p = 1 / (1 + e) ≈ 0.27, and x = 4 gives a + bx = 1 and p = 1 / (1 + e<sup>−1</sup>) ≈ 0.73. You have turned a score into a probability. Fitting a and b is a numerical optimization, not the closed form above. December’s job is to recognize the curve and the log-odds sentence. FoML’s classification notes are the neighbouring idea.</p>
+
+  <h3>Random processes</h3>
+  <p>A random variable is one number. A random process is a signal chosen at random: for each time you have a random variable, and the variables at different times are tied together. Noise at the output of a receiver is a process. A random bit stream is a process. One recording is one realization.</p>
+  <p>The mean function is μ(t) = E[X(t)]. The autocorrelation is</p>
+  <div class="eq"><p class="f">R(t<sub>1</sub>, t<sub>2</sub>) = E[ X(t<sub>1</sub>) X(t<sub>2</sub>) ].</p></div>
+  <p>Wide-sense stationary means the mean is a constant and the autocorrelation depends on the two times only through the lag τ = t<sub>1</sub> − t<sub>2</sub>. Write R(τ). Strict stationarity means every finite collection of samples has a joint distribution that does not care where you place the window. Strict stationarity plus finite variance implies wide-sense stationarity. For Gaussian processes the two coincide, because the mean and the covariance already fix the finite-dimensional distributions. Those finite-dimensional distributions are exactly the joint laws of (X(t<sub>1</sub>), …, X(t<sub>n</sub>)) for every finite set of times. The syllabus lists the phrase. This is the phrase.</p>
+  <div class="work">
+    <strong>White on a list, and a process that is stationary but not ergodic.</strong>
+    <p>Flip a fair coin at each sample and write +1 or −1, independently. The mean is 0. R[0] = E[X²] = 1. R[k] = 0 for every nonzero lag, because distinct samples are independent and each has mean 0. The autocorrelation is an impulse. Its Fourier transform is flat. That is white noise on a list, and it is wide-sense stationary.</p>
+    <p>A different process: draw A = ±1 once, fairly, and set X(t) = A for all time. The mean is 0. The autocorrelation is E[A · A] = 1 at every lag, which depends only on the fact that the lag does not matter. Wide-sense stationary. Now average one realization over time. You get +1 or you get −1, never 0. The time average is not the ensemble mean. The process is not mean-ergodic. Ergodicity is the permission slip to estimate averages from a single long recording. White noise of the coin-flip kind gives you that permission. A random constant does not.</p>
+  </div>
+  <p>The Wiener–Khinchin theorem: for a wide-sense stationary process, the power spectral density is the Fourier transform of the autocorrelation.</p>
+  <div class="eq"><p class="f">S(f) = ∫ R(τ) e<sup>−j 2π f τ</sup> dτ, &nbsp; and R is the inverse transform of S.</p></div>
+  <p>Continuous-time white noise is the idealization R(τ) = (N<sub>0</sub> / 2) δ(τ), so S(f) = N<sub>0</sub> / 2, flat on both sides of the frequency axis. Noise power in an engineering bandwidth B, counting positive frequencies once, is N<sub>0</sub> B. True white noise has infinite power. Every real noise is white only across the band you care about, which is why the anti-alias filter and the receiver’s IF filter appear in the same sentence as N<sub>0</sub>.</p>
+  <p>Estimating these from one record is the DSP lab’s stochastic experiment and the SSP course’s ergodicity lecture. The biased autocorrelation estimate of a length-N record is</p>
+  <div class="eq"><p class="f">r̂[k] = (1/N) Σ<sub>n</sub> x[n] x[n − k],</p></div>
+  <p>over the n where both samples exist. Divide by N − |k| and you unbias it and also make it noisier at large lags. The periodogram, |DFT|² / N, is the Fourier transform of this estimate. It is a legal spectrum estimate. It is a noisy one: the variance does not fall just because N grows, unless you average several periodograms or window them. That last sentence is the difference between “I took an FFT” and “I estimated a spectrum.”</p>
+
+  <h3>Signal space, for the other outline</h3>
+  <p>Page 56 of the coursebook replaces the hypothesis-test half with geometry. A finite-energy signal is a vector. The inner product and the energy are</p>
+  <div class="eq">
+    <p class="f">⟨x, y⟩ = Σ x[n] y[n] &nbsp; or &nbsp; ∫ x(t) y(t) dt</p>
+    <p class="f">E<sub>x</sub> = ⟨x, x⟩</p>
+  </div>
+  <p>If ⟨x, y⟩ = 0 the signals are orthogonal, and the energy of x + y is E<sub>x</sub> + E<sub>y</sub>. Orthogonal signals do not dump energy into each other’s correlators. A matched filter correlates the received wave with a stored copy of the pulse you hoped to send. The sample at the right instant is the inner product. Digital communication in Sem 5 is this geometry plus noise.</p>
+  <div class="work">
+    <strong>Two orthonormal pulses, on a list of length 2.</strong> Let u<sub>1</sub> = [1, 1] / √2 and u<sub>2</sub> = [1, −1] / √2.
+    <p>⟨u<sub>1</sub>, u<sub>2</sub>⟩ = (1 − 1) / 2 = 0. Each has energy 1. They are an orthonormal pair.</p>
+    <p>A received list r = [2, 0]. Its coordinates are ⟨r, u<sub>1</sub>⟩ = 2/√2 = √2 and ⟨r, u<sub>2</sub>⟩ = √2.</p>
+    <p>Rebuild: √2 · u<sub>1</sub> + √2 · u<sub>2</sub> = [1, 1] + [1, −1] = [2, 0]. The coordinates are a complete description. PCA was this idea aimed at a cloud of data points. Here the vectors are signals.</p>
+  </div>
+  <p>Monte Carlo is what you do when the integral or the test statistic has no pleasant closed form. Draw many independent realizations, compute the thing you care about on each, and average. The average converges to the expectation. The error typically shrinks as 1/√N, which is the central limit theorem applied to your average. A fair die has mean 3.5 and variance 35/12 ≈ 2.92, so the standard deviation of one throw is about 1.71. The average of 100 independent throws has standard deviation 0.171. You land within about 0.2 of 3.5 most of the time. That is a simulation of an expectation, and it is the method behind “we simulated the bit-error rate.”</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Your Bayes, regression, and PCA notes in <code>sem3/_concepts/</code>. The MNI regression sheets at <code>sem3/06-mni/resources/notes/6-Regression-Analysis.pdf</code>. FoML notes for naive Bayes and the sigmoid you have already trained. The one local random-process writeup is <code>sem4/01-ssp/resources/notes/Stochastic Process.pdf</code>, and the same file is copied under the DSP after-midsem notes. Papoulis, Franks, Haykin’s <em>Adaptive Filter Theory</em>, Gallager, and Oppenheim’s <em>Signals, Systems, and Inference</em> are the coursebook shelf and are not in the vault. There is no SSP past paper in the senior pack. When a paper appears in January, file it under <code>sem4/01-ssp/resources/pyqs/</code>.
+  </div>
+</section>
+
+<section class="chapter" id="bench">
+  <p class="kicker">Chapter 7</p>
+  <h2>The bench</h2>
+  <p>The workshop and the first analog-lab sessions assume you can identify a part, read a value, and get a stable trace. This is that evening.</p>
+  <h3>Resistors and capacitors</h3>
+  <p>A four-band resistor is read from the band nearest an end: first digit, second digit, multiplier, tolerance. Black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8, white 9. Gold as a multiplier is ×0.1. Gold as a tolerance is ±5%. Silver tolerance is ±10%.</p>
+  <div class="work">
+    <strong>Two you will actually pick up.</strong>
+    <p>Brown, black, red, gold. Digits 1 and 0, multiplier 10², tolerance 5%. That is 1.0 kΩ ± 5%, so anywhere from 950 Ω to 1050 Ω is an honest resistor.</p>
+    <p>Red, red, red, gold. Digits 2 and 2, multiplier 10². That is 2.2 kΩ ± 5%.</p>
+  </div>
+  <p>A ceramic capacitor marked 104 is 10 followed by four zeros, in picofarads: 100,000 pF = 100 nF = 0.1 μF. The mark 103 is 10 nF. Electrolytics print the capacitance and the voltage, and the stripe marks the negative lead. Putting one in backwards is how a small cylinder becomes a small event. Tantalum is polarized too.</p>
+  <h3>Diodes, LEDs, regulators</h3>
+  <p>The stripe on a diode is the cathode, the side that conventional current leaves. In diode mode a multimeter should show a forward drop around 0.6 V for silicon one way and an open circuit the other way. A reading near 0 V both ways is a short. An open both ways is a dead junction or a probe on the wrong pins.</p>
+  <p>On an LED the longer lead is the anode and the flat on the rim is the cathode side. A visible LED wants a series resistor. At 5 V and a desired 10 mA, with a forward drop near 2 V, the resistor sees 3 V and should be about 300 Ω. Use 330 Ω, which is the part you will find. The absolute maximum current on the datasheet is a damage limit, not an operating point.</p>
+  <p>A 7805 in the usual package, label toward you and legs down, is input, ground, output. The tab is ground. Confirm the part number in your hand. A 7905 is the negative regulator and the pins are not the same idea. The datasheet page that matters first is “absolute maximum ratings,” and the page that matters second is the pin drawing.</p>
+  <h3>The scope, once, properly</h3>
+  <p>A 10× probe multiplies the voltage scale by ten and loads the circuit with roughly 10 MΩ and a small capacitance instead of the meter's heavier hand. Compensation is the screw on the probe. Put the probe on the calibrator square. A rounded shoulder means the compensation capacitor is small. An overshoot means it is large. A flat top with square corners is the setting. Do this before you believe any edge in the communication lab.</p>
+  <p>Trigger on the channel you are looking at, edge mode, level near the middle of the wave. If the trace runs, the level is off the wave or you are triggering on the other channel. AC coupling hides the DC and is right for a small ripple on a large bias. DC coupling is right when the bias is the point. ALT and CHOP are two ways of drawing two channels; CHOP is the kinder one for slow signals. The analog scope and the DSO in assignments 1 and 2 of the communication lab are this paragraph on two instruments.</p>
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Your ACD lab notes for the particular scope in the department. Boylestad only for a device whose pinout is not in this chapter, and only the sections already listed in the Sem 3 remediation notes. The workshop sample journal, <code>sem4/06-product-workshop/resources/sample-journal-BT20ECE059.pdf</code>, shows the writeup style the department has accepted.
+  </div>
+</section>
+
+<section class="chapter" id="analog">
+  <p class="kicker">Chapter 8</p>
+  <h2>Analog communication</h2>
+  <p>Five credits, three of them in the classroom and a serious lab. The prerequisite is the signals chapter. The course is: move a message in frequency so it will fit a channel and an antenna, then move it back, then do the same with pulses, then say what noise did.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> The AM expansion, the efficiency at μ = 1, and the difference between AM, DSB-SC, and SSB on a spectrum sketch. Carson’s bandwidth and the image frequency are the next sitting.
+  </div>
+
+  <h3>Why a voice does not cross a city by itself</h3>
+  <p>Speech sits between a few hundred hertz and about 3.4 kHz. An antenna a quarter-wavelength long at 1 kHz is 75 km. The same speech, multiplied onto a 1 MHz carrier, wants an antenna of about 75 m, and a broadcast tower is a plausible object. Many such shifted voices can occupy one cable or one band if each is given a different carrier. That stacking is frequency-division multiplexing. Modulation is a change of address in frequency, done so that the address can be undone.</p>
+  <p>A channel that is not distortionless changes the shape, as in the signals chapter. The transmitter’s job is to hand the channel a signal the channel can carry. The receiver’s job is to invert the modulation and, where it can, the channel.</p>
+
+  <h3>Amplitude modulation</h3>
+  <p>Full AM lets the message m(t), scaled to stay at most 1 in absolute value, change the amplitude of a carrier:</p>
+  <div class="eq"><p class="f">s(t) = A<sub>c</sub> [1 + μ cos(ω<sub>m</sub> t)] cos(ω<sub>c</sub> t), &nbsp; 0 ≤ μ ≤ 1,</p></div>
+  <p>for a single tone. Expand with the product identity:</p>
+  <div class="eq"><p class="f">s(t) = A<sub>c</sub> cos(ω<sub>c</sub> t) + (A<sub>c</sub> μ / 2) cos((ω<sub>c</sub> + ω<sub>m</sub>) t) + (A<sub>c</sub> μ / 2) cos((ω<sub>c</sub> − ω<sub>m</sub>) t).</p></div>
+  <p>Three lines. The carrier is untouched by the message. Each sideband has amplitude A<sub>c</sub> μ / 2 and carries half of the message information. The bandwidth is 2 f<sub>m</sub>. For speech kept under 5 kHz that is a 10 kHz channel, which is why medium-wave stations are spaced on the order of 9 or 10 kHz.</p>
+  <figure>
+    <svg viewBox="0 0 640 150" role="img" aria-label="AM spectrum with a tall carrier and two shorter sidebands">
+      <line x1="40" y1="120" x2="600" y2="120" stroke="#1c1915"/>
+      <line x1="180" y1="120" x2="180" y2="70" stroke="#8f3d22" stroke-width="4"/>
+      <line x1="320" y1="120" x2="320" y2="28" stroke="#0e5c55" stroke-width="4"/>
+      <line x1="460" y1="120" x2="460" y2="70" stroke="#8f3d22" stroke-width="4"/>
+      <text x="180" y="140" text-anchor="middle" font-family="Avenir Next, Segoe UI, sans-serif" font-size="13" fill="#5c564c">fc − fm</text>
+      <text x="320" y="140" text-anchor="middle" font-family="Avenir Next, Segoe UI, sans-serif" font-size="13" fill="#5c564c">fc</text>
+      <text x="460" y="140" text-anchor="middle" font-family="Avenir Next, Segoe UI, sans-serif" font-size="13" fill="#5c564c">fc + fm</text>
+    </svg>
+    <figcaption>Full AM of a single tone. The carrier line is the tall one. Drop it and the picture is DSB-SC. Drop one sideband as well and the picture is SSB.</figcaption>
+  </figure>
+  <p>On an oscilloscope the envelope swings between A<sub>c</sub>(1 + μ) and A<sub>c</sub>(1 − μ). So</p>
+  <div class="eq"><p class="f">μ = (A<sub>max</sub> − A<sub>min</sub>) / (A<sub>max</sub> + A<sub>min</sub>).</p></div>
+  <p>The trapezoidal display in the lab is the same measurement in X-Y mode: the modulating tone on one axis, the modulated wave on the other, and the two vertical sides of the trapezoid are A<sub>max</sub> and A<sub>min</sub>. If A<sub>min</sub> reaches 0, μ = 1. If the envelope crosses itself, μ &gt; 1, the diode detector will follow a fold it should not follow, and the trapezoid grows a triangle. That is overmodulation.</p>
+  <div class="work">
+    <strong>μ from a picture, and the power that follows.</strong> A<sub>max</sub> = 12 V, A<sub>min</sub> = 4 V, both measured as amplitudes of the envelope.
+    <p>μ = (12 − 4) / (12 + 4) = 0.5. Sideband amplitude = A<sub>c</sub> μ / 2. Since A<sub>max</sub> = A<sub>c</sub>(1 + μ) = 1.5 A<sub>c</sub> = 12, A<sub>c</sub> = 8 V, and each sideband has amplitude 2 V.</p>
+  </div>
+  <p>Power. Into a resistance R, a sinusoid of amplitude A dissipates A² / (2R). Call the carrier power P<sub>c</sub> = A<sub>c</sub>² / (2R). Each sideband has amplitude A<sub>c</sub> μ / 2, so each has power (μ² / 4) P<sub>c</sub>, and together they have (μ² / 2) P<sub>c</sub>. The total is</p>
+  <div class="eq"><p class="f">P<sub>t</sub> = P<sub>c</sub> (1 + μ² / 2).</p></div>
+  <p>Efficiency is the fraction of transmitted power that sits in the sidebands, which is the only part a receiver needs:</p>
+  <div class="eq"><p class="f">η = (μ² / 2) / (1 + μ² / 2) = μ² / (2 + μ²).</p></div>
+  <div class="work">
+    <strong>The expensive carrier.</strong> P<sub>c</sub> = 100 W.
+    <p>At μ = 1, sideband power = 50 W, total = 150 W, efficiency = 50/150 = 1/3. Two-thirds of the transmitter is spent on a tone that carries no message. It is spent so that a diode can see an envelope.</p>
+    <p>At μ = 0.5, sideband power = 12.5 W, total = 112.5 W, efficiency = 12.5/112.5 = 1/9 ≈ 11%. Quiet passages are even less efficient. Broadcast AM accepts this because the receiver stays cheap.</p>
+  </div>
+  <p>The diode detector is a diode followed by a capacitor to ground and a resistor. The capacitor charges toward the peaks and leaks through the resistor between them. It follows the envelope and ignores the carrier, provided the time constant sits between the two rates:</p>
+  <div class="eq"><p class="f">1 / ω<sub>c</sub> ≪ RC ≪ 1 / ω<sub>m</sub>,</p></div>
+  <p>with a tighter upper bound once μ is close to 1, because a deep envelope falls faster than a tone and the capacitor has to be willing to fall with it. If RC is too long the detector bridges across the troughs. If it is too short, carrier ripple remains in the audio. The lab asks you to see both failures.</p>
+
+  <h3>Suppressing what you do not need to send</h3>
+  <p>DSB-SC drops the “1”:</p>
+  <div class="eq"><p class="f">s(t) = A<sub>c</sub> m(t) cos(ω<sub>c</sub> t).</p></div>
+  <p>Both sidebands remain. The carrier line is gone. Every watt is message, and the bandwidth is still 2 f<sub>m</sub>. A diode no longer has an envelope it can trust, because the envelope of a suppressed-carrier wave follows |m(t)| and loses the sign. Demodulation multiplies again by a locally generated carrier, 2 cos(ω<sub>c</sub> t), and low-passes. The product identity returns a copy of m(t) and a copy up near 2 f<sub>c</sub>, which the filter kills. The local carrier has to match the original in frequency and, closely enough, in phase. That requirement is coherent demodulation. It is why DSB-SC is honest about power and fussy about receivers. The trainers ST 2201 and ST 2202 exist so you can watch full AM and DSB on a scope and on the analyzer, then put the carrier back.</p>
+  <p>SSB keeps one sideband. Bandwidth falls to f<sub>m</sub>. You can filter DSB hard enough that one sideband is gone, which is difficult at low modulating frequencies because they sit against the carrier. Or you can use the phasing method: two multipliers on carriers 90° apart, fed by message versions 90° apart, added so one sideband cancels. The receiver is still coherent. A transmission-mode SSB signal sometimes sends a small pilot so the receiver can rebuild the carrier. Vestigial sideband is the compromise used when the message has important energy near zero frequency and a perfect cutoff is impossible: one full sideband, plus a vestige of the other. Analog television’s picture was the classic user. The low frequencies near the carrier survive. The bandwidth sits between SSB and DSB.</p>
+  <p>FDM places several SSB channels side by side with different carriers and a guard band. The receiver tunes, filters one slot, and demodulates. The whole of broadcast radio is FDM with the tuning knob as the channel selector.</p>
+
+  <h3>Angle modulation</h3>
+  <p>PM and FM hide the message in the angle of the carrier and keep the amplitude constant. A limiter in the receiver can then shave off amplitude noise. For a tone,</p>
+  <div class="eq"><p class="f">s(t) = A<sub>c</sub> cos(ω<sub>c</sub> t + β sin(ω<sub>m</sub> t)).</p></div>
+  <p>β is the peak phase deviation in radians. For FM, β = Δf / f<sub>m</sub>, where Δf is the peak frequency deviation. For PM, β is proportional to the peak of the message itself. FM is PM fed with the integral of the message. That one sentence is Armstrong’s architecture: integrate the audio, phase-modulate a stable oscillator by a small angle, then multiply the frequency. A frequency multiplier multiplies the carrier and the deviation by the same integer, so β grows. You start with a narrow, clean deviation and end with a wide one, then mix the carrier back down to the channel you were assigned.</p>
+  <p>The spectrum of tone FM is a carrier and an infinite family of sidebands spaced by f<sub>m</sub>, with heights set by Bessel functions J<sub>n</sub>(β). You do not need the Bessel table in December. You need Carson’s rule, which keeps the sidebands that hold nearly all the power:</p>
+  <div class="eq"><p class="f">B<sub>T</sub> ≈ 2 (β + 1) f<sub>m</sub> = 2 (Δf + f<sub>m</sub>).</p></div>
+  <p>It is a rule of thumb, not a theorem with a sharp cutoff. It is the number the spectrum analyzer will roughly agree with.</p>
+  <div class="work">
+    <strong>Broadcast FM.</strong> Δf = 75 kHz, the highest audio is 15 kHz.
+    <p>β = 75 / 15 = 5. B<sub>T</sub> ≈ 2(5 + 1)·15 kHz = 180 kHz.</p>
+    <p>The channel spacing in the 88–108 MHz band is 200 kHz. Carson’s estimate fits in the slot, with a little room. Narrowband FM is the regime β ≪ 1, often taken as β &lt; 0.5. Its spectrum looks like AM, a carrier and one pair of sidebands, except the sidebands are in quadrature with the carrier rather than in phase with it. A narrowband receiver that pretends it is AM will distort. Wideband FM is β large, many sideband pairs, and the noise advantage that justifies the bandwidth.</p>
+  </div>
+  <p>Generating it. A varactor is a reverse-biased diode used as a voltage-dependent capacitor in the oscillator tank, so the audio wiggles the resonant frequency. That is direct FM. A reactance modulator is a transistor circuit that imitates that capacitor or inductor. Armstrong, above, is indirect: a phase modulator plus multipliers.</p>
+  <p>Detecting it. A slope detector parks the carrier on the skirt of a tuned circuit, so frequency changes become amplitude changes, and then uses an envelope detector. It is crude and asymmetric. The Foster–Seeley discriminator is a phase detector built from a transformer and two diodes; it needs a limiter ahead of it because amplitude changes still move the output. The ratio detector rearranges the diodes and a large capacitor so amplitude variations are largely rejected, and the limiter can be lighter. A PLL locks a local oscillator to the incoming angle; the voltage that steers the local oscillator is the demodulated message. The lab’s ST 2203 session lines these up on purpose: varactor, reactance, detuned circuit, quadrature, PLL, Foster–Seeley, ratio detector. You want to be able to say, for each, whether it makes FM or undoes it.</p>
+  <p>Stereo FM is one channel that carries two. The sum L + R occupies 0–15 kHz, so a mono receiver hears both speakers added and remains happy. A 19 kHz pilot marks the transmission as stereo. The difference L − R is DSB-SC on a 38 kHz subcarrier, occupying roughly 23–53 kHz. The receiver doubles the pilot to rebuild 38 kHz, demodulates the difference, and adds and subtracts to separate L and R. Bandwidth still fits Carson’s broadcast number because the audio that set Δf was already the composite, not a single 15 kHz tone in the simple example. When you compute β, use the highest frequency that is actually modulating the carrier.</p>
+
+  <h3>Receivers</h3>
+  <p>A tuned-radio-frequency receiver amplifies at the station’s own frequency, with several tuned stages ganged to the knob. The bandwidth and the gain change as you tune, because a tuned circuit’s Q does not automatically track. The superheterodyne converts every station to one fixed intermediate frequency and does the serious filtering there, where the filter can be good and does not have to move.</p>
+  <figure>
+    <svg viewBox="0 0 640 118" role="img" aria-label="Superheterodyne block diagram">
+      <rect x="16" y="36" width="90" height="40" rx="6" fill="#e7f3f1" stroke="#0e5c55"/>
+      <rect x="140" y="36" width="80" height="40" rx="6" fill="#fffdf8" stroke="#8a6818"/>
+      <rect x="254" y="36" width="70" height="40" rx="6" fill="#fffdf8" stroke="#1c1915"/>
+      <rect x="358" y="36" width="70" height="40" rx="6" fill="#e7f3f1" stroke="#0e5c55"/>
+      <rect x="462" y="36" width="80" height="40" rx="6" fill="#fffdf8" stroke="#8f3d22"/>
+      <rect x="560" y="36" width="64" height="40" rx="6" fill="#f4efe4" stroke="#8a6818"/>
+      <text x="61" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">RF filter</text>
+      <text x="180" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">mixer</text>
+      <text x="289" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">IF</text>
+      <text x="393" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">detector</text>
+      <text x="502" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">audio</text>
+      <text x="592" y="60" text-anchor="middle" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">AGC</text>
+      <path d="M106 56 H140 M220 56 H254 M324 56 H358 M428 56 H462 M542 56 H560" stroke="#1c1915"/>
+      <text x="180" y="28" text-anchor="middle" font-size="11" fill="#5c564c" font-family="Avenir Next, Segoe UI, sans-serif">+ local oscillator</text>
+    </svg>
+    <figcaption>Every station is slid to the same IF. The RF filter’s remaining job is to reject the image before the mixer creates it.</figcaption>
+  </figure>
+  <p>High-side injection sets the local oscillator at f<sub>s</sub> + f<sub>IF</sub>. The mixer produces the difference, which is f<sub>IF</sub>, and also a sum that the IF filter rejects. A second station, the image, sits on the other side of the oscillator at the same distance:</p>
+  <div class="eq"><p class="f">f<sub>image</sub> = f<sub>s</sub> + 2 f<sub>IF</sub> &nbsp; (high-side injection).</p></div>
+  <div class="work">
+    <strong>A medium-wave number.</strong> Station at 1000 kHz, IF at 455 kHz, the usual broadcast value. Confirm the IF printed on the trainer before you quote it in a journal.
+    <p>Local oscillator = 1455 kHz. Image = 1000 + 910 = 1910 kHz.</p>
+    <p>Both 1000 kHz and 1910 kHz produce a 455 kHz difference against 1455 kHz. The IF filter cannot tell them apart. The RF stage before the mixer has to have already attenuated 1910 kHz. Image-frequency rejection is a specification of that front end. A higher IF pushes the image farther from the station and makes the RF filter’s job easier, and makes a sharp IF filter harder. 455 kHz is the historical compromise for AM broadcast.</p>
+  </div>
+  <p>Sensitivity is the weakest signal, usually quoted with a stated signal-to-noise ratio, that the receiver can still turn into usable audio. Selectivity is how well it rejects the adjacent station, set mostly by the IF filters. Fidelity is how little the audio path distorts the message. The lab asks for curves of all three on the ST 2202 receiver. AGC measures the output level and turns the RF or IF gain down when the station is strong, so a nearby transmitter does not shout and a distant one does not vanish as you tune. The control voltage is itself a slow version of the carrier level. On SSB the AGC has less carrier to look at, which is why that lab session is its own afternoon.</p>
+  <p>A handset transceiver uses one antenna for both directions, with a switch or a duplexer so the transmitter does not cook the receiver. The superhet skeleton is still in there. A modern handset often converts directly to baseband, a zero IF, and finishes the filtering in a chip. The words you are collecting — image, IF, AGC, selectivity — are how you read either diagram.</p>
+
+  <h3>Pulses</h3>
+  <p>Sampling, from the signals chapter, is the start of pulse modulation. PAM lets the height of a pulse carry the sample. Natural PAM uses the waveform’s own value across a short switch closure. Flat-top PAM holds the value, which is easier to digitize later and multiplies the spectrum by a sinc. PWM lets the width of a constant-height pulse carry the sample. PPM lets the position of a narrow pulse carry it. Detection rebuilds a staircase or a width and then low-passes back to audio.</p>
+  <p>TDM interleaves samples from several signals on one wire. A frame is one sample from each user. A sync pulse marks the start of the frame so the receiver knows which pulse is whose. Guard time keeps neighbouring pulses from overlapping after a little delay distortion. Once you also quantize the height into a finite number of bits, you have left analog pulse modulation and entered pulse-code modulation, which is digital communication and a Sem 5 course. The door is worth seeing. You do not have to walk through it in December.</p>
+  <p>The pulse trainer is written as ST 2110 in the PAM assignment and ST 2210 in the PPM, PWM, and voice assignments. Read the label on the bench and use that name in the journal.</p>
+
+  <h3>Noise, at the level this course starts</h3>
+  <p>Additive noise means the received wave is the sent wave plus a process you did not ask for. The signal-to-noise ratio is signal power over noise power, in the bandwidth of whatever stage you are standing at. With the two-sided density N<sub>0</sub>/2 from the probability chapter, an ideal bandpass filter of width B contributes noise power N<sub>0</sub> B.</p>
+  <p>An envelope detector on AM has no threshold miracle. Weaker carrier, noisier audio, in a smooth way. Wideband FM is different. Above a carrier-to-noise threshold, widening the deviation improves the output signal-to-noise ratio sharply, which is why Carson’s 180 kHz buys you quiet audio. Below that threshold the limiter loses the carrier and the audio collapses. The lecture writes a factor that grows like β². The constant in front of β² is a table entry you can learn when the notes arrive. The shape of the story is the part that makes the bandwidth feel intentional: you spend spectrum, and above threshold you are paid in quiet.</p>
+
+  <h3>What the fifteen lab afternoons are</h3>
+  <ol>
+    <li>Analog scope and function generator. Calibrator, ALT and CHOP, trigger, the generator’s shapes.</li>
+    <li>Digital scope. Probe compensation, trigger menu, auto-setup, and why auto-setup sometimes lies.</li>
+    <li>Spectrum analyzer, first look. A 48 MHz test signal, the tracking generator, harmonics of sine, square, and triangle. A square wave’s odd harmonics are the Fourier-series fact, visible.</li>
+    <li>The HM-5014 analyzer. An unknown frequency and level, a television-band carrier if the sheet still asks, harmonics again.</li>
+    <li>Filter responses on the analyzer. Low-pass, high-pass, band-pass, band-reject, and where the cutoff is declared.</li>
+    <li>An amplitude-plus-frequency path on the analyzer: modulator output, then mixer output. You are watching a multiplication create sum and difference lines.</li>
+    <li>DSB on ST 2201 and ST 2202. Full AM, μ from the trapezoid, DSB reception, the diode detector.</li>
+    <li>SSB on the same trainers. Generation, reception, AGC.</li>
+    <li>FM generation on ST 2203. Varactor and reactance modulator.</li>
+    <li>FM detectors on ST 2203. Slope, quadrature, PLL, Foster–Seeley, ratio.</li>
+    <li>AM receiver on ST 2202. Selectivity, sensitivity, fidelity.</li>
+    <li>PAM on ST 2110. The sampling theorem, natural and flat-top, sample and hold, demodulation.</li>
+    <li>PPM on ST 2210.</li>
+    <li>PWM on ST 2210, at two sampling rates.</li>
+    <li>One voice, three pulse methods, on ST 2210.</li>
+  </ol>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Lathi, <em>Modern Digital and Analog Communication Systems</em>, and the solutions manual, in <code>sem4/02-analog-communication/resources/books/</code>. His early chapters overlap the signals repair. The AM, angle-modulation, and sampling chapters are the ones to open when you want more problems than this PDF works. Class notes: <code>Analog Comm Notes updated.pdf</code>, <code>Joydeep Theory.pdf</code>, and the dated AC sheets in the same <code>notes/</code> folder. Lab writeups and the analyzer notes are in <code>sem4/02-analog-communication-lab/resources/</code>. Past papers are in <code>sem4/02-analog-communication/resources/pyqs/</code>: the 2024 mid and end, the 2022 sessional, Bhurane’s 2021 mid, the winter 2020 end, and <code>Analog_Com_End_Sem.pdf</code>. Kennedy and Frenzel are the coursebook’s other textbooks and are not downloaded. Gandhi’s lab book matches the fifteen assignments and is not in the vault.
+  </div>
+</section>
+
+<section class="chapter" id="dsp">
+  <p class="kicker">Chapter 9</p>
+  <h2>Digital signal processing</h2>
+  <p>Four credits, with a lab that is mostly code. The prerequisite is the list half of the signals chapter. This course takes convolution, the DFT, and filter design seriously enough that you can build them.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> Linear against circular convolution on one example, the DFT of a single impulse, and the three-point moving average as an FIR filter. Overlap-add and the bilinear warp are the next sitting.
+  </div>
+
+  <h3>Lists and the systems on them</h3>
+  <p>A delay by one sample is the memory cell of every structure in this course. An LTI system is still convolution. It is stable when the impulse response is absolutely summable, and causal when h[n] is zero for n &lt; 0. The frequency response is the DTFT of h, or H(z) evaluated on the unit circle. Digital frequency ω̂ = 2π f / f<sub>s</sub> lives in radians per sample. The point ω̂ = π is the highest frequency a real list can hold, f<sub>s</sub>/2.</p>
+
+  <h3>Linear and circular convolution</h3>
+  <p>Linear convolution is the operation an LTI filter performs. Its length is N + M − 1 for lists of length N and M. Circular convolution of two length-N lists treats both as one period of a periodic sequence. It is what a product of DFTs inverts to. They agree when the circular length is long enough that the linear result’s tail does not wrap around and land on its head, which means the circular length is at least the linear length.</p>
+  <div class="work">
+    <strong>Where they differ, and the zeros that repair it.</strong> x = [1, 2, 3], h = [1, 1].
+    <p>Linear convolution: y[0] = 1, y[1] = 2 + 1 = 3, y[2] = 3 + 2 = 5, y[3] = 3. Result [1, 3, 5, 3], length 4.</p>
+    <p>Circular, length 3, with h padded to [1, 1, 0]. Each output is x[n] + x[n − 1], indices mod 3. y[0] = x[0] + x[2] = 1 + 3 = 4. y[1] = 2 + 1 = 3. y[2] = 3 + 2 = 5. Result [4, 3, 5]. The leftover 3 from the linear tail wrapped onto the first sample and turned 1 into 4.</p>
+    <p>Pad both to length 4: x = [1, 2, 3, 0], h = [1, 1, 0, 0]. Then y[0] = 1 + 0 = 1, y[1] = 3, y[2] = 5, y[3] = 0 + 3 = 3. The circular result matches the linear one. Zero-padding to at least N + M − 1 is the whole trick behind “filtering with the DFT.”</p>
+  </div>
+  <p>Cross-correlation is the same slide without the flip. It measures alignment. The lab’s first experiment asks for linear convolution, circular convolution, and cross-correlation of one pair, precisely so you do not treat them as three names for one sum. On x = [1, 2, 1] and h = [1, −1], linear convolution is [1, 1, −1, −1]. The correlation at lag 0, Σ x[n] h[n], is 1·1 + 2·(−1) = −1. Different number, different question. Convolution asks “what comes out of this filter.” Correlation asks “how well do these two lists line up.”</p>
+
+  <h3>The DFT</h3>
+  <div class="eq">
+    <p class="f">X[k] = Σ<sub>n=0</sub><sup>N − 1</sup> x[n] e<sup>−j 2π k n / N</sup>, &nbsp; k = 0, …, N − 1</p>
+    <p class="f">x[n] = (1/N) Σ<sub>k=0</sub><sup>N − 1</sup> X[k] e<sup>j 2π k n / N</sup></p>
+  </div>
+  <p>X[k] is the DTFT sampled at frequencies 2πk/N. It is also the spectrum of one period of a periodic list. A finite record of a pure sine whose frequency is not one of those bins leaks into every bin. That leakage is the rectangular window of the “I only recorded N samples” cut, convolved in frequency with the true line. Zero-padding interpolates the DTFT curve and makes the picture smoother. It does not add information, and it does not narrow the main lobe. A longer record narrows the main lobe.</p>
+  <div class="work">
+    <strong>Two transforms to do by hand.</strong>
+    <p>x = [1, 0, 0, 0]. Every term in the sum is zero except n = 0, and that term is 1. So X = [1, 1, 1, 1]. An impulse contains every bin equally. The inverse puts the 1/N in front, so the inverse of [1, 1, 1, 1] is [1, 0, 0, 0], as required.</p>
+    <p>x = [1, 1, 0, 0]. X[0] = 1 + 1 = 2. X[1] = 1 + e<sup>−jπ/2</sup> = 1 − j. X[2] = 1 + e<sup>−jπ</sup> = 0. X[3] = 1 + e<sup>−j3π/2</sup> = 1 + j. A list that is constant on two samples and zero on two has killed the Nyquist bin.</p>
+  </div>
+  <p>Properties the lab will ask you to demonstrate:</p>
+  <ul>
+    <li>Linearity.</li>
+    <li>A circular shift in time multiplies X[k] by e<sup>−j 2π k m / N</sup>.</li>
+    <li>Parseval: (1/N) Σ |X[k]|² = Σ |x[n]|². Energy computed in either domain matches, with the 1/N on the frequency side because of where this book puts the inverse DFT’s scale.</li>
+    <li>The DFT of a circular convolution is the product of the DFTs. This is why the pad-and-multiply procedure computes a linear convolution.</li>
+  </ul>
+
+  <h3>Filtering a long list</h3>
+  <p>A record longer than a comfortable FFT is cut into blocks. Overlap-add cuts the input into non-overlapping blocks of length L, pads each to at least L + M − 1 where M is the filter length, takes the linear convolution of each block with h by way of the DFT, and adds the tails where neighbouring results overlap.</p>
+  <div class="work">
+    <strong>Overlap-add, small enough to check.</strong> x = [1, 2, 3, 4, 5], h = [1, 1], so M = 2. Full linear result: [1, 3, 5, 7, 9, 5].
+    <p>Blocks of L = 2: [1, 2], [3, 4], [5]. Convolve each with [1, 1]: [1, 3, 2], [3, 7, 4], [5, 5].</p>
+    <p>Add the tail of each onto the head of the next: [1, 3, 2+3, 7, 4+5, 5] = [1, 3, 5, 7, 9, 5].</p>
+  </div>
+  <p>Overlap-save uses circular convolution and throws away the contaminated samples. Each input block has length N and overlaps the previous block by M − 1 samples. The first M − 1 outputs of the circular convolution are wrapped garbage. The rest are the linear-convolution samples you keep. With the same x and h, N = 3, prepend one zero:</p>
+  <ul>
+    <li>Block [0, 1, 2], circular with [1, 1, 0], gives [2, 1, 3]. Drop the first sample. Keep [1, 3].</li>
+    <li>Block [2, 3, 4] gives [6, 5, 7]. Keep [5, 7].</li>
+    <li>Block [4, 5, 0] gives [4, 9, 5]. Keep [9, 5].</li>
+  </ul>
+  <p>Concatenating the kept samples rebuilds [1, 3, 5, 7, 9, 5]. Both algorithms exist because the DFT wants periodic lists and filters want linear convolution. You pick one and you stay with it inside a program.</p>
+
+  <h3>The FFT, Goertzel, and the chirp</h3>
+  <p>A direct DFT is on the order of N² complex multiplies. A radix-2 FFT is on the order of (N/2) log<sub>2</sub> N, provided N is a power of two. For N = 1024 that is about a million against about five thousand. The algorithm splits the list into even and odd samples, takes the half-length transforms, and combines them with twiddle factors W<sup>k</sup> = e<sup>−j 2π k / N</sup>:</p>
+  <div class="eq"><p class="f">X[k] = G[k] + W<sup>k</sup> H[k], &nbsp; X[k + N/2] = G[k] − W<sup>k</sup> H[k],</p></div>
+  <p>where G is the DFT of the evens and H is the DFT of the odds, each repeated so the indices make sense. One butterfly is that pair of lines: a sum and a difference after one twiddle multiply. Radix-3 and radix-4 are the same divide-and-conquer with a different factor, useful when N is divisible by 3 or 4. Implement radix-2 first. The others are the theory acknowledging that two is not the only integer.</p>
+  <p>Goertzel computes a single bin with a real recurrence, cheaper than an FFT when you want a handful of tones, as in telephone signalling:</p>
+  <div class="eq"><p class="f">v[n] = x[n] + 2 cos(2π k / N) v[n − 1] − v[n − 2],</p></div>
+  <p>with a small complex multiply at the end to turn v into the bin. It is a resonator, a pole on the unit circle at the frequency of interest, damped in practice by running it only for N samples.</p>
+  <p>The chirp-z transform evaluates the z-transform on a spiral of points, so you can zoom into a narrow band with a spacing the plain DFT will not give you. Bluestein’s identity rewrites the chirp sum as a convolution, and an FFT computes the convolution. The name in the syllabus is the permission to use a nonuniform or a short-arc spectrum without pretending it is an ordinary DFT.</p>
+  <p>Fixed-point rounding adds a little noise at every product. A direct DFT does on the order of N products on the way to one bin. A radix-2 FFT does on the order of log<sub>2</sub> N. The FFT accumulates less rounding noise. The lecture puts a constant on that comparison. December only needs the direction of the inequality.</p>
+
+  <h3>Structures</h3>
+  <p>A structure is a drawing of delays, gains, and adders that realizes a given H(z). The transfer function does not fix the drawing, and the drawings behave differently once coefficients are rounded.</p>
+  <p>Direct form I implements the zeros and the poles with separate delay chains. Direct form II shares one chain and uses the minimum number of delays, so it is called canonic. Cascade form factors H(z) into second-order sections. Parallel form writes H(z) as a sum of partial fractions. Cascade is the default in fixed-point work because each pair of poles sits in its own section, and a rounding error there cannot drag an unrelated pole across the unit circle as easily as in one big polynomial.</p>
+  <p>A lattice section is parameterized by reflection coefficients. For an all-pole filter, keeping every reflection coefficient strictly inside (−1, 1) keeps the filter stable. That is a structural guarantee the direct form does not give you after rounding.</p>
+  <p>The frequency-sampling structure builds an FIR whose frequency response passes through specified DFT samples: a comb 1 − z<sup>−N</sup>, followed by resonators at the bin frequencies, with gains equal to the samples you wanted. It is natural when the specification is a list of bin heights. State space writes the same filter as a vector of memories,</p>
+  <div class="eq"><p class="f">s[n + 1] = A s[n] + B x[n], &nbsp; y[n] = C s[n] + D x[n].</p></div>
+  <p>Many (A, B, C, D) realize one H(z). The syllabus wants you to recognize the shape. It does not want a derivation of the similarity transform in December.</p>
+  <p>Roundoff, once the structure is chosen, shows up three ways. Coefficient quantization moves poles and zeros. Overflow wraps or clips and can lock a recursive filter into a large oscillation. A limit cycle is a small periodic output that continues after the input has become zero, because rounding is not linear. More bits, a cascade of second-order sections, and sometimes a deliberate dither are the usual replies.</p>
+
+  <h3>FIR design</h3>
+  <p>An FIR filter has a finite impulse response, all zeros, and no poles except at the origin. It is stable for any coefficients. If the coefficients are symmetric or antisymmetric, the phase is exactly linear and the group delay is the constant (L − 1)/2 samples for a length-L filter. Ears, and the distortionless-transmission specification, like that constant.</p>
+  <table>
+    <tr><th>Type</th><th>Length and symmetry</th><th>What it cannot be</th></tr>
+    <tr><td>I</td><td>Odd length, symmetric</td><td>No forced zero at 0 or π. Low-pass is allowed.</td></tr>
+    <tr><td>II</td><td>Even length, symmetric</td><td>A zero at ω = π. It cannot be a high-pass or a band-stop.</td></tr>
+    <tr><td>III</td><td>Odd length, antisymmetric</td><td>Zeros at 0 and at π, plus a built-in 90° shift. A differentiator or a Hilbert transformer, not a low-pass.</td></tr>
+    <tr><td>IV</td><td>Even length, antisymmetric</td><td>A zero at ω = 0.</td></tr>
+  </table>
+  <p>The three-point moving average is the smallest friendly FIR:</p>
+  <div class="eq"><p class="f">y[n] = (x[n] + x[n − 1] + x[n − 2]) / 3, &nbsp; h = [1/3, 1/3, 1/3].</p></div>
+  <p>At ω = 0 the gain is 1. At ω = 2π/3 the three complex samples are the three cube roots of unity and they sum to 0. A period-3 oscillation disappears. The delay is one sample. It is type I in miniature, length 3.</p>
+  <p>The window method starts from the ideal brick-wall low-pass, whose impulse response is an everlasting sinc, and does three things. Shift the sinc by α = (L − 1)/2 so the peak sits inside the record and the filter becomes causal. Truncate it to length L. Multiply by a window so the abrupt cut, which is a rectangular window and produces about 9% passband ripple and sidelobes near −13 dB, becomes gentler. A Hann window brings the first sidelobe down near −31 dB, a Hamming window near −43 dB, a Blackman window near −57 dB, each at the cost of a wider transition band. The window’s transform convolves with the brick wall. You are choosing that convolution’s shape.</p>
+  <p>Optimal linear-phase FIR design, the Parks–McClellan algorithm, adjusts the coefficients until the approximation error ripples with equal height across the passband and the stopband. A window method does not promise that. The equiripple filter is the one the syllabus means by “optimal.” Minimum-phase FIR keeps every zero inside or on the unit circle. Among all FIRs with a given magnitude response, it has the smallest delay. You obtain one by reflecting any outside zero z<sub>0</sub> to 1/z<sub>0</sub>*, which does not change the magnitude on the unit circle and does change the phase. Linear phase and minimum phase are different wishes. A symmetric FIR has zeros in reciprocal pairs, so it is minimum-phase only in trivial cases.</p>
+
+  <h3>IIR design</h3>
+  <p>An IIR filter has poles and an infinitely long impulse response, usually realized recursively. The classical route designs an analog filter and maps it to z.</p>
+  <p>Butterworth, analog, is maximally flat at the origin. With the cutoff at 1 radian per second,</p>
+  <div class="eq"><p class="f">|H(jΩ)|² = 1 / (1 + Ω<sup>2n</sup>).</p></div>
+  <p>The poles lie on the unit circle in the left half-plane, equally spaced in angle. For n = 2 they sit at e<sup>j3π/4</sup> and e<sup>j5π/4</sup>, and</p>
+  <div class="eq"><p class="f">H(s) = 1 / (s² + √2 s + 1).</p></div>
+  <div class="work">
+    <strong>Choosing the order.</strong> Cutoff 1 rad/s at the 3 dB point, and you want the power gain down to 0.01 (−20 dB) by Ω = 2.
+    <p>1 / (1 + 2<sup>2n</sup>) = 0.01, so 2<sup>2n</sup> = 99. Then 2n log<sub>2</sub> 2 = log<sub>2</sub> 99 ≈ 6.63, and n ≈ 3.32. You take n = 4. The hand algebra you should finish yourself is the n = 2 case above. The n = 4 polynomial is a job for the Butterworth note in the after-midsem folder, which already tabulates it.</p>
+  </div>
+  <p>Chebyshev type I allows a ripple in the passband and gets a steeper cutoff for the same order. The poles sit on an ellipse. Inverse Chebyshev is monotonic in the passband and ripples in the stopband. Elliptic ripples in both and is the steepest of the four for a given order. The names are the specification. The polynomials are in the after-midsem Chebyshev notes and in Oppenheim’s design chapter.</p>
+  <p>Three maps from s to z:</p>
+  <ul>
+    <li>Replace derivatives by a backward difference, s ≈ (1 − z<sup>−1</sup>)/T. Simple, and inaccurate near f<sub>s</sub>/2.</li>
+    <li>Impulse invariance: sample the analog impulse response, h[n] = T h<sub>a</sub>(nT). The frequency response aliases. Usable for low-pass filters that are already quiet near f<sub>s</sub>/2. A poor idea for high-pass filters, which live where the aliasing is worst.</li>
+    <li>The bilinear transform, the one to learn:</li>
+  </ul>
+  <div class="eq"><p class="f">s = (2/T) (1 − z<sup>−1</sup>) / (1 + z<sup>−1</sup>), &nbsp; Ω = (2/T) tan(ω / 2).</p></div>
+  <p>The entire jΩ axis maps onto the unit circle, once. There is no alias. Frequencies warp: the analog frequency you must design is not the digital frequency you want, unless you prewarp. Near ω = 0, tan(ω/2) ≈ ω/2 and the map is almost linear. Near ω = π the tangent blows up and the warp is violent.</p>
+  <div class="work">
+    <strong>Prewarp at two places.</strong> T = 1 for the arithmetic.
+    <p>A modest cutoff ω = 0.2π. Then Ω = 2 tan(0.1π) = 2 tan 18° ≈ 2 · 0.325 = 0.65. The naive “Ω = ω” would have said 0.63. Almost the same.</p>
+    <p>A cutoff near Nyquist, ω = 0.8π. Ω = 2 tan(0.4π) = 2 tan 72° ≈ 2 · 3.08 = 6.16. The naive guess is 2.51. If you skip the prewarp, your digital filter turns the corner in the wrong place, badly. Design the Butterworth at the prewarped Ω, then substitute the bilinear formula for s.</p>
+  </div>
+  <p>Spectral transformation turns a low-pass prototype into a high-pass, band-pass, or band-stop by a substitution in z. The low-pass-to-high-pass swap replaces z<sup>−1</sup> by −z<sup>−1</sup>, which mirrors the response about ω = π/2. The lab will ask for all four bands from more than one approximation. Butterworth and Chebyshev are the pair to code first.</p>
+
+  <h3>Spectra of random lists</h3>
+  <p>An energy signal has an energy spectral density |X(f)|². A power signal or a wide-sense stationary random process has a power spectral density, the Wiener–Khinchin transform of the autocorrelation. The periodogram of one length-N record,</p>
+  <div class="eq"><p class="f">P̂[k] = (1/N) |X[k]|²,</p></div>
+  <p>is a nonparametric estimate: it assumes no model. It is the DFT of the biased autocorrelation estimate. Its variance stays large as N grows. Averaging periodograms of several segments, or smoothing across frequency, spends resolution to buy a quieter curve. A parametric estimate assumes a model, often an autoregressive one: the list is white noise through an all-pole filter. Estimating the filter’s coefficients, by the autocorrelation method or a cousin, estimates the spectrum. Parametric estimates can look clean on short records and will happily lie if the model is wrong.</p>
+  <p>Lab experiment 6 is this section on a stochastic sequence: power spectral density, correlation, and the correlation matrix. It is also the overlap with statistical signal processing. Experiment 7 is a small application, denoising or edge detection. The coursebook’s word “demising” there is a typo for denoising. Experiment 8 runs the same idea on a TMS kit if the lab still issues one.</p>
+
+  <h3>The eight lab sessions</h3>
+  <ol>
+    <li>Linear convolution, circular convolution, cross-correlation.</li>
+    <li>DFT properties: linearity, shift, Parseval, a real even list.</li>
+    <li>At least two FFT algorithms. Radix-2 first. Goertzel for one bin is a good second.</li>
+    <li>FIR low-pass, high-pass, band-pass, band-reject.</li>
+    <li>IIR in the same four bands, Butterworth and Chebyshev at minimum.</li>
+    <li>Power spectral density and correlation of a random sequence.</li>
+    <li>Denoising or edge detection.</li>
+    <li>The same class of application on the TMS kit, if it is on the bench.</li>
+  </ol>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Oppenheim and Schafer, <em>Discrete-Time Signal Processing</em>, 3rd edition, in <code>sem4/05-dsp/resources/books/Oppenheim Discrete-Time Signal Processing.pdf</code>. Chapters on discrete-time systems, the DFT and its computation, structures, and filter design are the ones that match this course. Proakis and Manolakis in the same folder is the reference, not a book to read from the first page in December. The Schaum DSP outline next to them is the problem drill. Lecture scans are <code>sem4/05-dsp/resources/notes/</code>, and the after-midsem set — bilinear, Butterworth, Chebyshev, windowing, FIR, IIR, frequency sampling — is the design workbook. Lab assignments 1–5 are in the DSP lab resources folder. Past papers are in <code>sem4/05-dsp/resources/pyqs/</code>, including the February and May 2024 mids and the older bundle. Mitra is the third coursebook text and is not on disk.
+  </div>
+</section>
+
+<section class="chapter" id="ssp">
+  <p class="kicker">Chapter 10</p>
+  <h2>Statistical signal processing, as a course</h2>
+  <p>The mathematics is in the probability chapter. This chapter is how ECL307 is assembled, so a lecture title on the board matches a section you have already computed.</p>
+  <p>Register the 4-credit row, 3-1-0. That outline runs from descriptive statistics through Bayes, the named distributions, the central limit theorem, joint distributions and the multivariate normal, then wide-sense stationarity, Wiener–Khinchin, and ergodicity, and then inference: z, t, chi-square, ANOVA, linear regression, logistic regression. No prerequisite is printed on that page. In practice the course leans on the probability you met in machine learning, the error and regression language of measurements, and the covariance language of linear algebra.</p>
+  <p>Page 56 prints the same code as a 3-credit course whose prerequisite is signals, and whose second half is signal space and Monte Carlo rather than hypothesis tests. If the teacher hands out that sheet, the signal-space section and the Monte Carlo section of the probability chapter are the ones to reread, and the test section becomes optional. Until that happens, the tests stay in the December plan. Ask in the first week which outline is being taught. Do not register a 3-credit version in place of the core unless the department says the scheme row is stale.</p>
+  <h3>How the pieces lock</h3>
+  <p>A communication receiver already computed a Bayes fraction: prior on the bit, likelihood from the channel, posterior on the bit. SSP writes the same fraction with the names “hypothesis” and “likelihood ratio.” A DSP periodogram already estimated a spectrum from one record. SSP asks when that estimate is legal, which is the ergodicity question, and how noisy it is, which is the variance of the periodogram. A machine-learning lab already fit a logistic curve. SSP asks for the same curve as a model of a yes/no measurement, with a test on whether the slope is distinguishable from zero.</p>
+  <p>The distributions are not a zoo. Gaussian is the noise. Uniform on one step is the quantizer. Exponential and gamma are waiting times. Poisson and binomial are counts of errors. The multivariate normal is what you get when several Gaussian measurements are correlated, which is the usual state of neighbouring samples of a low-pass noise.</p>
+  <p>When you read a paper or a note that says “the sample mean,” check the sentence underneath it. If the process is ergodic, the time average is that mean. If the note has quietly assumed ergodicity, the stochastic-process PDF in the vault is the local place where that assumption is discussed at more length than this book.</p>
+  <div class="work">
+    <strong>One problem that uses three courses at once.</strong> A tone of amplitude A sits in white Gaussian noise of density N<sub>0</sub>/2. You observe N samples after an ideal filter of bandwidth B matched to the tone’s bin.
+    <p>The noise power in the band is N<sub>0</sub> B, from the probability chapter. The signal power is A²/2. The SNR is (A²/2) / (N<sub>0</sub> B).</p>
+    <p>A DFT bin of the tone, if the tone sits on a bin, collects the signal. Neighbouring bins of a rectangular window collect leakage, from the DSP chapter. Averaging N independent periodograms divides the variance of the estimate, not the bandwidth.</p>
+    <p>A test that “the tone is present” against “the bin is noise” is a hypothesis test. The null distribution of the bin’s energy, under Gaussian noise, is what sets the threshold for a chosen false-alarm rate. You now have the vocabulary of all three moves. The lecture will put the exact density of that energy, an exponential for a single complex bin, on the board. You do not need to memorize it before January. You need to see that it is a gamma-family object with a false-alarm knob called α.</p>
+  </div>
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    <code>sem4/01-ssp/resources/notes/Stochastic Process.pdf</code> is the only local note aimed at this course. There is no past paper in the pack. Papoulis is the book to borrow if you want a reference that covers both the probability half and the process half in one voice. Franks and Haykin’s adaptive-filter book are the other two on the course list; the adaptive-filter book is a second-half or a later-course depth, not a December start. Your FoML and MNI notes remain the right reread for Bayes and for the least-squares arithmetic.
+  </div>
+</section>
+
+<section class="chapter" id="waves">
+  <p class="kicker">Chapter 11</p>
+  <h2>Waveguides and antennas</h2>
+  <p>Three credits, no lab in the scheme, a heavy dependence on the fields chapter. The new object is a hollow conductor that will only carry a wave above a cutoff, and a piece of metal that launches that wave on purpose.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> Why a hollow pipe has no TEM mode, the TE10 cutoff of WR-90, and λ<sub>g</sub> at 10 GHz. The short-dipole resistance and the two-element array are the next sitting.
+  </div>
+
+  <h3>Between two plates, then inside a rectangle</h3>
+  <p>A parallel-plate line, and a coax, can carry TEM: electric and magnetic fields both perpendicular to the direction of travel, the same arrangement as the plane wave in free space. A hollow pipe with a single conductor cannot. A transverse electric field with no longitudinal component would have to begin and end on charge, and inside an empty conducting tube there is no second conductor for those field lines to stand on. The course states it as a fact you should be able to say: TEM is absent from a hollow rectangular waveguide. TE modes have E along the guide equal to zero and H along the guide nonzero. TM modes have the opposite. Both have a cutoff.</p>
+  <p>The dominant mode of a rectangular guide, the one with the lowest cutoff, is TE10, provided the broad wall a is at least the narrow wall b. The electric field points across the narrow direction, vanishes on the two side walls, and varies as sin(πx/a) across the broad wall. One half-arch of a sine fits across a. That fitting is the cutoff: a free-space wave whose half-wavelength equals a is the longest wave that satisfies the side-wall boundary.</p>
+  <div class="eq"><p class="f">f<sub>c,10</sub> = c / (2a), &nbsp; λ<sub>c</sub> = 2a.</p></div>
+  <p>Above cutoff the guide wavelength, the phase velocity, and the group velocity are</p>
+  <div class="eq">
+    <p class="f">λ<sub>g</sub> = λ / √(1 − (f<sub>c</sub>/f)²)</p>
+    <p class="f">v<sub>p</sub> = c / √(1 − (f<sub>c</sub>/f)²), &nbsp; v<sub>g</sub> = c √(1 − (f<sub>c</sub>/f)²)</p>
+  </div>
+  <p>Phase velocity is faster than c. Group velocity, the speed of a packet and of energy, is slower than c. Their product is c². Nothing that carries a message outruns light. The wave impedance of TE modes is η / √(1 − (f<sub>c</sub>/f)²), larger than η, and it rises without bound as you approach cutoff from above. TM wave impedance is η times the same square root, and it falls toward zero at cutoff.</p>
+  <div class="work">
+    <strong>WR-90 at 10 GHz.</strong> The broad wall is a = 0.900 inch = 2.286 cm.
+    <p>f<sub>c</sub> = 3 × 10<sup>8</sup> / (2 × 0.02286) = 6.56 GHz.</p>
+    <p>At 10 GHz, λ = 3.00 cm. √(1 − (6.56/10)²) = √(1 − 0.430) = √0.570 = 0.755.</p>
+    <p>λ<sub>g</sub> = 3.00 / 0.755 = 3.97 cm. v<sub>p</sub> = c / 0.755 = 3.98 × 10<sup>8</sup> m/s. v<sub>g</sub> = 0.755 c = 2.26 × 10<sup>8</sup> m/s.</p>
+    <p>TE wave impedance ≈ 377 / 0.755 ≈ 500 Ω.</p>
+    <p>Below cutoff the wave does not oscillate along the guide. It decays. At 5 GHz in this same guide, f/f<sub>c</sub> = 0.762, and the decay constant is about 89 nepers per metre, on the order of 8 dB per centimetre. A few centimetres of undersized guide is a serious attenuator. A waveguide is a high-pass filter with a shape.</p>
+  </div>
+  <p>Higher modes, TE20, TE01, TE11, TM11, have higher cutoffs. A practical link uses the band where only TE10 propagates, so the field shape is known and a bend does not scatter power into a mode the load was not built for. For WR-90 that single-mode window starts at 6.56 GHz and ends at the next mode’s cutoff, which is why the recommended operating band sits inside X-band rather than on the cutoff itself, where the impedance is wild and the loss is high.</p>
+
+  <h3>The line, again, as a component</h3>
+  <p>The fields chapter already computed Γ, VSWR, the quarter-wave transformer, and one stub match. In this course those become circuit elements. An open or a short at the end of a known length is a capacitor or an inductor. A slotted line measures VSWR by sliding a probe along a standing wave: the ratio of the maximum voltage to the minimum voltage is the VSWR, and the distance from the load to the first minimum tells you the phase of Γ. The Smith chart does the arithmetic of moving that measurement to a match. Use the numerical stub in the fields chapter as the worked case, and use <code>Smith Chart.zip</code> when you want the ruler version.</p>
+
+  <h3>A current element, then a dipole</h3>
+  <p>The far electric field of a short current element I<sub>0</sub> dl, along z, in free space, is</p>
+  <div class="eq"><p class="f">E<sub>θ</sub> = j η (k I<sub>0</sub> dl sin θ) / (4π r) · e<sup>−jkr</sup>, &nbsp; H<sub>φ</sub> = E<sub>θ</sub> / η.</p></div>
+  <p>The sin θ is the pattern of a tiny dipole: nothing radiates off the ends, and the maximum is in the equatorial plane. Integrating the Poynting vector over a sphere gives the radiated power. Dividing by |I<sub>0</sub>|² / 2 gives the radiation resistance</p>
+  <div class="eq"><p class="f">R<sub>rad</sub> = 80 π² (dl / λ)².</p></div>
+  <p>The sphere integral is written out in Sadiku and in Jordan and Balmain. The formula is what you compute with.</p>
+  <div class="work">
+    <strong>A short whip.</strong> dl = λ/50. Then (dl/λ)² = 1/2500, and R<sub>rad</sub> = 80 π² / 2500 ≈ 0.32 Ω.
+    <p>The metal has a loss resistance comparable to, or larger than, a third of an ohm. Most of the transmitter’s current heats the wire instead of leaving as a wave. This is why a handset antenna is a matching problem and an efficiency problem, not just a shape. A half-wave dipole, which is not short, has a radiation resistance near 73 Ω and a directivity of about 1.64, which is 2.15 dBi. Those two numbers are worth memorizing. They are the reference against which “gain” on a datasheet is quietly being compared.</p>
+  </div>
+  <p>Directivity is how much of the radiated power goes toward the peak, relative to an isotropic antenna that sprays equally. Gain is directivity with the ohmic efficiency multiplied in. Effective aperture is the area that, placed in the incoming power density, collects the power the antenna actually delivers to a matched load:</p>
+  <div class="eq"><p class="f">A<sub>e</sub> = λ² G / (4π).</p></div>
+  <p>Beamwidth is the angle between the half-power directions. Front-to-back ratio is the peak forward against the peak backward, in decibels. Bandwidth is the frequency span over which the impedance and the pattern stay acceptable. Radiation intensity is power per steradian. Reciprocity says the pattern in transmit is the pattern in receive, for an antenna made of ordinary materials.</p>
+  <p>Put the aperture in front of a power density and you get Friis’ transmission formula. An isotropic source spreads P<sub>t</sub> over a sphere. With gain G<sub>t</sub> the density at range R is P<sub>t</sub> G<sub>t</sub> / (4π R²). The receiving antenna collects that density times A<sub>e</sub>:</p>
+  <div class="eq"><p class="f">P<sub>r</sub> / P<sub>t</sub> = G<sub>t</sub> G<sub>r</sub> λ² / (4π R)².</p></div>
+  <div class="work">
+    <strong>Across a room at 2.4 GHz.</strong> λ = 0.125 m, R = 10 m, both antennas isotropic, G = 1.
+    <p>λ / (4π R) = 0.125 / (125.7) ≈ 9.95 × 10<sup>−4</sup>. Squared, about 9.9 × 10<sup>−7</sup>.</p>
+    <p>A milliwatt transmitted arrives as about a nanowatt, near −60 dBm. A router with a modest gain on each end buys back some of that. A wall, a body, and a reflection buy fading, which is the smart-antenna problem at the end of this chapter. The formula is the free-space skeleton. Real rooms are this number plus multipath.</p>
+  </div>
+
+  <h3>Arrays</h3>
+  <p>Two elements with the same current magnitude, separated by d along a line, produce a pattern that is the product of the element pattern and an array factor. With θ measured from the line of the array,</p>
+  <div class="eq"><p class="f">ψ = k d cos θ + δ, &nbsp; AF = 2 cos(ψ / 2),</p></div>
+  <p>where δ is the phase by which the second element’s current leads the first, and k = 2π/λ. Pattern multiplication is the sentence: draw the dipole’s sin θ, draw the array factor, multiply. The nulls of either one survive.</p>
+  <p>Broadside, δ = 0. The maximum is at θ = 90°, perpendicular to the line, where the path difference is zero and the fields arrive in step. End-fire wants the maximum along the line, at θ = 0, which asks δ = −k d so that the feed phase cancels the path delay. For d = λ/2, k d = π, so the end-fire feed is 180° apart. A still sharper end-fire, Hansen–Woodyard, uses a slightly larger phase shift. The syllabus’s end-fire is the ordinary condition. The lecture may add the sharper one by name.</p>
+  <p>A longer line of elements is a polynomial in a variable z = e<sup>jψ</sup>. Binomial amplitudes, the rows of Pascal’s triangle, place all the extra zeros at the pattern’s edge and erase sidelobes, at the cost of a wide main beam. A three-element binomial array is fed 1 : 2 : 1. Chebyshev synthesis places the sidelobes at a height you choose and gives the narrowest beam consistent with that height. The design steps are a table and a polynomial. Govardhani’s notes and Prasad’s numerical set do a full one. December’s job is to know what each array is optimizing: binomial optimizes “no sidelobes,” Chebyshev optimizes “sidelobes no higher than this, beam as narrow as possible.”</p>
+
+  <h3>Names you should be able to place</h3>
+  <table>
+    <tr><th>Antenna</th><th>The picture</th></tr>
+    <tr><td>Folded dipole</td><td>A half-wave dipole doubled back. Impedance near 300 Ω, which is why it met twin-lead.</td></tr>
+    <tr><td>Yagi</td><td>One driven element, a reflector slightly longer, directors slightly shorter. A TV rooftop antenna. End-fire, practical gain.</td></tr>
+    <tr><td>Log-periodic</td><td>A sequence of elements scaled by a constant ratio. Much wider band than a Yagi, a little less gain.</td></tr>
+    <tr><td>Horn</td><td>A waveguide opened gradually into a flare. The match from the guide to free space, and a known gain, which makes it a laboratory reference.</td></tr>
+    <tr><td>Parabolic reflector</td><td>A dish. Rays from the focus leave as a plane. Gain grows with (diameter / λ)².</td></tr>
+    <tr><td>Cassegrain</td><td>A dish with a second, smaller reflector, so the feed can sit behind the dish.</td></tr>
+    <tr><td>Lens</td><td>Dielectric doing the dish’s job by delaying the centre of the wave.</td></tr>
+    <tr><td>Patch, microstrip</td><td>A metal pad on a grounded substrate, about a half-wave long. The router and the handset.</td></tr>
+    <tr><td>Helical</td><td>A spring of wire. Along its axis, circular polarization, when the circumference is near a wavelength.</td></tr>
+    <tr><td>Turnstile</td><td>Two crossed dipoles, phased, for circular polarization or an omnidirectional broadcast pattern in the horizontal plane.</td></tr>
+    <tr><td>Rhombic, travelling-wave</td><td>Long wires with a wave running along them and a termination so it does not reflect. Directional, physically large.</td></tr>
+    <tr><td>Open-ended waveguide</td><td>The poorest horn. A probe of what the guide was already doing.</td></tr>
+  </table>
+  <p>Smart antennas are an array plus a decision. A switched-beam system picks the best of several fixed lobes. An adaptive array forms a null toward an interferer and keeps a lobe on the user. Direction-of-arrival estimation is the measurement of the angle before the beam is formed. Diversity is the quieter idea underneath: at 2.4 GHz, λ/2 is about 6 cm, and a fade at one antenna is often not a fade at an antenna 6 cm away. Two antennas and a choice, or a combination, beat one antenna and a hope. G/T, gain over system noise temperature, is the figure of merit of a receiving system, antenna plus the noise of the first amplifier. You measure gain by comparison with a horn whose gain is known, pattern by rotating the antenna on a turntable, and impedance with a network analyzer. Time-domain gating is how a measurement removes reflections from the room by windowing them out in time.</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    <code>WGA Complete Govardhani.pdf</code> and the Neeraj Rao notes in <code>sem4/03-waveguides/resources/notes/</code> are the local lecture voice. <code>KD Prasad Numerical 1.pdf</code> is the problem set to attempt after the WR-90 example feels routine. <code>Smith Chart.zip</code> is the chart this book’s stub example was doing by algebra. Sadiku remains the field reference. Past papers: <code>ECL405_Sessional1_Sep2022.pdf</code>, <code>ECL405_Endsem_W2020.pdf</code>, <code>ECL405_Endsem_Neeraj_Rao.pdf</code>, and <code>Midsem_Neeraj_Rao.pdf</code>, which is filed as his paper and is likely this course because he teaches it. The full Prasad chapter scans and Jordan and Balmain were not downloaded. Kraus, Shevgaonkar, and Raju are the coursebook’s further references and are not in the vault.
+  </div>
+</section>
+
+<section class="chapter" id="micro">
+  <p class="kicker">Chapter 12</p>
+  <h2>The 8086 and the 8051</h2>
+  <p>Four credits, half of them at the bench, assembly and C. The prerequisite is the bus chapter. The 2027 course is these two devices. The 8085 folder is an older paper’s processor. Skim it only if a sentence in a set of notes has clearly been copied forward from that era, and even then translate it.</p>
+  <div class="keep">
+    <strong>December minimum.</strong> The physical-address example and the blink loop with its delay. Timer reload and the 9600-baud crystal are the next sitting.
+  </div>
+
+  <h3>The 8086, as a bus you can justify</h3>
+  <p>The 8086 is a 16-bit processor with a 20-bit address, so it can see 1 MB. Two units overlap their work. The bus interface unit fetches instructions and keeps a small queue, six bytes on the 8086. The execution unit consumes that queue and runs the arithmetic. While the EU is busy, the BIU fetches ahead. A jump throws the queue away.</p>
+  <p>The registers you will be asked to place: AX, BX, CX, DX, each splittable into high and low bytes. AX is the accumulator. BX is often a base. CX is the count, and string instructions burn it down. DX is data, and the I/O instructions use it as the port address when the port does not fit in the instruction. Index and pointer registers: SI, DI, BP, SP. Segment registers: CS, DS, SS, ES. IP is the instruction pointer inside the code segment. The flags you will actually branch on are CF, ZF, and SF. Overflow, parity, interrupt enable, direction, and trap exist and matter for specific instructions: DF decides whether string operations walk up or down, IF gates the maskable interrupt pin.</p>
+  <p>A logical address is a segment and an offset. The physical address shifts the segment left by four bits and adds the offset:</p>
+  <div class="eq"><p class="f">physical = segment × 16 + offset.</p></div>
+  <div class="work">
+    <strong>One address.</strong> CS = 1234h, IP = 0010h.
+    <p>1234h shifted one hex digit is 12340h. Add 0010h. Physical address 12350h.</p>
+    <p>The same cell can be reached by many segment:offset pairs. 1230h:0050h is the same place. Segments overlap. A segment is 64 KB long because the offset is 16 bits, and it begins on a 16-byte boundary called a paragraph.</p>
+  </div>
+  <p>The stack grows downward. A PUSH subtracts 2 from SP and then writes the word. A POP reads and then adds 2. SS:SP is the top. BP is the usual way to reach arguments the caller pushed, without moving SP.</p>
+  <p>Interrupts. The vector table occupies the bottom of memory, 256 entries of four bytes each, an IP and a CS per entry. INT n pushes the flags, clears IF and TF, pushes CS and IP, and loads the new CS:IP from address 4n. IRET reverses the pops. INTR is maskable through IF. NMI is not. An interrupt-service routine that forgets IRET and uses a plain return leaves the flags wrong.</p>
+  <p>String instructions are the syllabus’s “byte and string” line. MOVSB copies the byte at DS:SI to ES:DI and steps both pointers. REP in front of it repeats while CX is nonzero, decrementing CX. Direction flag clear means the pointers increment. One block move is: load SI, DI, and CX, clear DF, REP MOVSB.</p>
+  <p>Minimum mode, MN/MX strapped high, lets the processor drive the control bus itself: ALE, RD, WR, and the data-enable lines. Maximum mode hands that job to a bus controller. The timing of a read, in T-states:</p>
+  <ul>
+    <li>T1. The address is driven. ALE pulses. An external latch freezes the address, because those pins are about to become data.</li>
+    <li>T2. RD or WR asserts. The data phase begins.</li>
+    <li>T3. Data are valid. A slow device pulls READY low and the processor inserts wait states, extra T3’s.</li>
+    <li>T4. The cycle ends and the strobes release.</li>
+  </ul>
+  <p>On a 5 MHz part a T-state is 200 ns, and a memory cycle with no wait is four of them, 800 ns. The part on the bench may be clocked differently. The shape of the four states does not change. <code>Timing Diagrams.pdf</code> is this list drawn against a clock.</p>
+
+  <h3>The 8051, as pins you can move</h3>
+  <p>The classic 8051 has 4 KB of ROM, 128 bytes of internal RAM, four 8-bit ports, two timers, one serial port, and five interrupt sources: two external, two timer overflows, and the serial port. An 8052 adds ROM, RAM, and a third timer. The chip in the lab is often an AT89C51 or a cousin. The programming model below is the classic one. Cycle counts must be checked against the datasheet of the exact part, because some modern 8051-compatible cores run one clock per cycle instead of twelve.</p>
+  <p>In this book every cycle count uses the classic rule: a machine cycle is 12 clock cycles. A 12 MHz crystal gives a 1 μs machine cycle. That crystal is a teaching choice. A baud-rate crystal is a different choice, below.</p>
+  <p>Internal RAM: registers banks at the bottom, four banks of R0–R7, selected by two bits in the program status word. Bit-addressable bytes above those. General RAM after that. Special-function registers live in the upper half of the address space and are also reachable by name. The ones a first program touches:</p>
+  <table>
+    <tr><th>Name</th><th>Address</th><th>What you do with it</th></tr>
+    <tr><td>P0, P1, P2, P3</td><td>80h, 90h, A0h, B0h</td><td>The pins. Writing 1 lets the pin be pulled. Writing 0 drives it low.</td></tr>
+    <tr><td>SP</td><td>81h</td><td>Stack pointer. Reset value is 07h, which is easy to overwrite a register bank with. Move it early if you nest calls.</td></tr>
+    <tr><td>DPL, DPH</td><td>82h, 83h</td><td>The 16-bit data pointer, for external memory and for lookup tables.</td></tr>
+    <tr><td>TMOD, TCON</td><td>89h, 88h</td><td>Timer mode and timer control. TR0 runs timer 0. TF0 is the overflow flag.</td></tr>
+    <tr><td>TL0, TH0</td><td>8Ah, 8Ch</td><td>The count.</td></tr>
+    <tr><td>SCON, SBUF</td><td>98h, 99h</td><td>Serial control, and the register you read or write to move a byte.</td></tr>
+    <tr><td>IE</td><td>A8h</td><td>Interrupt enable. EA is the global bit.</td></tr>
+  </table>
+  <p>Port 0 is open drain. As a general-purpose output it needs external pull-ups. Ports 1, 2, and 3 have internal pull-ups. Port 3’s pins are shared with the special functions: serial in and out, external interrupts, timer inputs, and the external-memory read and write strobes. Using the serial port consumes P3.0 and P3.1.</p>
+  <p>Addressing modes, one instruction each:</p>
+  <ul>
+    <li>Immediate. <code>MOV A, #25h</code> puts the constant 25h in A.</li>
+    <li>Register. <code>MOV A, R3</code> copies the register.</li>
+    <li>Direct. <code>MOV A, 30h</code> copies internal RAM address 30h. Special-function registers are direct addresses too.</li>
+    <li>Indirect. <code>MOV A, @R0</code> uses the contents of R0 as the address. This is how you walk a buffer.</li>
+    <li>Indexed. <code>MOVC A, @A+DPTR</code> reads a byte from code memory at DPTR plus A. Lookup tables use it. There is no ordinary “add two registers into a third” in one instruction the way a larger machine would. You accumulate in A.</li>
+  </ul>
+  <div class="work">
+    <strong>A blink, and a delay you can audit.</strong> Machine cycle 1 μs. DJNZ on a register takes 2 cycles.
+    <p><code>MOV R7, #250</code></p>
+    <p><code>DJNZ R7, $</code></p>
+    <p>The dollar sign means “this instruction.” The loop runs 250 times two microseconds, 500 μs, plus the one MOV outside. A millisecond is two of those loops. A visible blink wants tens of thousands of them, which is a nested counter: an outer R6 around an inner R7.</p>
+    <p>The blink itself:</p>
+    <p><code>SETB P1.0</code></p>
+    <p><code>ACALL delay</code></p>
+    <p><code>CLR P1.0</code></p>
+    <p><code>ACALL delay</code></p>
+    <p><code>SJMP blink</code></p>
+    <p>SETB and CLR hit one bit. ACALL saves the return address. SJMP is a short relative jump. In C, with the usual compiler, the same program is a <code>sbit</code> named as <code>P1^0</code> and a <code>while (1)</code> that assigns 1 and 0 around a delay. The compiler owns the registers. You still own the delay and the decision to use a timer instead of a busy loop once anything else has to happen during the wait.</p>
+  </div>
+
+  <h3>Timer, serial, interrupt</h3>
+  <p>Timer 0 in mode 1 is a 16-bit counter of machine cycles. TMOD’s low nibble is 0001 for that choice. It overflows after 65536 counts and sets TF0. For a 50 ms tick at 1 μs per count you need 50000 counts, so you preload 65536 − 50000 = 15536 = 3CB0h. TH0 gets 3Ch. TL0 gets B0h. You set TR0. On overflow you reload, because mode 1 does not reload itself, and you set a software flag or you let the interrupt do it.</p>
+  <p>Mode 2 makes the timer 8-bit with automatic reload from the high byte. Serial baud generation wants that. In serial mode 1, 8-bit UART, with timer 1 as the baud clock and SMOD = 0,</p>
+  <div class="eq"><p class="f">baud = (oscillator / 12) / (32 (256 − TH1)).</p></div>
+  <div class="work">
+    <strong>Why the crystal is ugly.</strong> Oscillator 11.0592 MHz, target 9600 baud.
+    <p>(11.0592 × 10<sup>6</sup> / 12) = 921600. Divide by 32 · 9600 = 307200. The reload count is 921600 / 307200 = 3.</p>
+    <p>TH1 = 256 − 3 = 253 = FDh. The division is exact. A 12 MHz crystal does not land on 9600. Labs that care about the serial port solder 11.0592 MHz for this reason. SCON’s mode bits put the port in mode 1, and SBUF is where a byte goes in or comes out. TI and RI are the “byte finished” flags, and they are not cleared by hardware. You clear them, or the next byte never looks new.</p>
+  </div>
+  <p>Interrupts: enable EA, enable the source’s bit in IE, and set the priority bit in IP if a timer must be allowed to interrupt a serial routine. The service routine ends with RETI, which restores the priority logic as well as the address. An interrupt that takes too long starves the others. That observation is the start of the RTOS lecture.</p>
+  <p>External memory reuses the multiplexed-bus idea from the 8086. Port 0 carries the low address while ALE is high, and an external latch freezes it. Port 0 then becomes the data bus. Port 2 holds the high address. MOVX talks to external data memory. The code-read strobe is a separate pin. A design that already made sense on the 8086 diagram is the same drawing with 8-bit words.</p>
+
+  <h3>Devices on the pins</h3>
+  <p>An LED or a 7-segment display is a bit pattern and a resistor. A multiplexed display scans digits fast enough that the eye adds them, and slow enough that each digit gets a real slice of current. A keyboard is the same matrix read in the other direction: drive a row, read a column, debounce for a few milliseconds so one press is one press.</p>
+  <p>A character LCD of the HD44780 family, in 4-bit mode, uses a data nibble, a register-select line, and an enable pulse. You present the nibble, raise E, and drop E. Commands and characters differ by RS. The initialization sequence has delays the datasheet is strict about. Mazidi writes the sequence out. Copy it from there or from the lab manual rather than from memory, because a missed delay looks like a blank display and wastes an afternoon.</p>
+  <p>An ADC of the ADC0804 kind is a start pulse, a wait until end-of-conversion, and a read of the byte. A DAC in the other direction is a byte and a settling time. The pattern is always: a control edge, a wait that is either a pin or a timer, and a data move. A relay coil or a motor is not a logic load. A transistor sits between the pin and the coil, and a diode across the coil gives the current somewhere to go when the transistor turns off. A DC motor reverses with an H-bridge, four switches in a pair of diagonals. A unipolar stepper in wave drive walks one coil at a time through 1000, 0100, 0010, 0001. Full step holds two neighbouring coils. Reversing the list reverses the shaft. The driver chip, often a ULN2003, is what actually passes the current.</p>
+  <p>I2C uses two wires, SDA and SCL, both open drain with pull-ups. A start condition is SDA falling while SCL is high. Then a 7-bit address and a read/write bit, an acknowledge from the slave, and the bytes. Many devices share the two wires because the address picks one. It is not fast. A real-time clock such as a DS1307 and a small EEPROM are the usual first I2C parts. SPI uses a clock, a data line each way, and a chip-select per device. It is full duplex and faster, and it spends a pin on every additional device. The syllabus’s “design examples” are: pick the bus the peripheral already speaks, wire the chip-select or the address, and keep the pull-ups on I2C.</p>
+
+  <h3>A loop stops being enough</h3>
+  <p>The blink loop is a complete product only while blinking is the product. The moment a keypad and a blink and a serial log all have to be alive, the loop either blocks on the delay or turns into a hand-written scheduler. An RTOS is that scheduler, written by someone who had time to get the corners right. Each task has its own stack. Tasks are ready, running, or waiting. A preemptive kernel can interrupt a low-priority task to run a high-priority one. A semaphore or a queue is how the serial interrupt hands a byte to a task without the task polling. A mutex guards a shared LCD so two tasks do not interleave nibbles.</p>
+  <p>Priority inversion is the failure you should be able to define. A low-priority task holds a lock. A high-priority task needs that lock. A medium-priority task, which does not need the lock, keeps running and the high-priority task waits behind work that should not have mattered. The cure has a name, priority inheritance, and you are not asked to implement it in this course. You are asked to recognize why a bare loop and a careless lock are different problems.</p>
+  <p>The coursebook says ten experiments, in assembly and in C, and does not name them. The lab manual in January is the list. A faithful preview is: data moves and the blink, a timer tick, serial at 9600, an interrupt from a pin, the LCD, the ADC or the DAC, a motor or a relay, I2C to the clock or the EEPROM, and one program that does two of these without a blocking delay eating the other. Replace this sentence with the manual’s titles in the first lab.</p>
+
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    Mazidi, 2nd edition, in <code>sem4/04-microprocessors/resources/books/Mazidi 8051 Embedded Systems.pdf</code>. The local file may be shorter than the full book; use it for architecture, addressing, the timer chapter, serial, interrupts, and the LCD and ADC chapters. <code>micro notes 1.pdf</code> and <code>micro notes 2.pdf</code>, <code>Interfacing.pdf</code>, <code>Timing Diagrams.pdf</code>, and <code>mp 8th unit.pdf</code> are the senior-pack notes. Past papers are in <code>resources/pyqs/</code>, including the 2023–24 mid and end and the older DCMP bundles. Those bundles come from a course that mixed this material with digital-logic experiments. Use the microprocessor questions. The 8085 material is in <code>8085-old-course/</code> and is not the 2027 paper. Bhurchandi and Ray is the 8086 textbook on the course list and is not on disk. Ayala, Das, Raj Kamal, and Shibu are the other embedded texts and are not on disk. Gaonkar is an 8085 book.
+  </div>
+</section>
+
+<section class="chapter" id="workshop">
+  <p class="kicker">Chapter 13</p>
+  <h2>A board that works</h2>
+  <p>One credit, no exam pattern in the coursebook, no textbook, no past paper. The assessment is a working circuit and a journal. The sample journal in the vault is the local evidence of what “finished” has looked like.</p>
+  <h3>The order of the work</h3>
+  <p>Identify the parts before you draw. A lighting circuit is the usual first schematic: a source, a fuse, a switch, and lamps. Lamps in series share the voltage and all go dark when one filament opens. Lamps in parallel each see the source, and the switch and the fuse sit in series with the pair, on the live side. Draw it with the symbol set the department asks for. IEEE and BIS resistor symbols differ, a zigzag against a box, and the lab wants one convention, used consistently, with a ground that is the same ground everywhere.</p>
+  <p>A bill of materials is the schematic turned into money and quantities. For a practice lamp-and-LED board the lines might be ten resistors, two LEDs, a holder, a switch, and a piece of board. Put a unit price next to each line even if the price is a guess you will correct at the stores. The habit is the deliverable: nothing gets soldered that was not counted.</p>
+  <p>Read the datasheet of any active part before it touches a pad. Absolute maximums first, recommended operating conditions second, pin drawing third. A 7805 wants a bypass capacitor near it because the datasheet says so, not because a forum did.</p>
+  <h3>Soldering</h3>
+  <p>A clean, tinned tip, hot enough that solder melts against the joint in a second or two. For ordinary leaded solder that is around 330 °C if the iron shows a number. Heat the pad and the lead together. Feed solder to the joint, where the pad and the lead meet, not to the iron. Remove the solder, then the iron. A good joint is shiny and concave, a fillet that wets both the pad and the lead. A dull ball is a cold joint and gets reheated with a little fresh solder. A pad that has been cooked for many seconds lifts off the board. Cut the excess lead after the joint exists, so the lead was holding the part while you worked.</p>
+  <h3>A single-sided board</h3>
+  <p>Sketch the copper as a mirror of the component side if you are transferring toner, and check the mirror by holding it up to the light before you etch. Clean the copper. Transfer the toner with heat, or draw the tracks with a permanent marker if the board is a one-off and the tracks are wide. Touch up breaks in the toner. Ferric chloride, in a plastic tray, warm water under the tray, agitating, eats the bare copper and leaves the copper under the toner. Gloves, goggles, and no metal sink. The solution stains and it attacks metal. The lab has a disposal bottle. That bottle is the disposal procedure. When the unwanted copper is gone, rinse, remove the toner, drill, and solder.</p>
+  <p>Before power: continuity from each pad to the pad you think it connects to, and continuity you do not want, especially supply to ground. Then power, preferably current-limited, and only then a signal. A board that has never been continuous-checked will find its short with the supply instead of the meter.</p>
+  <div class="ext">
+    <span class="label">Outside this PDF</span>
+    <code>sem4/06-product-workshop/resources/sample-journal-BT20ECE059.pdf</code> and <code>LAB_Report_Template.pdf</code>. There is nothing else in the pack worth opening. Photo journals and videos were left undownloaded on purpose.
+  </div>
+</section>
+
+<section class="chapter" id="calendar">
+  <p class="kicker">Chapter 14</p>
+  <h2>December</h2>
+  <p>DCHD is on 30 November. This plan starts on 1 December. If that paper moves, the plan moves with it and the daily slices do not change. Two hours on a day you have, with a pen, is a full day. Ninety minutes is the floor. The teal boxes are the floor. The worked examples are the two hours.</p>
+  <table>
+    <tr><th>Days</th><th>In this PDF</th><th>Stop when</th></tr>
+    <tr><td>1–2 Dec</td><td>Chapters 1 and 2. The credit line, the two ECL307 outlines, the external map. Do not download anything.</td><td>You can say which file you would open for a Smith chart, and which folder is the 8085.</td></tr>
+    <tr><td>3–7 Dec</td><td>Signals, the whole chapter. Convolution both examples, the pulse’s transform in words, distortionless H(jω), both alias numbers, the z-transform of a<sup>n</sup> u[n].</td><td>The two convolutions come out right without looking.</td></tr>
+    <tr><td>8–11 Dec</td><td>Analog communication through SSB. AM expansion, μ from 12 V and 4 V, efficiency at μ = 1 and μ = 0.5, the diode time-constant inequality, DSB coherent demod, what VSB is for.</td><td>You can sketch the three spectra and compute η.</td></tr>
+    <tr><td>12–14 Dec</td><td>Fields chapter, then the WR-90 numbers in the waveguide chapter. One Γ, the quarter-wave match, the stub’s 0.152 λ result read as a story even if you do not re-derive t² = 2.</td><td>f<sub>c</sub> and λ<sub>g</sub> for WR-90 at 10 GHz.</td></tr>
+    <tr><td>15–17 Dec</td><td>Probability through the z-test and the three-point regression. Bayes both examples. The Gaussian 68% sentence. The coin chi-square if the day is intact.</td><td>The spam fraction 2/3 and the z = 3 example.</td></tr>
+    <tr><td>18–20 Dec</td><td>DSP through overlap-add. Circular wrap on [1, 2, 3] with [1, 1]. DFT of [1, 0, 0, 0]. The moving average’s zero at 2π/3. Butterworth n = 2 polynomial if you want a stretch.</td><td>You can say why the pad length is N + M − 1.</td></tr>
+    <tr><td>21–23 Dec</td><td>FM and the receiver. β = 5, Carson 180 kHz, image at 1910 kHz, what AGC is measuring. Stereo as a paragraph you can repeat.</td><td>Image frequency and Carson, on paper, from a blank page.</td></tr>
+    <tr><td>24–26 Dec</td><td>Light. Reread the teal boxes. One formula-card pass. No new chapter.</td><td>You still know the alias and the AM efficiency after a day off.</td></tr>
+    <tr><td>27–29 Dec</td><td>8086 address 12350h. Blink and the 500 μs loop. Timer preload 3CB0h. Workshop order: schematic, solder fillet, etch safety. SPI against I2C in one sentence each.</td><td>The address and the delay, without the book.</td></tr>
+    <tr><td>30–31 Dec</td><td>AIMS. Confirm 21 credits of core plus the 3-credit institute elective. Add a further elective only if it fits the extra band and its prerequisite is already done. Read the elective list in <code>sem4/_meta/electives.md</code> before you click.</td><td>Registration submitted. The 8085 folder still unopened.</td></tr>
+    <tr><td>1–3 Jan</td><td>Chapter 15, the checks, closed book, then the working. Anything you miss becomes the only review on 3 January.</td><td>The formula card fits on two sides of a sheet you wrote yourself.</td></tr>
+  </table>
+  <p>An optional second hour, when you want another voice, is one external item and then stop. After the signals chapter, a few problems from the Schaum outline in the Sem 3 signals folder. After the analog chapter, one Lathi section and the 2024 mid paper, attempted before you read any solution. After DSP, assignment 1 in the lab folder, the convolution one. After waveguides, two numericals from Prasad’s set. After the 8051, Mazidi’s addressing-mode questions. Past papers are for the last three days of December only if the checks in this PDF are already clean. A paper from the old combined digital-and-micro course is not a syllabus.</p>
+  <div class="skip">
+    <strong>If a week disappears.</strong> Drop the workshop procedure, then the microprocessor preview, then the Friis number, then the tests beyond Bayes. Keep signals and the AM spectrum, including the efficiency. Those two are the prerequisite and the five-credit course.
+  </div>
+</section>
+
+<section class="chapter" id="checks">
+  <p class="kicker">Chapter 15</p>
+  <h2>Checks, with the working</h2>
+  <p>Do these on paper. The solutions follow, after a gap of intention. If you read the solution first you have practised reading.</p>
+  <div class="card">
+    <ol>
+      <li>A 4 kHz sine is sampled at 5 kHz. What frequency does a reconstruction filter, cutting off at 2.5 kHz, produce?</li>
+      <li>Convolve [1, 2, 1] with [1, −1].</li>
+      <li>Full AM, A<sub>c</sub> = 10 V, μ = 1, into a load that makes P<sub>c</sub> = 100 W. Find each sideband amplitude, the total power, and the efficiency.</li>
+      <li>High-side superhet, station 1200 kHz, IF 455 kHz. Find the local oscillator and the image.</li>
+      <li>FM, Δf = 75 kHz, f<sub>m</sub> = 15 kHz. Find β and Carson’s bandwidth.</li>
+      <li>Z<sub>0</sub> = 50 Ω, Z<sub>L</sub> = 150 Ω. Find Γ and the VSWR.</li>
+      <li>Quarter-wave matcher from 50 Ω to 150 Ω. Find the section impedance.</li>
+      <li>WR-90, a = 2.286 cm, at 10 GHz. Find f<sub>c</sub> and λ<sub>g</sub>.</li>
+      <li>Prevalence 1%, detection 99%, false alarm 5%. Find P(disease | positive) as a fraction.</li>
+      <li>Sixteen samples, mean 53, known σ = 4, null mean 50. Compute z and say whether you reject at 5%.</li>
+      <li>Circular convolution, length 3, of [1, 2, 3] and [1, 1, 0]. Then say what pad length makes it match the linear convolution.</li>
+      <li>DFT of [1, 0, 0, 0].</li>
+      <li>CS = 2000h, IP = 00A0h. Physical address?</li>
+      <li>Classic 8051, 12 MHz. <code>MOV R7, #200</code> and <code>DJNZ R7, $</code>. How long is the DJNZ loop?</li>
+      <li>Resistor: orange, orange, brown, gold. Value and tolerance?</li>
+      <li>A half-wave dipole’s radiation resistance is about 73 Ω. A short element of length λ/50 has what radiation resistance, from the formula in the antenna chapter? Why does the comparison matter in a handset?</li>
+    </ol>
+  </div>
+
+  <h3>Solutions</h3>
+  <div class="answer">
+    <p><strong>1.</strong> 5 − 4 = 1 kHz. The sampling rate is below the Nyquist rate of 8 kHz. The replica from the sampling frequency lands in the audio band. An anti-alias filter would have removed the 4 kHz before the sampler. Afterward, the list is indistinguishable from a genuine 1 kHz tone.</p>
+    <p><strong>2.</strong> y[0] = 1. y[1] = −1 + 2 = 1. y[2] = −2 + 1 = −1. y[3] = −1. Result [1, 1, −1, −1].</p>
+    <p><strong>3.</strong> Sideband amplitude = 10 · 1 / 2 = 5 V. Sideband power together = (μ² / 2) P<sub>c</sub> = 50 W. Total power = 150 W. Efficiency = 1/3.</p>
+    <p><strong>4.</strong> Local oscillator = 1200 + 455 = 1655 kHz. Image = 1200 + 2 · 455 = 2110 kHz. Both beat with 1655 kHz to give 455 kHz.</p>
+    <p><strong>5.</strong> β = 75/15 = 5. B<sub>T</sub> ≈ 2(5 + 1)·15 = 180 kHz.</p>
+    <p><strong>6.</strong> Γ = (150 − 50) / (150 + 50) = 100/200 = 0.5. VSWR = (1.5) / (0.5) = 3.</p>
+    <p><strong>7.</strong> Z<sub>1</sub> = √(50 · 150) = √7500 ≈ 86.6 Ω. Check: 7500 / 150 = 50.</p>
+    <p><strong>8.</strong> f<sub>c</sub> = 3 × 10<sup>8</sup> / (2 · 0.02286) = 6.56 GHz. √(1 − 0.656²) = √0.570 = 0.755. λ = 3 cm, so λ<sub>g</sub> = 3 / 0.755 = 3.97 cm.</p>
+    <p><strong>9.</strong> Numerator 0.99 · 0.01 = 0.0099. Denominator 0.0099 + 0.05 · 0.99 = 0.0594. Ratio 0.0099/0.0594 = 1/6.</p>
+    <p><strong>10.</strong> Standard error = 4/4 = 1. z = 3. Reject at 5%, since 3 &gt; 1.96. Reject at 1% as well.</p>
+    <p><strong>11.</strong> y[n] = x[n] + x[n − 1 mod 3]. y = [1+3, 2+1, 3+2] = [4, 3, 5]. Linear convolution of [1, 2, 3] and [1, 1] is [1, 3, 5, 3], length 4. Pad to length at least 4.</p>
+    <p><strong>12.</strong> [1, 1, 1, 1].</p>
+    <p><strong>13.</strong> 20000h + 00A0h = 200A0h.</p>
+    <p><strong>14.</strong> Machine cycle 1 μs. DJNZ takes 2 cycles. 200 · 2 μs = 400 μs.</p>
+    <p><strong>15.</strong> Digits 3 and 3, multiplier 10¹, gold ±5%. 330 Ω ± 5%.</p>
+    <p><strong>16.</strong> R<sub>rad</sub> = 80 π² (1/50)² ≈ 0.32 Ω. A half-wave dipole is near 73 Ω and radiates efficiently into a 50 or 75 Ω system. A handset antenna is much shorter than a half-wave at 900 MHz, so its radiation resistance collapses and matching plus loss dominate the design. The Friis formula then uses a gain that already includes that disappointment.</p>
+  </div>
+
+  <h3>The card</h3>
+  <p>Copy this onto paper in your own hand. The act of copying is the review.</p>
+  <div class="eq">
+    <p class="f">cos A cos B = ½ [cos(A+B) + cos(A−B)]</p>
+    <p class="f">y[n] = Σ x[k] h[n − k], &nbsp; length N + M − 1</p>
+    <p class="f">H(jω) = K e<sup>−jω t<sub>d</sub></sup> &nbsp; distortionless</p>
+    <p class="f">f<sub>s</sub> &gt; 2 f<sub>max</sub></p>
+    <p class="f">s<sub>AM</sub> = A<sub>c</sub> (1 + μ cos ω<sub>m</sub> t) cos ω<sub>c</sub> t</p>
+    <p class="f">η = μ² / (2 + μ²), &nbsp; P<sub>t</sub> = P<sub>c</sub> (1 + μ²/2)</p>
+    <p class="f">B<sub>T</sub> ≈ 2(Δf + f<sub>m</sub>)</p>
+    <p class="f">f<sub>image</sub> = f<sub>s</sub> + 2 f<sub>IF</sub> &nbsp; high-side</p>
+    <p class="f">Γ = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>), &nbsp; VSWR = (1+|Γ|)/(1−|Γ|)</p>
+    <p class="f">quarter-wave Z<sub>1</sub> = √(Z<sub>0</sub> Z<sub>L</sub>)</p>
+    <p class="f">f<sub>c,10</sub> = c / (2a), &nbsp; λ<sub>g</sub> = λ / √(1 − (f<sub>c</sub>/f)²)</p>
+    <p class="f">R<sub>rad</sub> = 80 π² (dl/λ)², &nbsp; P<sub>r</sub>/P<sub>t</sub> = G<sub>t</sub> G<sub>r</sub> λ² / (4πR)²</p>
+    <p class="f">X[k] = Σ x[n] e<sup>−j 2π k n / N</sup></p>
+    <p class="f">Ω = (2/T) tan(ω/2) &nbsp; bilinear</p>
+    <p class="f">P(B|A) = P(A|B) P(B) / P(A)</p>
+    <p class="f">z = (x̄ − μ<sub>0</sub>) / (σ/√n), &nbsp; 5% line at 1.96</p>
+    <p class="f">physical = segment × 16 + offset</p>
+    <p class="f">classic 8051: machine cycle = 12 clocks</p>
+  </div>
+  <p class="muted">The lectures start on 4 January. This PDF stays the place you recompute a number before you go looking for a second book. The boxes tell you which second book, and whether it is already on the machine.</p>
+</section>
+
+</div>
+</body>
+</html>

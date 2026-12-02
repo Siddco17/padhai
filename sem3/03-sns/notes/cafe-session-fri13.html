@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SNS Cafe Session — Fri 13 Nov</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 12mm 14mm 12mm;
+  }
+
+  :root {
+    --ink: #1a1f2e;
+    --muted: #5a6478;
+    --line: #c8d0dc;
+    --soft: #eef2f7;
+    --accent: #0b6e4f;
+    --accent-soft: #d8f0e6;
+    --warn: #9a3412;
+    --warn-soft: #ffedd5;
+    --sky: #1d4ed8;
+    --sky-soft: #dbeafe;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .page {
+    page-break-after: always;
+    min-height: 260mm;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+  p { margin: 0.35em 0; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .topbar .kicker {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .topbar h1 { font-size: 20pt; margin-top: 2px; }
+  .badge {
+    background: var(--accent);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: right;
+    font-size: 10pt;
+    line-height: 1.25;
+    min-width: 118px;
+  }
+  .badge strong { display: block; font-size: 14pt; }
+
+  .plan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card {
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--soft);
+  }
+  .card h3 {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .card .big { font-size: 13pt; font-weight: 700; }
+  .card ul { margin: 4px 0 0 1.1em; padding: 0; }
+  .card li { margin: 2px 0; }
+
+  .notice {
+    border-left: 4px solid var(--warn);
+    background: var(--warn-soft);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0 14px;
+    font-size: 10.5pt;
+  }
+
+  .recipe {
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .recipe .head {
+    background: var(--accent);
+    color: white;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 12pt;
+  }
+  .recipe .body { padding: 10px 12px; }
+  .recipe ol { margin: 0; padding-left: 1.2em; }
+  .recipe li { margin: 4px 0; }
+  .eq {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12.5pt;
+    background: white;
+    border: 1px dashed var(--accent);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin: 2px 0;
+  }
+
+  .formula-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    border-radius: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    font-size: 10pt;
+  }
+  .pill.green { background: var(--accent-soft); border-color: #86c7ad; }
+  .pill.blue { background: var(--sky-soft); border-color: #93c5fd; }
+  .pill .t { font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+  .section-title .num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12pt;
+    flex-shrink: 0;
+  }
+  .section-title h2 { font-size: 15pt; }
+  .section-title .time {
+    margin-left: auto;
+    font-size: 10pt;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .signal-box {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+  }
+  .tri-svg { width: 140px; height: 90px; }
+  .signal-box .desc { font-size: 10.5pt; }
+  .signal-box .desc strong { display: block; font-size: 12pt; margin-bottom: 2px; }
+
+  .sketch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sketch {
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sketch .label {
+    background: var(--ink);
+    color: white;
+    padding: 5px 8px;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+  .sketch .pad {
+    flex: 1;
+    background:
+      linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 12px 12px,
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 12px 12px;
+    opacity: 1;
+    position: relative;
+    min-height: 120px;
+  }
+  .sketch .hint {
+    padding: 6px 8px;
+    font-size: 9.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  .answer-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .answer-box {
+    border: 1.5px dashed var(--sky);
+    border-radius: 8px;
+    padding: 8px;
+    background: #f8fbff;
+  }
+  .answer-box .t { font-size: 9pt; font-weight: 700; color: var(--sky); text-transform: uppercase; letter-spacing: 0.05em; }
+  .answer-box .blank {
+    border-bottom: 1.5px solid var(--ink);
+    height: 22px;
+    margin-top: 6px;
+  }
+
+  .q {
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .q .qh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .q .qh .tag {
+    background: var(--ink);
+    color: white;
+    font-size: 9pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .q .qh .tool {
+    margin-left: auto;
+    font-size: 9pt;
+    color: var(--muted);
+    max-width: 55%;
+    text-align: right;
+  }
+  .q .qb { padding: 10px 12px; }
+  .q .prompt {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12.5pt;
+    margin-bottom: 8px;
+  }
+  .write {
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    min-height: 52px;
+    background:
+      repeating-linear-gradient(
+        transparent,
+        transparent 21px,
+        #e5eaf1 21px,
+        #e5eaf1 22px
+      );
+    padding: 2px 8px;
+  }
+  .write.tall { min-height: 88px; }
+
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+
+  .sol-banner {
+    background: var(--warn);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .sol-banner h2 { font-size: 16pt; }
+  .sol-banner p { opacity: 0.95; margin-top: 4px; }
+
+  .sol {
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #fafbfc;
+  }
+  .sol h3 {
+    font-size: 11pt;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+  .sol .ans {
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .tiny { font-size: 9.5pt; color: var(--muted); }
+
+  .axis-note {
+    display: flex;
+    gap: 16px;
+    font-size: 10pt;
+    margin: 8px 0 12px;
+    flex-wrap: wrap;
+  }
+  .axis-note span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    display: inline-block;
+  }
+
+  .home-card {
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .home-card h3 { font-size: 12pt; margin-bottom: 6px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .check {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+  }
+  .check li {
+    padding: 4px 0 4px 26px;
+    position: relative;
+    border-bottom: 1px dotted var(--line);
+  }
+  .check li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 6px;
+    width: 14px; height: 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE 1: PLAN + RECIPE ========== -->
+<section class="page">
+  <div class="topbar">
+    <div>
+      <div class="kicker">ECL211 · Signals &amp; Systems · Endsem prep</div>
+      <h1>Cafe session — Fri 13 Nov</h1>
+    </div>
+    <div class="badge">
+      <strong>5:30 → 8:15</strong>
+      leave by 8:15 · home 9:30
+    </div>
+  </div>
+
+  <div class="plan">
+    <div class="card">
+      <h3>Now (cafe)</h3>
+      <div class="big">Sketches + 2023 Q1</div>
+      <ul>
+        <li>~30 min — Winter 2024 Q1 sketches</li>
+        <li>~70 min — Sept 2023 Q1, six parts</li>
+        <li>system properties only if both done</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Later (home)</h3>
+      <div class="big">Convolution + Laplace card</div>
+      <ul>
+        <li>9:30–11:00 — one DT convolution</li>
+        <li>11:15–12:30 — H(s) causal vs stable</li>
+        <li>write the 4-line card, then sleep</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>No lecture videos tonight.</strong> You already watched through Lecture 02 Module 4.
+    Solutions are on the last pages — keep them face-down until you finish a part.
+  </div>
+
+  <div class="recipe">
+    <div class="head">The only recipe for every sketch · y(t) = x(at − b)</div>
+    <div class="body">
+      <ol>
+        <li>Take each old breakpoint <em>t</em><sub>old</sub> (the kinks of the original picture).</li>
+        <li>Solve <span class="eq">a · t − b = t<sub>old</sub></span> &nbsp;→&nbsp; <span class="eq">t<sub>new</sub> = (t<sub>old</sub> + b) / a</span></li>
+        <li>Copy the height from the old point. Time scaling does <strong>not</strong> change height.</li>
+        <li>If <em>a</em> &lt; 0, left and right ends swap (reflection is automatic).</li>
+        <li>Label every corner and write the interval where the signal is nonzero.</li>
+      </ol>
+      <p class="tiny" style="margin-top:8px">Shortcut: for x(3t+2), rewrite as x(3(t + 2/3)) — compress by 3, then shift left by 2/3. Same answer as the point map.</p>
+    </div>
+  </div>
+
+  <div class="formula-strip">
+    <div class="pill green">
+      <div class="t">Energy vs power</div>
+      Pulse → finite E, P = 0 · Step → infinite E, finite P · Ramp → neither
+    </div>
+    <div class="pill blue">
+      <div class="t">Periodicity</div>
+      CT cos always periodic · DT cos only if ω/(2π) is rational · π left in the fraction → non-periodic
+    </div>
+  </div>
+
+  <div class="home-card">
+    <h3>Leave checklist</h3>
+    <ul class="check">
+      <li>Three sketches labeled (peaks + endpoints)</li>
+      <li>2023 Q1 parts 1–5 written (part 6 optional if time)</li>
+      <li>Phone back · bag · leave by 8:15</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span>padhai · sem3/03-sns</span>
+    <span>page 1 · plan</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 2: SKETCHES ========== -->
+<section class="page">
+  <div class="section-title">
+    <div class="num">1</div>
+    <h2>Winter 2024 Mid · Q1 · sketches</h2>
+    <div class="time">~30 min · 6 marks</div>
+  </div>
+
+  <div class="signal-box">
+    <svg class="tri-svg" viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="70" x2="130" y2="70" stroke="#1a1f2e" stroke-width="1.5"/>
+      <line x1="70" y1="10" x2="70" y2="80" stroke="#1a1f2e" stroke-width="1.5"/>
+      <polyline points="30,70 70,20 110,70" fill="none" stroke="#0b6e4f" stroke-width="2.5"/>
+      <text x="28" y="84" font-size="9" fill="#5a6478">−1</text>
+      <text x="68" y="84" font-size="9" fill="#5a6478">0</text>
+      <text x="106" y="84" font-size="9" fill="#5a6478">1</text>
+      <text x="74" y="24" font-size="9" fill="#0b6e4f">1</text>
+      <text x="100" y="16" font-size="10" font-weight="700" fill="#1a1f2e">x(t)</text>
+    </svg>
+    <div class="desc">
+      <strong>Given signal</strong>
+      Triangle of height 1, centered at 0.<br/>
+      <span class="eq">x(t) = 1 − |t|</span> for |t| ≤ 1, else 0.<br/>
+      Breakpoints: (−1, 0) · (0, 1) · (1, 0)
+    </div>
+  </div>
+
+  <p style="margin-bottom:8px"><strong>Sketch and label all corners</strong> for the three signals below. Fill the peak-time boxes when done — those are the check.</p>
+
+  <div class="sketch-grid">
+    <div class="sketch">
+      <div class="label">① &nbsp; y₁(t) = x(3t)</div>
+      <div class="pad"></div>
+      <div class="hint">a = 3, b = 0 · compress only</div>
+    </div>
+    <div class="sketch">
+      <div class="label">② &nbsp; y₂(t) = x(3t + 2)</div>
+      <div class="pad"></div>
+      <div class="hint">a = 3, b = −2 · compress + shift</div>
+    </div>
+    <div class="sketch">
+      <div class="label">③ &nbsp; y₃(t) = x(−2t − 1)</div>
+      <div class="pad"></div>
+      <div class="hint">a = −2 · reflection + scale</div>
+    </div>
+  </div>
+
+  <div class="answer-row">
+    <div class="answer-box">
+      <div class="t">Peak of y₁ at t =</div>
+      <div class="blank"></div>
+    </div>
+    <div class="answer-box">
+      <div class="t">Peak of y₂ at t =</div>
+      <div class="blank"></div>
+    </div>
+    <div class="answer-box">
+      <div class="t">Peak of y₃ at t =</div>
+      <div class="blank"></div>
+    </div>
+  </div>
+
+  <div class="axis-note" style="margin-top:14px">
+    <span><span class="dot" style="background:#0b6e4f"></span> height stays 1</span>
+    <span><span class="dot" style="background:#1d4ed8"></span> only the times move</span>
+    <span><span class="dot" style="background:#9a3412"></span> unlabeled corners = lost marks</span>
+  </div>
+
+  <div class="footer">
+    <span>map each corner: t = (t<sub>old</sub> + b) / a</span>
+    <span>page 2 · sketches</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 3: Q1 parts 1–3 ========== -->
+<section class="page">
+  <div class="section-title">
+    <div class="num">2</div>
+    <h2>Sept 2023 Mid · Q1 · classify</h2>
+    <div class="time">~70 min · 12 marks · parts 1–3</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.1</span>
+      <strong>Periodicity · CT</strong>
+      <span class="tool">tool: cos²θ = (1 + cos 2θ) / 2</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x(t) = cos²(2π t) &nbsp;—&nbsp; periodic? If yes, fundamental period T₀.</div>
+      <div class="write tall"></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.2</span>
+      <strong>Periodicity · CT</strong>
+      <span class="tool">need x(t+T) = x(t) for some T ≠ 0</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x(t) = π t &nbsp;—&nbsp; periodic? If yes, fundamental period T₀.</div>
+      <div class="write"></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.3</span>
+      <strong>Periodicity · DT</strong>
+      <span class="tool">periodic iff ω₀/(2π) = m/N rational</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x[n] = cos(0.2 n) &nbsp;—&nbsp; periodic? If yes, fundamental period N₀.</div>
+      <div class="write tall"></div>
+      <p class="tiny" style="margin-top:6px">Classic trap: if π stays in the fraction and never cancels, write <strong>non-periodic</strong> and stop.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>CT always · DT only if rational</span>
+    <span>page 3 · periodicity</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 4: Q1 parts 4–6 ========== -->
+<section class="page">
+  <div class="section-title">
+    <div class="num">2</div>
+    <h2>Sept 2023 Mid · Q1 · continued</h2>
+    <div class="time">parts 4–6</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.4</span>
+      <strong>Energy or power?</strong>
+      <span class="tool">cos A cos B = ½[cos(A+B)+cos(A−B)] · power of A cos = A²/2</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x(t) = 10 cos(5t) cos(10t) &nbsp;—&nbsp; energy or power? Find E and/or P.</div>
+      <div class="write tall"></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.5</span>
+      <strong>Energy or power?</strong>
+      <span class="tool">∫₀^∞ tⁿ e^{−at} dt = n! / a^{n+1} &nbsp;(a &gt; 0)</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x(t) = t e^{−t} u(t) &nbsp;—&nbsp; energy or power? Find E and/or P.</div>
+      <div class="write tall"></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh">
+      <span class="tag">1.6</span>
+      <strong>Even / odd</strong>
+      <span class="tool">x<sub>e</sub> = [x(t)+x(−t)]/2 · x<sub>o</sub> = [x(t)−x(−t)]/2</span>
+    </div>
+    <div class="qb">
+      <div class="prompt">x(t) = e^{t} u(t) &nbsp;—&nbsp; even, odd, or neither? Write both components.</div>
+      <div class="write tall"></div>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:12px">
+    <strong>8:15 leave rule.</strong> If part 6 is unfinished, finish it at the desk before convolution. Do not stay for a fourth topic.
+  </div>
+
+  <div class="footer">
+    <span>product → sum of cosines → P = Σ Aₖ²/2</span>
+    <span>page 4 · energy / even-odd</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 5: HOME PREVIEW ========== -->
+<section class="page">
+  <div class="section-title">
+    <div class="num">3</div>
+    <h2>Home preview · do not start now</h2>
+    <div class="time">9:30 → 12:30</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card" style="background:#fff; border-width:2px">
+      <h3>Block · convolution</h3>
+      <div class="big">9:30 – 11:00</div>
+      <p style="margin-top:8px">One discrete convolution from<br/><code>module-03-lti-systems-and-convolution.md</code><br/>Problem 3.5.</p>
+      <p style="margin-top:8px">Sum you need:</p>
+      <p class="eq" style="margin-top:6px">Σ<sub>k=0</sub><sup>n</sup> a<sup>k</sup> = (1 − a<sup>n+1</sup>) / (1 − a)</p>
+    </div>
+    <div class="card" style="background:#fff; border-width:2px">
+      <h3>Block · Laplace ROC</h3>
+      <div class="big">11:15 – 12:30</div>
+      <p style="margin-top:8px">Problem 8.1 in<br/><code>module-08-laplace-transform.md</code></p>
+      <p class="eq" style="margin-top:8px">H(s) = (s+5) / ((s+2)(s+3))</p>
+      <p style="margin-top:8px">Causal vs stable. Write the ROC before looking.</p>
+    </div>
+  </div>
+
+  <div class="recipe" style="margin-top:14px">
+    <div class="head">The 4-line card · write before sleep · Friday night reread only</div>
+    <div class="body">
+      <ol>
+        <li>Pulse → energy. Step → power. Ramp → neither.</li>
+        <li>For x(at−b), map each corner with t = (t<sub>old</sub> + b) / a.</li>
+        <li>Causal → ROC right of rightmost pole. Stable → jω-axis inside ROC. RHP pole ⇒ cannot be both.</li>
+        <li>Nyquist rate = 2 f<sub>max</sub>. Same story for Z with the unit circle.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>cafe is done when pages 2–4 are attempted</span>
+    <span>page 5 · home preview</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 6: SOLUTIONS SKETCHES ========== -->
+<section class="page">
+  <div class="sol-banner">
+    <h2>Solutions — keep face-down until you finish</h2>
+    <p>Check one part at a time. Do not read ahead.</p>
+  </div>
+
+  <div class="sol">
+    <h3>W24 Q1 · peak times (quick check)</h3>
+    <p>① y₁ = x(3t) → peak at <strong>t = 0</strong>, support [−1/3, 1/3]</p>
+    <p>② y₂ = x(3t+2) → peak at <strong>t = −2/3</strong>, support [−1, −1/3]</p>
+    <p>③ y₃ = x(−2t−1) → peak at <strong>t = −1/2</strong>, support [−1, 0]</p>
+  </div>
+
+  <div class="sol">
+    <h3>① y₁(t) = x(3t)</h3>
+    <p>Map: 3t = t<sub>old</sub> ⇒ t = t<sub>old</sub>/3</p>
+    <p>(−1,0) → (−1/3, 0) · (0,1) → (0,1) · (1,0) → (1/3, 0)</p>
+    <p class="ans">Same triangle, width 2/3. Nonzero on [−1/3, 1/3].</p>
+  </div>
+
+  <div class="sol">
+    <h3>② y₂(t) = x(3t + 2)</h3>
+    <p>Map: 3t + 2 = t<sub>old</sub> ⇒ t = (t<sub>old</sub> − 2)/3</p>
+    <p>(−1,0) → (−1, 0) · (0,1) → (−2/3, 1) · (1,0) → (−1/3, 0)</p>
+    <p class="ans">Compressed triangle shifted left. Peak at −2/3. Nonzero on [−1, −1/3].</p>
+  </div>
+
+  <div class="sol">
+    <h3>③ y₃(t) = x(−2t − 1)</h3>
+    <p>Map: −2t − 1 = t<sub>old</sub> ⇒ t = (−1 − t<sub>old</sub>)/2</p>
+    <p>(−1,0) → (0, 0) · (0,1) → (−1/2, 1) · (1,0) → (−1, 0)</p>
+    <p class="ans">Reflected + scaled. Peak at −1/2. Nonzero on [−1, 0].</p>
+  </div>
+
+  <div class="footer">
+    <span>full write-up also in module-01 Problem 1.1</span>
+    <span>page 6 · sketch solutions</span>
+  </div>
+</section>
+
+<!-- ========== PAGE 7: SOLUTIONS Q1 ========== -->
+<section class="page">
+  <div class="sol">
+    <h3>1.1 · cos²(2π t)</h3>
+    <p>cos²θ = (1 + cos 2θ)/2 ⇒ x(t) = ½ + ½ cos(4π t)</p>
+    <p>Ω = 4π ⇒ T₀ = 2π/Ω = 2π/(4π) = 1/2</p>
+    <p class="ans">Periodic · T₀ = 0.5 s</p>
+  </div>
+
+  <div class="sol">
+    <h3>1.2 · π t</h3>
+    <p>π(t + T) = π t ⇒ T = 0. No nonzero period.</p>
+    <p class="ans">Non-periodic</p>
+  </div>
+
+  <div class="sol">
+    <h3>1.3 · cos(0.2 n)</h3>
+    <p>ω₀/(2π) = 0.2/(2π) = 1/(10π) — irrational (π never cancels).</p>
+    <p class="ans">Non-periodic</p>
+  </div>
+
+  <div class="sol">
+    <h3>1.4 · 10 cos(5t) cos(10t)</h3>
+    <p>= 5[cos(15t) + cos(5t)] = 5 cos(15t) + 5 cos(5t)</p>
+    <p>Periodic (freq ratio rational) ⇒ power signal. P = 5²/2 + 5²/2 = 25. E = ∞.</p>
+    <p class="ans">Power signal · P = 25 · E = ∞</p>
+  </div>
+
+  <div class="sol">
+    <h3>1.5 · t e^{−t} u(t)</h3>
+    <p>E = ∫₀^∞ t² e^{−2t} dt = 2! / 2³ = 2/8 = 1/4. Finite E ⇒ P = 0.</p>
+    <p class="ans">Energy signal · E = 1/4 · P = 0</p>
+  </div>
+
+  <div class="sol">
+    <h3>1.6 · e^{t} u(t)</h3>
+    <p>Neither even nor odd.</p>
+    <p>x<sub>e</sub>(t) = ½ [e^{t} u(t) + e^{−t} u(−t)]</p>
+    <p>x<sub>o</sub>(t) = ½ [e^{t} u(t) − e^{−t} u(−t)]</p>
+    <p class="ans">Neither · write both parts as above</p>
+  </div>
+
+  <div class="footer">
+    <span>module-01 Problem 1.2</span>
+    <span>page 7 · Q1 solutions</span>
+  </div>
+</section>
+
+</body>
+</html>

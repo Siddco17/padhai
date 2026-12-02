@@ -10,6 +10,7 @@ Index of the mind. Visual: [[sem3/_maps/Sem 3 Mind.canvas|Sem 3 Mind]]. Ops: [[H
 ## Hubs
 
 - [[Home]]
+- Cold sheets: [[sem3/01-linear-algebra/notes/summary-sheet|LA]] · [[sem3/02-dchd/notes/summary-sheet|DCHD]] · [[sem3/03-sns/notes/summary-sheet|SnS]] · [[sem3/04-emft/notes/summary-sheet|EMFT]] · [[sem3/05-acd/notes/summary-sheet|ACD]] · [[sem3/06-mni/notes/summary-sheet|MNI]] · [[sem3/07-fundamentals-of-ml/notes/summary-sheet|FoML]]
 - [[Linear Algebra]] · [[DCHD]] · [[DCHD Lab]]
 - [[Signals and Systems]] · [[SnS Lab]]
 - [[EMFT]] · [[ACD]] · [[ACD Lab]]

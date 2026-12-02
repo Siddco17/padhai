@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Convolution overlap and RC pulse response</title>
+  <rect width="760" height="420" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Flip one signal, slide it, and write a new integral on each side of a breakpoint.</text>
+
+  <text x="20" y="56" font-size="13" font-weight="700" fill="#2a6f97">x(τ) fixed · h(t−τ) slides</text>
+  <line x1="40" y1="150" x2="340" y2="150" stroke="#1a1a1a" stroke-width="1.4"/>
+  <line x1="60" y1="150" x2="60" y2="90" stroke="#1a1a1a" stroke-width="1.2"/>
+  <rect x="80" y="110" width="80" height="40" fill="#e7f3f1" stroke="#1a7a6d" stroke-width="1.6"/>
+  <text x="120" y="134" text-anchor="middle" font-size="12">x = 1</text>
+  <text x="80" y="170" font-size="12">0</text>
+  <text x="150" y="170" font-size="12">2</text>
+  <polygon points="200,150 240,90 280,150" fill="none" stroke="#c45c26" stroke-width="2"/>
+  <text x="250" y="84" font-size="12" fill="#c45c26">h flipped</text>
+  <text x="20" y="200" font-size="13" fill="#1a1a1a">No overlap → y = 0. Partial overlap → one formula.</text>
+  <text x="20" y="220" font-size="13" fill="#1a1a1a">Full overlap → the next formula. Check y at each edge.</text>
+  <text x="20" y="248" font-size="13" fill="#555">δ(t − t0) just shifts. u(t) is the running integral.</text>
+
+  <text x="400" y="56" font-size="13" font-weight="700" fill="#c45c26">RC LOW-PASS · PULSE OF WIDTH 2</text>
+  <line x1="430" y1="200" x2="720" y2="200" stroke="#1a1a1a" stroke-width="1.4"/>
+  <line x1="450" y1="210" x2="450" y2="80" stroke="#1a1a1a" stroke-width="1.4"/>
+  <path d="M450,200 C490,200 510,120 530,115" fill="none" stroke="#2a6f97" stroke-width="2.4"/>
+  <path d="M530,115 C560,108 600,170 700,195" fill="none" stroke="#c45c26" stroke-width="2.4"/>
+  <line x1="530" y1="80" x2="530" y2="200" stroke="#e4ddd4"/>
+  <text x="522" y="220" font-size="12">t = 2</text>
+  <text x="450" y="230" font-size="12">0</text>
+  <text x="400" y="260" font-size="13" fill="#2a6f97">0 ≤ t &lt; 2: charging, 1 − e^(−t/RC)</text>
+  <text x="400" y="282" font-size="13" fill="#c45c26">t ≥ 2: discharge, (e^(2/RC) − 1) e^(−t/RC)</text>
+  <text x="400" y="312" font-size="13" fill="#1a1a1a">h(t) = (1/RC) e^(−t/RC) u(t)</text>
+  <text x="20" y="360" font-size="14" font-weight="700" fill="#1a1a1a">Discrete geometric sum</text>
+  <text x="20" y="384" font-size="14" fill="#1a1a1a">Σ from k = 0 to n of a^k = (1 − a^(n+1)) / (1 − a), for n ≥ 0.</text>
+  <text x="20" y="406" font-size="13" fill="#555">a^n u[n] convolved with u[n] is that sum, times u[n].</text>
+</svg>

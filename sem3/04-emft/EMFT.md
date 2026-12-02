@@ -14,11 +14,17 @@ No lab. **Attendance multiplies internals.** Stay **> 75%** or you donate marks.
 
 Eval: Mid **30** · End **50** · TA **20**. Internals = `(Mid + TA) × A*`.
 
+## Endsem
+
+Thu 26 Nov, Slot E, 2:00–5:00 pm. Sheets for today: [[sem3/04-emft/notes/sheet-group1-solutions|group 1 solutions]], [[sem3/04-emft/notes/sheet-group2-formulas|group 2 formulas]]. Also [[sem3/04-emft/notes/sheet-what-we-did|what we did]], [[sem3/04-emft/notes/sheet-all-pyq-solutions|all three papers solved]], [[sem3/04-emft/notes/sheet-all-formulas|full formula sheet]]. One-day numerical blocks: [[sem3/04-emft/notes/endsem-blocks/00-one-day|one-day order]]. Cold read: [[sem3/04-emft/notes/summary-sheet|summary sheet]]. Circulated list runs through the wave in a conducting medium. Study guide: [PDF](study-guide/EMFT-Study-Guide.pdf) · [HTML](study-guide/EMFT-Study-Guide.html) · [drills](study-guide/emft-interactive.html). May 2023 questions (boundary, displacement current, Poynting) are in `resources/pyqs/EMFT_PYQs.pdf`. Index: [[sem3/_meta/endsem-syllabus|endsem syllabus]].
+
 ## Mid 2026 — score not in
 
 Paper (9 Sep, Slot E, 30 marks): [[sem3/04-emft/notes/midsem-2026|September 2026]]. This mid is 30 of the course. Get the number before moving hours.
 
 Crash (pre-mid): [[sem3/04-emft/notes/midsem-map|map]] · [[sem3/04-emft/notes/midsem-formulas|formulas]] · [[sem3/04-emft/notes/crash-course|crash-course]]
+
+Sadiku drill for these two blocks (formula, two worked examples, practice with answers): [[sem3/04-emft/notes/vc-es-drill|vector calculus and electrostatics]].
 
 Scope: vector calculus + electrostatics only. No magnetostatics / waves. Start Block 0 (i, j, k, dot/cross, what a field is).
 

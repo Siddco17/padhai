@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="640" height="280" fill="#f7f4ef"/>
+  <text x="16" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Accuracy vs precision (bullseye = true)</text>
+  <!-- board helper -->
+  <defs>
+    <g id="board">
+      <circle r="48" fill="#fff" stroke="#bbb" stroke-width="2"/>
+      <circle r="30" fill="none" stroke="#ddd" stroke-width="1"/>
+      <circle r="12" fill="none" stroke="#ddd" stroke-width="1"/>
+      <circle r="3" fill="#333"/>
+    </g>
+  </defs>
+  <!-- 1 good A+P -->
+  <g transform="translate(90,130)"><use href="#board"/>
+    <circle cx="-6" cy="-4" r="4" fill="#c45c26"/><circle cx="5" cy="3" r="4" fill="#c45c26"/>
+    <circle cx="2" cy="-8" r="4" fill="#c45c26"/><circle cx="-3" cy="6" r="4" fill="#c45c26"/>
+  </g>
+  <text x="90" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">good A + good P</text>
+  <text x="90" y="228" text-anchor="middle" font-size="11" fill="#666">tight + on centre</text>
+  <!-- 2 poor A good P -->
+  <g transform="translate(250,130)"><use href="#board"/>
+    <circle cx="22" cy="-18" r="4" fill="#c45c26"/><circle cx="28" cy="-12" r="4" fill="#c45c26"/>
+    <circle cx="18" cy="-10" r="4" fill="#c45c26"/><circle cx="26" cy="-20" r="4" fill="#c45c26"/>
+  </g>
+  <text x="250" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">poor A + good P</text>
+  <text x="250" y="228" text-anchor="middle" font-size="11" fill="#666">tight, off-centre</text>
+  <!-- 3 good A poor P -->
+  <g transform="translate(410,130)"><use href="#board"/>
+    <circle cx="-28" cy="10" r="4" fill="#c45c26"/><circle cx="30" cy="-8" r="4" fill="#c45c26"/>
+    <circle cx="-10" cy="-30" r="4" fill="#c45c26"/><circle cx="8" cy="32" r="4" fill="#c45c26"/>
+    <circle cx="20" cy="18" r="4" fill="#c45c26"/>
+  </g>
+  <text x="410" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">good A + poor P</text>
+  <text x="410" y="228" text-anchor="middle" font-size="11" fill="#666">spread, centred</text>
+  <!-- 4 both poor -->
+  <g transform="translate(560,130)"><use href="#board"/>
+    <circle cx="-32" cy="-20" r="4" fill="#c45c26"/><circle cx="34" cy="22" r="4" fill="#c45c26"/>
+    <circle cx="28" cy="-28" r="4" fill="#c45c26"/><circle cx="-24" cy="30" r="4" fill="#c45c26"/>
+  </g>
+  <text x="560" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">poor A + poor P</text>
+  <text x="560" y="228" text-anchor="middle" font-size="11" fill="#666">spread + off</text>
+  <text x="16" y="262" font-size="12" fill="#555">Accuracy = close to centre · Precision = how tight the cluster is</text>
+</svg>

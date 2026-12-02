@@ -5,6 +5,7 @@ Canonical vault: `~/Desktop/padhai`. Obsidian vault plus the phone guide at http
 ## Layout
 
 - Course hubs and `sem3/_concepts/` are the graph. Daily logs stay in each subject's `SESSION.md`.
+- `sem4/` is the January 2027 skeleton from `Coursebook.pdf`. Start at `sem4/Sem 4.md`. Do not treat it as the live semester until Sem 3 endsems are over.
 - Maps: `sem3/_maps/Sem 3 Mind.canvas`, `Dependency Map.canvas`, `MST-1 Mind.canvas`.
 - Web guide source: `docs/index.html`.
 - WhatsApp ingest: `tools/beeper-ingest/README.md`.

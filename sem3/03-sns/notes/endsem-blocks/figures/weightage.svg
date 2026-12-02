@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="system-ui, Segoe UI, sans-serif">
+  <title>SnS one-day mark order</title>
+  <rect width="760" height="280" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Sit in this order. Endsem marks, not the mid. Convolution still shows up on every mid.</text>
+  <g font-size="13" fill="#1a1a1a">
+    <text x="20" y="68">1  Laplace ROC and IVT/FVT</text>
+    <rect x="250" y="52" width="400" height="20" fill="#2a6f97"/>
+    <text x="658" y="67">~20</text>
+    <text x="20" y="100">2  Z-transform</text>
+    <rect x="250" y="84" width="360" height="20" fill="#1a7a6d"/>
+    <text x="618" y="99">~18</text>
+    <text x="20" y="132">3  Sampling and aliasing</text>
+    <rect x="250" y="116" width="280" height="20" fill="#c45c26"/>
+    <text x="538" y="131">~14</text>
+    <text x="20" y="164">4  Convolution and LTI</text>
+    <rect x="250" y="148" width="240" height="20" fill="#8a6818"/>
+    <text x="498" y="163">~12</text>
+    <text x="20" y="196">5  Fourier FS / FT / DTFT</text>
+    <rect x="250" y="180" width="240" height="20" fill="#2a6f97"/>
+    <text x="498" y="195">~12</text>
+    <text x="20" y="228">6  Signals and properties</text>
+    <rect x="250" y="212" width="200" height="20" fill="#555"/>
+    <text x="458" y="227">~10</text>
+  </g>
+  <text x="20" y="262" font-size="13" fill="#555">Six hours: one ROC inverse, one Z trap, one Nyquist, one convolution, one Fourier pair.</text>
+</svg>

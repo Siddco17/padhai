@@ -12,6 +12,10 @@ Log: [[sem3/07-fundamentals-of-ml/SESSION|SESSION]] · Syllabus: [[sem3/07-funda
 
 CSE open course. **Mid 25% / End 50% / Lab 25%.** Missed first 3 weeks — this is the blank-subject catch-up. Pairs with [[Linear Algebra]].
 
+## Endsem
+
+Cold read: [[sem3/07-fundamentals-of-ml/notes/summary-sheet|summary sheet]]. Formula card, two worked examples per topic, and practice with answers: [[sem3/07-fundamentals-of-ml/notes/endsem-sheet|endsem sheet]]. Slot not in the ECE weekly grid and not named in the FoML chat. Slots A (Fri 20 Nov) and B (Sat 21 Nov) are the two empty ones, both 2:00–5:00 pm. Confirm before treating either as this paper. No endsem PYQ filed. Review line from 1 Nov: linear regression and decision trees. Index: [[sem3/_meta/endsem-syllabus|endsem syllabus]].
+
 ## Mid 2026 — 18/30
 
 Paper: [[sem3/07-fundamentals-of-ml/notes/midsem-2026|September 2026]]. Printed max is 25 (any 5); confirm if the script is 18/25. Hold with the lab (25%). One weekly pass on trees, least squares, logistic, Bayes.

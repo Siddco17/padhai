@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, Segoe UI, sans-serif">
+  <title>Butterworth order for the 1 kHz and 4 kHz spec</title>
+  <rect width="760" height="420" fill="#f7f4ef"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1a1a1a">Same spec on April 2021 and May 2026. n = 2 fails. n = 3 passes.</text>
+  <text x="20" y="50" font-size="13" fill="#555">Attenuation 10 log(1 + (f/fc)^(2n)) dB. fc = 1 kHz. Check at 4 kHz.</text>
+
+  <line x1="90" y1="80" x2="90" y2="340" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="90" y1="100" x2="700" y2="100" stroke="#1a1a1a" stroke-width="1.5"/>
+  <text x="40" y="104" font-size="12">0 dB</text>
+  <text x="28" y="314" font-size="12">35 dB</text>
+  <line x1="90" y1="310" x2="700" y2="310" stroke="#c45c26" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="250" y="92" text-anchor="middle" font-size="12" fill="#555">1 kHz</text>
+  <text x="430" y="92" text-anchor="middle" font-size="12" fill="#555">4 kHz</text>
+  <text x="610" y="92" text-anchor="middle" font-size="12" fill="#555">10 kHz</text>
+  <line x1="250" y1="100" x2="250" y2="340" stroke="#e4ddd4"/>
+  <line x1="430" y1="100" x2="430" y2="340" stroke="#e4ddd4"/>
+
+  <polyline points="120,100 250,100 430,174 640,250" fill="none" stroke="#8a6818" stroke-width="2.4"/>
+  <polyline points="120,100 250,100 430,245 600,330" fill="none" stroke="#2a6f97" stroke-width="2.4"/>
+  <polyline points="120,100 250,100 430,316 520,340" fill="none" stroke="#1a7a6d" stroke-width="2.6"/>
+
+  <text x="560" y="200" font-size="13" fill="#8a6818">n = 1 · 12 dB at 4 kHz</text>
+  <text x="500" y="270" font-size="13" fill="#2a6f97">n = 2 · 24 dB</text>
+  <text x="300" y="360" font-size="13" fill="#1a7a6d">n = 3 · 36 dB, past the 35 dB line</text>
+
+  <text x="20" y="372" font-size="14" fill="#1a1a1a">Scale the 3-pole table so C1 = 0.047 µF. R = 12.0 kΩ for every section.</text>
+  <text x="20" y="396" font-size="13" fill="#555">C2 = 0.0185 µF, C3 = 2.68 nF. First-order section plus one Sallen–Key.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="720" height="260" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">Laplacian is the curvature. A peak of V means positive charge.</text>
+
+  <text x="40" y="56" font-size="13" font-weight="700" fill="#555">SADDLE  ∇²V = 0</text>
+  <path d="M40,160 Q110,80 180,160 Q250,240 320,160" fill="none" stroke="#2a6f97" stroke-width="2.5"/>
+  <path d="M40,160 Q110,220 180,160 Q250,100 320,160" fill="none" stroke="#c45c26" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="40" y="200" font-size="13" fill="#1a1a1a">Bends up one way,</text>
+  <text x="40" y="220" font-size="13" fill="#1a1a1a">down the other. No charge.</text>
+
+  <text x="400" y="56" font-size="13" font-weight="700" fill="#555">PEAK  ∇²V &lt; 0</text>
+  <path d="M420,190 Q520,40 680,190" fill="none" stroke="#c45c26" stroke-width="2.5"/>
+  <circle cx="550" cy="78" r="5" fill="#c45c26"/>
+  <text x="560" y="74" font-size="13" font-weight="700" fill="#c45c26">+ρv</text>
+  <text x="400" y="220" font-size="13" fill="#1a1a1a">∇²V = −ρv/ε, so a hill of V</text>
+  <text x="400" y="240" font-size="13" fill="#1a1a1a">sits on positive charge.</text>
+</svg>

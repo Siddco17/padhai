@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="720" height="300" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">p runs from −Q to +Q. θ is measured from p to R.</text>
+
+  <line x1="160" y1="250" x2="160" y2="40" stroke="#ddd" stroke-width="1.5"/>
+  <circle cx="160" cy="190" r="14" fill="#2a6f97"/>
+  <text x="152" y="195" font-size="14" font-weight="700" fill="#fff">−</text>
+  <circle cx="160" cy="110" r="14" fill="#c45c26"/>
+  <text x="152" y="115" font-size="14" font-weight="700" fill="#fff">+</text>
+  <line x1="160" y1="176" x2="160" y2="128" stroke="#1a1a1a" stroke-width="2.5"/>
+  <polygon points="160,124 154,136 166,136" fill="#1a1a1a"/>
+  <text x="172" y="156" font-size="16" font-weight="700">p</text>
+
+  <line x1="160" y1="150" x2="420" y2="80" stroke="#2a9d8f" stroke-width="2.5"/>
+  <polygon points="428,74 410,78 418,94" fill="#2a9d8f"/>
+  <text x="280" y="100" font-size="16" font-weight="700" fill="#1a7a6d">R</text>
+  <circle cx="430" cy="74" r="5" fill="#1a1a1a"/>
+  <text x="440" y="70" font-size="14" font-weight="700">field point</text>
+
+  <path d="M160,110 A36,36 0 0 1 186,122" fill="none" stroke="#c45c26" stroke-width="2"/>
+  <text x="188" y="118" font-size="14" font-weight="700" fill="#c45c26">θ</text>
+
+  <line x1="430" y1="74" x2="520" y2="40" stroke="#c45c26" stroke-width="2.5"/>
+  <polygon points="528,34 512,38 518,52" fill="#c45c26"/>
+  <text x="500" y="28" font-size="13" fill="#c45c26">Er ~ 2 cosθ</text>
+  <line x1="430" y1="74" x2="470" y2="130" stroke="#2a6f97" stroke-width="2.5"/>
+  <polygon points="474,138 458,122 468,116" fill="#2a6f97"/>
+  <text x="478" y="140" font-size="13" fill="#2a6f97">Eθ ~ sinθ</text>
+
+  <text x="40" y="282" font-size="13" fill="#1a1a1a">On the axis θ = 0 and E is along p. In the equator θ = 90° and E is opposite p.</text>
+</svg>

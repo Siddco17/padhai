@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="system-ui,Segoe UI,sans-serif">
+  <rect width="780" height="300" fill="#f7f4ef"/>
+  <text x="16" y="26" font-size="16" font-weight="700" fill="#1a1a1a">dv is the product of the three edges of dl. dS is any two of them.</text>
+
+  <text x="28" y="56" font-size="13" font-weight="700" fill="#555">CARTESIAN</text>
+  <polygon points="40,200 130,200 160,175 70,175" fill="#e8eef3" stroke="#2a6f97" stroke-width="2"/>
+  <polygon points="40,200 40,120 70,95 70,175" fill="#f3efe6" stroke="#2a6f97" stroke-width="2"/>
+  <polygon points="70,175 160,175 160,95 70,95" fill="#fff" stroke="#2a6f97" stroke-width="2"/>
+  <text x="78" y="218" font-size="13" fill="#2a6f97">dx</text>
+  <text x="164" y="192" font-size="13" fill="#c45c26">dy</text>
+  <text x="22" y="160" font-size="13" fill="#1a7a6d">dz</text>
+  <text x="28" y="250" font-size="13" fill="#1a1a1a">dv = dx dy dz</text>
+
+  <text x="270" y="56" font-size="13" font-weight="700" fill="#555">CYLINDRICAL</text>
+  <path d="M300,200 A70,24 0 0 1 400,188 L400,120 A70,24 0 0 0 300,132 Z" fill="#e8eef3" stroke="#2a6f97" stroke-width="2"/>
+  <path d="M300,200 A70,24 0 0 1 360,214" fill="none" stroke="#c45c26" stroke-width="3"/>
+  <line x1="330" y1="196" x2="360" y2="188" stroke="#1a7a6d" stroke-width="2.5"/>
+  <text x="318" y="230" font-size="13" fill="#c45c26">ρ dφ</text>
+  <text x="300" y="180" font-size="13" fill="#1a7a6d">dρ</text>
+  <text x="404" y="160" font-size="13" fill="#2a6f97">dz</text>
+  <text x="270" y="262" font-size="13" fill="#1a1a1a">dv = ρ dρ dφ dz</text>
+  <text x="270" y="282" font-size="12" fill="#555">curved face: ρ dφ dz</text>
+
+  <text x="530" y="56" font-size="13" font-weight="700" fill="#555">SPHERICAL</text>
+  <path d="M560,190 Q620,150 690,175 Q640,210 560,190" fill="#e8eef3" stroke="#2a6f97" stroke-width="2"/>
+  <line x1="600" y1="210" x2="640" y2="175" stroke="#c45c26" stroke-width="2.5"/>
+  <text x="548" y="230" font-size="13" fill="#c45c26">dr</text>
+  <text x="650" y="160" font-size="13" fill="#2a6f97">r dθ</text>
+  <text x="600" y="148" font-size="13" fill="#1a7a6d">r sinθ dφ</text>
+  <text x="530" y="262" font-size="13" fill="#1a1a1a">dv = r² sinθ dr dθ dφ</text>
+  <text x="530" y="282" font-size="12" fill="#555">sphere face: r² sinθ dθ dφ</text>
+</svg>

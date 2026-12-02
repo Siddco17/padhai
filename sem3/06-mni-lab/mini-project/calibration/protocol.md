@@ -43,19 +43,19 @@ Do not drain by sucking on the tube (wet the sensor). Pour or siphon from the bo
 python3 fit.py template.csv
 ```
 
-or run `fit.m` in MATLAB. Fit uses **fill, cycle 1**: \(h = a \cdot \mathrm{raw} + b\).
+or run `fit.m` in MATLAB. Fit uses **fill, cycle 1**: $h = a \cdot \mathrm{raw} + b$.
 
-Paste the printed `CAL_A` / `CAL_B` into `hydrostatic_level.ino`, flash, type `r`. LCD is height in cm. GPIO 2 (onboard LED) lights if \(h > 45\) cm.
+Paste the printed `CAL_A` / `CAL_B` into `hydrostatic_level.ino`, flash, type `r`. LCD is height in cm. GPIO 2 (onboard LED) lights if $h > 45$ cm.
 
 ## Static characteristics (for the report)
 
 After the fit prints them, copy into `../report.md`:
 
-- Sensitivity \(a\) (cm/count)
-- Linearity error: max \(|a\cdot\mathrm{raw}+b - h_{\text{ruler}}|\) as % of span
-- Hysteresis: max \(|h_{\text{fill}}-h_{\text{drain}}|\) at the same ruler height, % span
+- Sensitivity $a$ (cm/count)
+- Linearity error: max $|a\cdot\mathrm{raw}+b - h_{\text{ruler}}|$ as % of span
+- Hysteresis: max $|h_{\text{fill}}-h_{\text{drain}}|$ at the same ruler height, % span
 - Repeatability: range of the 20 cm repeats, % span
-- Resolution: \(|a|\) per count, and std of the 20 cm repeats if you logged them
+- Resolution: $|a|$ per count, and std of the 20 cm repeats if you logged them
 
 ## Sample file
 
